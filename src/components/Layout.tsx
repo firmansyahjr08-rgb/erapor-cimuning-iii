@@ -155,8 +155,8 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
           </button>
         </div>
         <div className="flex justify-center pt-0.5 select-none">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 backdrop-blur-xl border border-white/95 px-3 py-1 text-[10px] font-bold tracking-wider text-zinc-600 shadow-[0_6px_14px_-6px_rgba(30,48,95,0.2),inset_0_1px_1.5px_rgba(255,255,255,1)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#4CC3FF] to-[#8A6BFF]" />
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/25 backdrop-blur-md border border-white/65 px-2.5 py-0.5 text-[9px] font-semibold tracking-wider text-zinc-600/90 shadow-[0_3px_10px_-4px_rgba(30,48,95,0.16),inset_0_1px_1px_rgba(255,255,255,0.85)]">
+            <span className="h-1 w-1 rounded-full bg-gradient-to-r from-[#4CC3FF] to-[#8A6BFF]" />
             V.1 • FirmansyahF
           </span>
         </div>

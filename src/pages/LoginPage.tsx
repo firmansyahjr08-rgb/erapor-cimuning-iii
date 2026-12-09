@@ -248,11 +248,11 @@ export const LoginPage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-zinc-900/10 text-[11px] text-zinc-600">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-end justify-between gap-2 pt-1.5 border-t border-zinc-900/10 text-[11px] text-zinc-600">
+                <div className="flex flex-col items-start gap-1">
                   <span>{data.sekolah.kurikulum || 'Kurikulum Merdeka'} • Kelas 1–6 • Tersimpan aman di komputer masing-masing</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/75 backdrop-blur-xl border border-white/95 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-zinc-600 shadow-[0_4px_12px_-4px_rgba(30,48,95,0.2),inset_0_1px_1px_rgba(255,255,255,1)] select-none">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#4CC3FF] to-[#8A6BFF]" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/25 backdrop-blur-md border border-white/65 px-2 py-0.5 text-[9px] font-semibold tracking-wider text-zinc-700/90 shadow-[0_2px_8px_-3px_rgba(30,48,95,0.18),inset_0_1px_1px_rgba(255,255,255,0.85)] select-none">
+                    <span className="h-1 w-1 rounded-full bg-gradient-to-r from-[#4CC3FF] to-[#8A6BFF]" />
                     V.1 • FirmansyahF
                   </span>
                 </div>
