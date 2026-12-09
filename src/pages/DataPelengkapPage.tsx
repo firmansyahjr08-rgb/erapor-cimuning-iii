@@ -124,12 +124,12 @@ export const DataPelengkapPage: React.FC = () => {
           <button onClick={handleExportTemplate} className="inline-flex items-center gap-1.5 rounded-full bg-white border border-zinc-200 px-4 py-2 text-xs font-semibold cursor-pointer">
             <Download className="h-3.5 w-3.5" /> Ekspor Excel
           </button>
-          <button onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 px-4 py-2 text-xs font-semibold cursor-pointer">
+          <button onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-4 py-2 text-xs font-semibold cursor-pointer">
             <Upload className="h-3.5 w-3.5" /> Impor Excel
           </button>
           <button
             onClick={() => toast('Seluruh Data Pelengkap sudah tersimpan otomatis di komputer ini.', 'success')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Save className="h-3.5 w-3.5" /> Simpan Semua
           </button>
@@ -142,13 +142,13 @@ export const DataPelengkapPage: React.FC = () => {
         {/* LEFT: Rekap Absensi */}
         <div className="xl:col-span-5 bento-card p-5 overflow-x-auto">
           <div className="flex items-center gap-2 mb-3">
-            <CalendarDays className="h-4 w-4 text-emerald-700" />
+            <CalendarDays className="h-4 w-4 text-[#447BFF]" />
             <h2 className="text-sm font-bold text-zinc-900">Rekap Absensi</h2>
           </div>
 
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-emerald-900 text-white text-[11px] uppercase">
+              <tr className="bg-[#181A22] text-white text-[11px] uppercase">
                 <th className="py-2.5 px-2.5 rounded-tl-xl w-9 text-center">No</th>
                 <th className="py-2.5 px-2.5">Nama Siswa</th>
                 <th className="py-2.5 px-1.5 text-center w-16">Sakit</th>
@@ -183,7 +183,7 @@ export const DataPelengkapPage: React.FC = () => {
                                 },
                               }))
                             }
-                            className="w-14 rounded-lg bg-[#F8F8F6] border border-zinc-200 px-2 py-1 text-center font-semibold outline-none focus:bg-white focus:border-emerald-600"
+                            className="w-14 rounded-lg bg-[#F8F8F6] border border-zinc-200 px-2 py-1 text-center font-semibold outline-none focus:bg-white focus:border-[#447BFF]"
                           />
                         </td>
                       ))}
@@ -199,20 +199,20 @@ export const DataPelengkapPage: React.FC = () => {
         <div className="xl:col-span-7 bento-card p-5 overflow-x-auto">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <MessageSquareText className="h-4 w-4 text-emerald-700" />
+              <MessageSquareText className="h-4 w-4 text-[#447BFF]" />
               <h2 className="text-sm font-bold text-zinc-900">Catatan Wali Kelas</h2>
             </div>
             <button
               onClick={() => setShowInspirasi(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 hover:bg-[#141418] text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer"
             >
-              <Lightbulb className="h-3.5 w-3.5 text-amber-300" /> Inspirasi
+              <Lightbulb className="h-3.5 w-3.5 text-[#7DD3FC]" /> Inspirasi
             </button>
           </div>
 
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-emerald-900 text-white text-[11px] uppercase">
+              <tr className="bg-[#181A22] text-white text-[11px] uppercase">
                 <th className="py-2.5 px-2.5 rounded-tl-xl w-9 text-center">No</th>
                 <th className="py-2.5 px-2.5 w-44">Nama Siswa</th>
                 <th className="py-2.5 px-2.5 rounded-tr-xl">Catatan</th>
@@ -239,7 +239,7 @@ export const DataPelengkapPage: React.FC = () => {
                           }))
                         }
                         placeholder="Catatan motivasi wali kelas..."
-                        className="w-full rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3 py-1.5 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                        className="w-full rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3 py-1.5 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
                       />
                     </td>
                   </tr>
@@ -267,7 +267,7 @@ export const DataPelengkapPage: React.FC = () => {
                   });
                   toast(kelasKey === 'kelas-6' ? 'Semua siswa ditandai LULUS.' : 'Semua siswa ditandai NAIK KELAS.', 'success');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#3B63F6] px-3.5 py-1.5 text-xs font-bold cursor-pointer"
               >
                 <CheckSquare className="h-3.5 w-3.5" /> Tandai Semua {kelasKey === 'kelas-6' ? 'Lulus' : 'Naik Kelas'}
               </button>
@@ -288,7 +288,7 @@ export const DataPelengkapPage: React.FC = () => {
                       }))
                     }
                     className={`rounded-full px-3 py-1 text-[11px] font-bold cursor-pointer ${
-                      status === 'naik' ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-800'
+                      status === 'naik' ? 'bg-emerald-100 text-[#141418]' : 'bg-rose-100 text-rose-800'
                     }`}
                   >
                     <option value="naik">{kelasKey === 'kelas-6' ? 'LULUS' : `Naik Kelas ${kelasInfo.nextRomawi}`}</option>
@@ -304,7 +304,7 @@ export const DataPelengkapPage: React.FC = () => {
       {/* Prestasi Siswa */}
       <div className="bento-card p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Award className="h-4 w-4 text-amber-600" />
+          <Award className="h-4 w-4 text-[#8A6BFF]" />
           <h2 className="text-sm font-bold text-zinc-900">Prestasi Siswa (Otomatis Tampil di Rapor PDF &amp; Word)</h2>
         </div>
 
@@ -331,7 +331,7 @@ export const DataPelengkapPage: React.FC = () => {
             placeholder="Cth: Juara 1 Lomba Cerdas Cermat"
             className="sm:col-span-4 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3 py-2 text-xs"
           />
-          <button type="submit" className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-2 text-xs cursor-pointer">
+          <button type="submit" className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2 text-xs cursor-pointer">
             <Plus className="h-3.5 w-3.5" /> Tambah
           </button>
         </form>
@@ -357,7 +357,7 @@ export const DataPelengkapPage: React.FC = () => {
                   return (
                     <tr key={p.id}>
                       <td className="py-2.5 px-3 font-bold text-zinc-900">{s?.nama || 'Siswa'}</td>
-                      <td className="py-2.5 px-3 font-semibold text-emerald-800">{p.jenis}</td>
+                      <td className="py-2.5 px-3 font-semibold text-[#3B63F6]">{p.jenis}</td>
                       <td className="py-2.5 px-3 text-zinc-600">{p.keterangan}</td>
                       <td className="py-2.5 px-3 text-right">
                         <button
@@ -395,7 +395,7 @@ export const DataPelengkapPage: React.FC = () => {
                       navigator.clipboard.writeText(txt);
                       toast('Catatan disalin ke clipboard.', 'success');
                     }}
-                    className="inline-flex items-center gap-1 rounded-full bg-emerald-800 text-white px-3 py-1.5 text-[11px] font-semibold shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#141418] text-white px-3 py-1.5 text-[11px] font-semibold shrink-0 cursor-pointer"
                   >
                     <Copy className="h-3 w-3" /> Salin
                   </button>

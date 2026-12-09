@@ -72,7 +72,7 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
         {/* Left White Hero Card (matching reference) */}
         <div className="lg:col-span-5 bento-card p-7 flex flex-col justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 text-emerald-800 px-3 py-1 text-xs font-bold mb-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50/90 text-indigo-800 px-3 py-1 text-xs font-bold mb-4">
               <ShieldCheck className="h-3.5 w-3.5" /> NPSN {data.sekolah.npsn} • Akreditasi {data.sekolah.akreditasi}
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 leading-tight">
@@ -99,77 +99,77 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap gap-2.5 mt-6">
             <button
               onClick={() => onNavigate('data-siswa')}
-              className="rounded-xl bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 font-semibold px-4 py-2.5 text-xs transition cursor-pointer"
+              className="rounded-full bg-white hover:bg-zinc-50 border border-black/[0.07] text-[#141418] font-semibold px-5 py-2.5 text-xs shadow-xs transition cursor-pointer"
             >
               Kelola Siswa
             </button>
             <button
               onClick={() => onNavigate('cetak')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-4 py-2.5 text-xs shadow-sm transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs shadow-[0_8px_20px_-6px_rgba(20,20,24,0.45)] transition cursor-pointer"
             >
               Cetak Rapor <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Center Stack: Refined Champagne-Amber Card + Deep Forest Card */}
+        {/* Center Stack: Pastel Pearl-Lavender Card + Iridescent Sky-Violet Card */}
         <div className="lg:col-span-4 flex flex-col gap-5">
-          {/* Refined Warm Champagne Card */}
-          <div className="bento-amber p-6 text-zinc-900 flex flex-col justify-between flex-1">
+          {/* Pastel Pearl-Lavender Card */}
+          <div className="bento-amber p-6 text-[#141418] flex flex-col justify-between flex-1">
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-amber-800/80">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-600/80">
                   Kelas Aktif • {data.sekolah.kurikulum || 'Kurikulum Merdeka'}
                 </div>
-                <div className="text-2xl font-extrabold text-zinc-900 mt-1">
+                <div className="text-2xl font-extrabold text-[#141418] mt-1">
                   {kelasInfo.label} ({data.sekolah.namaRombel[data.kelasAktif] || kelasInfo.romawi})
                 </div>
               </div>
-              <div className="h-10 w-10 rounded-xl bg-amber-500/15 text-amber-800 flex items-center justify-center">
+              <div className="h-10 w-10 rounded-2xl bg-white/80 text-[#447BFF] shadow-xs flex items-center justify-center">
                 <Users className="h-5 w-5" />
               </div>
             </div>
             <div className="mt-4 flex items-end justify-between">
               <div>
-                <div className="text-2xl font-extrabold text-zinc-900">{siswaKelas.length}</div>
+                <div className="text-2xl font-extrabold text-[#141418]">{siswaKelas.length}</div>
                 <div className="text-xs text-zinc-600">Peserta Didik Terdaftar</div>
               </div>
               <button
                 onClick={() => onNavigate('nilai-pelajaran')}
-                className="rounded-xl bg-white text-zinc-900 border border-amber-200/90 font-semibold px-4 py-2 text-xs shadow-2xs hover:bg-amber-50 transition cursor-pointer"
+                className="rounded-full bg-white text-[#141418] border border-white font-semibold px-4 py-2 text-xs shadow-[0_6px_16px_-6px_rgba(68,123,255,0.28)] hover:bg-blue-50/70 transition cursor-pointer"
               >
                 Input Nilai
               </button>
             </div>
           </div>
 
-          {/* Deep Emerald Card */}
+          {/* Iridescent Sky-Blue -> Violet Card */}
           <div className="bento-emerald p-6 text-white flex flex-col justify-between flex-1">
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-200/90">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
                   Semester {semester} • {data.sekolah.tahunAjaran}
                 </div>
                 <div className="text-xl font-bold mt-1">Export PDF &amp; Word Siap</div>
               </div>
-              <div className="h-10 w-10 rounded-xl bg-white/10 flex items-center justify-center">
-                <Printer className="h-5 w-5 text-emerald-100" />
+              <div className="h-10 w-10 rounded-2xl bg-white/18 backdrop-blur-xs flex items-center justify-center">
+                <Printer className="h-5 w-5 text-white" />
               </div>
             </div>
-            <p className="text-xs text-emerald-100/80 mt-2 leading-relaxed">
+            <p className="text-xs text-white/85 mt-2 leading-relaxed">
               Rapor Nilai, Cover &amp; Data Siswa, Mutasi, Legger Landscape, dan Laporan Kokurikuler
               tersedia dalam format PDF &amp; Word (.docx).
             </p>
             <div className="mt-4 flex gap-2">
               <button
                 onClick={() => onNavigate('legger')}
-                className="rounded-xl bg-white/12 hover:bg-white/20 text-white font-semibold px-4 py-2 text-xs transition cursor-pointer"
+                className="rounded-full bg-white/18 hover:bg-white/28 text-white font-semibold px-4 py-2 text-xs backdrop-blur-xs transition cursor-pointer"
               >
                 Buka Legger
               </button>
               <button
                 onClick={() => onNavigate('cetak')}
-                className="rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 font-semibold px-4 py-2 text-xs transition cursor-pointer"
+                className="rounded-full bg-white hover:bg-blue-50 text-[#141418] font-semibold px-4 py-2 text-xs shadow-sm transition cursor-pointer"
               >
                 Cetak Sekarang
               </button>
@@ -183,19 +183,19 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">Ringkasan Data</div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
-                <BookOpen className="h-4 w-4 text-emerald-700" /> Mata Pelajaran
+                <BookOpen className="h-4 w-4 text-[#447BFF]" /> Mata Pelajaran
               </span>
               <span className="font-bold text-sm text-zinc-900">{data.mapel.length}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
-                <ClipboardCheck className="h-4 w-4 text-amber-600" /> TP Semester {semester}
+                <ClipboardCheck className="h-4 w-4 text-[#8A6BFF]" /> TP Semester {semester}
               </span>
               <span className="font-bold text-sm text-zinc-900">{tpCount}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
-                <FileSpreadsheet className="h-4 w-4 text-emerald-700" /> Total Siswa (1–6)
+                <FileSpreadsheet className="h-4 w-4 text-[#447BFF]" /> Total Siswa (1–6)
               </span>
               <span className="font-bold text-sm text-zinc-900">{data.siswa.length}</span>
             </div>
@@ -212,7 +212,7 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             <div className="space-y-2 mt-4">
               <button
                 onClick={handleBackup}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-2.5 text-xs transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2.5 text-xs transition cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" /> Backup Data (JSON)
               </button>
@@ -254,21 +254,21 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
                 onClick={() => setKelasAktif(k.key)}
                 className={`rounded-2xl p-4 text-left transition-all duration-200 border cursor-pointer ${
                   active
-                    ? 'bg-[#0B513E] text-white border-[#0B513E] shadow-md shadow-emerald-950/15'
-                    : 'bg-[#F8F9F8] hover:bg-white hover:shadow-xs text-zinc-800 border-zinc-200/70'
+                    ? 'bg-gradient-to-br from-[#4CC3FF] via-[#447BFF] to-[#8A6BFF] text-white border-white/30 shadow-[0_14px_28px_-12px_rgba(68,123,255,0.5)]'
+                    : 'bg-white/75 hover:bg-white hover:shadow-sm text-[#141418] border-white shadow-[0_4px_14px_-8px_rgba(20,20,30,0.08)]'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${
-                      active ? 'bg-white/18 text-white' : 'bg-white text-zinc-600 border border-zinc-200/70'
+                    className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                      active ? 'bg-white/22 text-white' : 'bg-[#F3F1EC] text-zinc-600'
                     }`}
                   >
                     {data.sekolah.namaRombel[k.key] || k.romawi}
                   </span>
                 </div>
                 <div className="text-lg font-extrabold mt-3">{k.label}</div>
-                <div className={`text-xs mt-0.5 ${active ? 'text-emerald-100' : 'text-zinc-500'}`}>
+                <div className={`text-xs mt-0.5 ${active ? 'text-white/85' : 'text-zinc-500'}`}>
                   {count} siswa
                 </div>
               </button>

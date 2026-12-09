@@ -61,8 +61,9 @@
 @layer base {
   body {
     font-family: 'SIGText', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-    background-color: #F6F7F6;
-    color: #18181B;
+    background: linear-gradient(155deg, #F6F3EE 0%, #EFECE6 55%, #EAE6DF 100%);
+    background-attachment: fixed;
+    color: #141418;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -77,33 +78,45 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(24, 24, 27, 0.16);
+  background: rgba(20, 20, 24, 0.14);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(24, 24, 27, 0.28);
+  background: rgba(20, 20, 24, 0.26);
 }
 
-/* Apple Bento refined elevation & restrained palette */
+/* Apple Spatial Soft-UI / Clay-Glass Elevation */
 .bento-card {
-  background: #FFFFFF;
-  border-radius: 1.25rem;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 20px -10px rgba(15, 23, 42, 0.05);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 248, 244, 0.84) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 14px 34px -16px rgba(24, 24, 34, 0.11),
+    0 2px 6px rgba(24, 24, 34, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
 }
 
+/* Iridescent Sky-Blue -> Periwinkle Violet Card (Reference Center Hero) */
 .bento-emerald {
-  background: linear-gradient(145deg, #0D5B47 0%, #094133 100%);
-  border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 28px -12px rgba(9, 65, 51, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: linear-gradient(158deg, #4CC3FF 0%, #447BFF 50%, #8A6BFF 100%);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 20px 44px -16px rgba(68, 123, 255, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5);
 }
 
+/* Soft Iridescent Pearl-Rose-Lavender-Sky Card (Reference Top-Right Widget) */
 .bento-amber {
-  background: linear-gradient(145deg, #FFFDF7 0%, #FEF5E0 100%);
-  border-radius: 1.25rem;
-  border: 1px solid rgba(217, 119, 6, 0.18);
-  box-shadow: 0 1px 2px rgba(180, 83, 9, 0.04), 0 8px 22px -12px rgba(180, 83, 9, 0.12);
+  background: linear-gradient(142deg, #FFF9FB 0%, #F4E6FC 48%, #E1EEFF 100%);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 14px 34px -16px rgba(124, 92, 230, 0.18),
+    0 2px 6px rgba(24, 24, 34, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 .glass-panel {

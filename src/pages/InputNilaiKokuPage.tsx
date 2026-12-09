@@ -99,13 +99,13 @@ export const InputNilaiKokuPage: React.FC = () => {
             </button>
             <button
               onClick={() => exportKokuPdf(data, kelasKey, semester, koku, siswaList)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               <FileDown className="h-3.5 w-3.5" /> Export PDF
             </button>
             <button
               onClick={() => exportKokuWord(data, kelasKey, semester, koku, siswaList)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               <FileText className="h-3.5 w-3.5" /> Export Word (.docx)
             </button>
@@ -137,7 +137,7 @@ export const InputNilaiKokuPage: React.FC = () => {
           </select>
           <button
             onClick={handleBulk}
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
           >
             <Wand2 className="h-3.5 w-3.5" /> Isi Semua
           </button>
@@ -153,15 +153,15 @@ export const InputNilaiKokuPage: React.FC = () => {
           <div className="overflow-x-auto rounded-xl border border-zinc-200/70">
           <table className="w-full text-left border-separate border-spacing-0 text-xs">
             <thead>
-              <tr className="bg-emerald-900 text-white text-[11px] uppercase whitespace-nowrap">
-                <th className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-emerald-800 sticky left-0 z-20 bg-emerald-900">
+              <tr className="bg-[#181A22] text-white text-[11px] uppercase whitespace-nowrap">
+                <th className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/10 sticky left-0 z-20 bg-[#181A22]">
                   No
                 </th>
-                <th className="py-3 px-3 min-w-[180px] border-r border-emerald-800 sticky left-[44px] z-20 bg-emerald-900 shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]">
+                <th className="py-3 px-3 min-w-[180px] border-r border-white/10 sticky left-[44px] z-20 bg-[#181A22] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]">
                   Nama Siswa
                 </th>
                 {dims.map((d) => (
-                  <th key={d!.id} className="py-3 px-2 text-center min-w-[110px] border-r border-emerald-800">{d!.nama}</th>
+                  <th key={d!.id} className="py-3 px-2 text-center min-w-[110px] border-r border-white/10">{d!.nama}</th>
                 ))}
                 <th className="py-3 px-3 min-w-[260px]">Preview Deskripsi Rapor</th>
               </tr>
@@ -180,11 +180,11 @@ export const InputNilaiKokuPage: React.FC = () => {
                   .filter(Boolean)
                   .join(' ');
                 return (
-                  <tr key={s.id} className="group hover:bg-[#f0fdf4] transition-colors">
-                    <td className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center text-zinc-400 border-b border-r border-zinc-100 sticky left-0 z-10 bg-white group-hover:bg-[#f0fdf4]">
+                  <tr key={s.id} className="group hover:bg-[#F4F6FD] transition-colors">
+                    <td className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center text-zinc-400 border-b border-r border-zinc-100 sticky left-0 z-10 bg-white group-hover:bg-[#F4F6FD]">
                       {i + 1}
                     </td>
-                    <td className="py-2.5 px-3 font-semibold text-zinc-900 border-b border-r border-zinc-200 sticky left-[44px] z-10 bg-white group-hover:bg-[#f0fdf4] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.14)] whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-semibold text-zinc-900 border-b border-r border-zinc-200 sticky left-[44px] z-10 bg-white group-hover:bg-[#F4F6FD] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.14)] whitespace-nowrap">
                       {s.nama}
                     </td>
                     {dims.map((d) => (
@@ -225,7 +225,7 @@ export const InputNilaiKokuPage: React.FC = () => {
             <div className="space-y-2.5">
               {(['SB', 'B', 'C', 'K'] as (keyof KokuPredikatConfig)[]).map((kode) => (
                 <div key={kode} className="flex items-center gap-3">
-                  <span className="w-12 text-center rounded-xl bg-emerald-50 text-emerald-900 font-extrabold py-2 text-xs">
+                  <span className="w-12 text-center rounded-xl bg-indigo-50/90 text-indigo-900 font-extrabold py-2 text-xs">
                     {kode}
                   </span>
                   <input
@@ -257,7 +257,7 @@ export const InputNilaiKokuPage: React.FC = () => {
                   setShowPredikatModal(false);
                   toast('Label predikat Kokurikuler diperbarui.', 'success');
                 }}
-                className="rounded-full bg-emerald-800 text-white px-5 py-2 text-xs font-semibold cursor-pointer"
+                className="rounded-full bg-[#141418] text-white px-5 py-2 text-xs font-semibold cursor-pointer"
               >
                 Selesai
               </button>

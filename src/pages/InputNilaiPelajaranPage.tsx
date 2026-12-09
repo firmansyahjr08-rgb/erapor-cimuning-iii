@@ -177,7 +177,7 @@ export const InputNilaiPelajaranPage: React.FC = () => {
           </button>
           <button
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Upload className="h-3.5 w-3.5" /> Impor Excel
           </button>
@@ -190,7 +190,7 @@ export const InputNilaiPelajaranPage: React.FC = () => {
         <select
           value={selectedMapelId}
           onChange={(e) => setSelectedMapelId(e.target.value)}
-          className="rounded-full bg-[#F5F5F2] border border-zinc-200 px-4 py-2 text-xs font-bold text-zinc-800 outline-none focus:border-emerald-600"
+          className="rounded-full bg-[#F5F5F2] border border-zinc-200 px-4 py-2 text-xs font-bold text-zinc-800 outline-none focus:border-[#447BFF]"
         >
           {data.mapel.map((m) => (
             <option key={m.id} value={m.id}>{m.nama}</option>
@@ -240,20 +240,20 @@ export const InputNilaiPelajaranPage: React.FC = () => {
         <div className="overflow-x-auto rounded-xl border border-zinc-200/70">
         <table className="w-full text-left border-separate border-spacing-0 text-xs whitespace-nowrap">
           <thead>
-            <tr className="bg-emerald-900 text-white text-[11px] uppercase">
-              <th className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-emerald-800 sticky left-0 z-20 bg-emerald-900">
+            <tr className="bg-[#181A22] text-white text-[11px] uppercase">
+              <th className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/10 sticky left-0 z-20 bg-[#181A22]">
                 No
               </th>
-              <th className="py-3 px-3 min-w-[180px] border-r border-emerald-800 sticky left-[44px] z-20 bg-emerald-900 shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]">
+              <th className="py-3 px-3 min-w-[180px] border-r border-white/10 sticky left-[44px] z-20 bg-[#181A22] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]">
                 Nama Peserta Didik
               </th>
               {tps.map((tp, idx) => (
-                <th key={tp.id} className="py-3 px-2 text-center w-20 border-r border-emerald-800" title={tp.deskripsi}>
+                <th key={tp.id} className="py-3 px-2 text-center w-20 border-r border-white/10" title={tp.deskripsi}>
                   TP {idx + 1}
                 </th>
               ))}
-              <th className="py-3 px-2 text-center w-20 border-r border-emerald-800">PAS</th>
-              <th className="py-3 px-2 text-center w-20 text-amber-300 border-r border-emerald-800">Akhir</th>
+              <th className="py-3 px-2 text-center w-20 border-r border-white/10">PAS</th>
+              <th className="py-3 px-2 text-center w-20 text-[#7DD3FC] border-r border-white/10">Akhir</th>
               <th className="py-3 px-2 text-center w-16">Pred.</th>
             </tr>
           </thead>
@@ -269,11 +269,11 @@ export const InputNilaiPelajaranPage: React.FC = () => {
                 const sc = bucket?.scores?.[s.id];
                 const calc = hitungNilaiMapelSiswa(data, kelasKey, semester, selectedMapelId, s.id);
                 return (
-                  <tr key={s.id} className="group hover:bg-[#f0fdf4] transition-colors">
-                    <td className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center text-zinc-400 border-b border-r border-zinc-100 sticky left-0 z-10 bg-white group-hover:bg-[#f0fdf4]">
+                  <tr key={s.id} className="group hover:bg-[#F4F6FD] transition-colors">
+                    <td className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center text-zinc-400 border-b border-r border-zinc-100 sticky left-0 z-10 bg-white group-hover:bg-[#F4F6FD]">
                       {i + 1}
                     </td>
-                    <td className="py-2.5 px-3 font-semibold text-zinc-900 border-b border-r border-zinc-200 sticky left-[44px] z-10 bg-white group-hover:bg-[#f0fdf4] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.14)]">
+                    <td className="py-2.5 px-3 font-semibold text-zinc-900 border-b border-r border-zinc-200 sticky left-[44px] z-10 bg-white group-hover:bg-[#F4F6FD] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.14)]">
                       {s.nama}
                     </td>
                     {tps.map((tp) => {
@@ -287,7 +287,7 @@ export const InputNilaiPelajaranPage: React.FC = () => {
                             step="0.5"
                             value={val ?? ''}
                             onChange={(e) => setTpScore(s.id, tp.id, e.target.value)}
-                            className="w-16 rounded-lg bg-[#F8F8F6] border border-zinc-200 px-2 py-1.5 text-center font-semibold outline-none focus:bg-white focus:border-emerald-600"
+                            className="w-16 rounded-lg bg-[#F8F8F6] border border-zinc-200 px-2 py-1.5 text-center font-semibold outline-none focus:bg-white focus:border-[#447BFF]"
                           />
                         </td>
                       );
@@ -303,12 +303,12 @@ export const InputNilaiPelajaranPage: React.FC = () => {
                         className="w-16 rounded-lg bg-amber-50/70 border border-amber-200 px-2 py-1.5 text-center font-semibold outline-none focus:bg-white focus:border-amber-500"
                       />
                     </td>
-                    <td className="py-2 px-2 text-center font-extrabold text-emerald-800 text-sm">
+                    <td className="py-2 px-2 text-center font-extrabold text-[#3B63F6] text-sm">
                       {calc.nilaiAkhir ?? '-'}
                     </td>
                     <td className="py-2 px-2 text-center">
                       {calc.predikat ? (
-                        <span className="inline-block rounded-full bg-emerald-100 text-emerald-900 font-bold px-2.5 py-0.5 text-[11px]">
+                        <span className="inline-block rounded-full bg-emerald-100 text-[#141418] font-bold px-2.5 py-0.5 text-[11px]">
                           {calc.predikat.huruf}
                         </span>
                       ) : (
@@ -374,7 +374,7 @@ export const InputNilaiPelajaranPage: React.FC = () => {
                   setShowPredikatModal(false);
                   toast('Predikat diperbarui dan langsung sinkron ke Rapor PDF & Word.', 'success');
                 }}
-                className="rounded-full bg-emerald-800 text-white font-semibold px-6 py-2 text-xs cursor-pointer"
+                className="rounded-full bg-[#141418] text-white font-semibold px-6 py-2 text-xs cursor-pointer"
               >
                 Selesai
               </button>

@@ -164,7 +164,7 @@ export const InputNilaiEkstraPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari nama siswa..."
-            className="w-full rounded-full bg-[#F8F8F6] border border-zinc-200 pl-9 pr-4 py-2 text-xs outline-none focus:bg-white focus:border-emerald-600"
+            className="w-full rounded-full bg-[#F8F8F6] border border-zinc-200 pl-9 pr-4 py-2 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
           />
         </div>
 
@@ -177,13 +177,13 @@ export const InputNilaiEkstraPage: React.FC = () => {
           </button>
           <button
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Upload className="h-3.5 w-3.5" /> Impor Excel
           </button>
           <button
             onClick={() => toast('Seluruh nilai ekstrakurikuler tersimpan otomatis di komputer ini.', 'success')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Save className="h-3.5 w-3.5" /> Simpan Nilai
           </button>
@@ -197,16 +197,16 @@ export const InputNilaiEkstraPage: React.FC = () => {
         <table className="w-full text-left border-separate border-spacing-0 text-xs whitespace-nowrap">
           <thead>
             {/* Row 1: Group Headers per Ekstrakurikuler */}
-            <tr className="bg-emerald-900 text-white text-[11px]">
+            <tr className="bg-[#181A22] text-white text-[11px]">
               <th
                 rowSpan={2}
-                className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-emerald-800 sticky left-0 z-20 bg-emerald-900"
+                className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/10 sticky left-0 z-20 bg-[#181A22]"
               >
                 No
               </th>
               <th
                 rowSpan={2}
-                className="py-3 px-3 min-w-[180px] border-r border-emerald-800 sticky left-[44px] z-20 bg-emerald-900 shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]"
+                className="py-3 px-3 min-w-[180px] border-r border-white/10 sticky left-[44px] z-20 bg-[#181A22] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]"
               >
                 Nama Siswa
               </th>
@@ -214,8 +214,8 @@ export const InputNilaiEkstraPage: React.FC = () => {
                 <th
                   key={ek.id}
                   colSpan={2}
-                  className={`py-2.5 px-3 text-center font-bold border-b border-emerald-800 ${
-                    idx < data.ekstrakurikuler.length - 1 ? 'border-r border-emerald-800' : 'rounded-tr-xl'
+                  className={`py-2.5 px-3 text-center font-bold border-b border-white/10 ${
+                    idx < data.ekstrakurikuler.length - 1 ? 'border-r border-white/10' : 'rounded-tr-xl'
                   }`}
                 >
                   {ek.nama}
@@ -259,11 +259,11 @@ export const InputNilaiEkstraPage: React.FC = () => {
               </tr>
             ) : (
               siswaList.map((s, i) => (
-                <tr key={s.id} className="group hover:bg-[#f0fdf4] transition-colors">
-                  <td className="py-2 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center text-zinc-400 border-b border-r border-zinc-100 sticky left-0 z-10 bg-white group-hover:bg-[#f0fdf4]">
+                <tr key={s.id} className="group hover:bg-[#F4F6FD] transition-colors">
+                  <td className="py-2 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center text-zinc-400 border-b border-r border-zinc-100 sticky left-0 z-10 bg-white group-hover:bg-[#F4F6FD]">
                     {i + 1}
                   </td>
-                  <td className="py-2 px-3 font-semibold text-zinc-900 border-b border-r border-zinc-200 sticky left-[44px] z-10 bg-white group-hover:bg-[#f0fdf4] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.14)]">
+                  <td className="py-2 px-3 font-semibold text-zinc-900 border-b border-r border-zinc-200 sticky left-[44px] z-10 bg-white group-hover:bg-[#F4F6FD] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.14)]">
                     {s.nama}
                   </td>
                   {data.ekstrakurikuler.map((ek) => {
@@ -281,7 +281,7 @@ export const InputNilaiEkstraPage: React.FC = () => {
                               const nextDesc = entry.keterangan || DEFAULT_EKSTRA_DESC[newP] || '';
                               setEntry(s.id, ek.id, newP, newP ? nextDesc : '');
                             }}
-                            className="w-full rounded-lg bg-[#F8F8F6] border border-zinc-200 px-2.5 py-1.5 text-xs font-medium outline-none focus:bg-white focus:border-emerald-600"
+                            className="w-full rounded-lg bg-[#F8F8F6] border border-zinc-200 px-2.5 py-1.5 text-xs font-medium outline-none focus:bg-white focus:border-[#447BFF]"
                           >
                             <option value="">-- Kosong --</option>
                             <option value="Sangat Baik">Sangat Baik</option>
@@ -295,7 +295,7 @@ export const InputNilaiEkstraPage: React.FC = () => {
                             value={entry.keterangan}
                             onChange={(e) => setEntry(s.id, ek.id, entry.predikat, e.target.value)}
                             placeholder="Capaian kompetensi..."
-                            className="w-full rounded-lg bg-[#F8F8F6] border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                            className="w-full rounded-lg bg-[#F8F8F6] border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
                           />
                         </td>
                       </React.Fragment>

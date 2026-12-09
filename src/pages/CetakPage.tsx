@@ -81,13 +81,13 @@ export const CetakPage: React.FC = () => {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => exportRaporPdf(data, kelasKey, semester, siswaList)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               <FileDown className="h-3.5 w-3.5" /> Semua Rapor (PDF)
             </button>
             <button
               onClick={() => exportRaporWord(data, kelasKey, semester, siswaList)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               <FileText className="h-3.5 w-3.5" /> Semua Rapor (Word)
             </button>
@@ -142,13 +142,13 @@ export const CetakPage: React.FC = () => {
                     </button>
                     <button
                       onClick={() => exportRaporPdf(data, kelasKey, semester, [s])}
-                      className="inline-flex items-center gap-1 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white px-3 py-1.5 font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-3 py-1.5 font-semibold cursor-pointer"
                     >
                       <FileDown className="h-3 w-3" /> PDF
                     </button>
                     <button
                       onClick={() => exportRaporWord(data, kelasKey, semester, [s])}
-                      className="inline-flex items-center gap-1 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 px-3 py-1.5 font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-3 py-1.5 font-semibold cursor-pointer"
                     >
                       <FileText className="h-3 w-3" /> Word
                     </button>
@@ -162,7 +162,7 @@ export const CetakPage: React.FC = () => {
                     </button>
                     <button
                       onClick={() => exportDataSiswaPdf(data, [s])}
-                      className="inline-flex items-center gap-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-3 py-1.5 font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#141418] px-3 py-1.5 font-semibold cursor-pointer"
                     >
                       <UserCheck className="h-3 w-3" /> PDF
                     </button>
@@ -197,7 +197,7 @@ export const CetakPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => exportRaporPdf(data, kelasKey, semester, [previewRapor])}
-                  className="inline-flex items-center gap-1 rounded-full bg-emerald-800 text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#141418] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
                 >
                   <FileDown className="h-3.5 w-3.5" /> Download PDF
                 </button>
@@ -301,7 +301,7 @@ export const CetakPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => exportDataSiswaPdf(data, [previewDataSiswa])}
-                  className="inline-flex items-center gap-1 rounded-full bg-emerald-800 text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#141418] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
                 >
                   <FileDown className="h-3.5 w-3.5" /> PDF
                 </button>
@@ -401,7 +401,7 @@ export const CetakPage: React.FC = () => {
               return (
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="sm:col-span-2 text-xs font-bold text-emerald-800">A. Keterangan Pindah Keluar</div>
+                    <div className="sm:col-span-2 text-xs font-bold text-[#3B63F6]">A. Keterangan Pindah Keluar</div>
                     <input className={inp} placeholder="Tanggal Pindah Keluar" value={mut.keluarTanggal} onChange={(e) => updateMutasi(mutasiSiswa.id, { keluarTanggal: e.target.value })} />
                     <input className={inp} placeholder="Kelas yang Ditinggalkan" value={mut.keluarKelas} onChange={(e) => updateMutasi(mutasiSiswa.id, { keluarKelas: e.target.value })} />
                     <input className={inp} placeholder="Alasan Pindah" value={mut.keluarAlasan} onChange={(e) => updateMutasi(mutasiSiswa.id, { keluarAlasan: e.target.value })} />
@@ -420,7 +420,7 @@ export const CetakPage: React.FC = () => {
                         toast('Data Mutasi tersimpan otomatis.', 'success');
                         exportMutasiPdf(data, kelasKey, semester, mutasiSiswa);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
                     >
                       <FileDown className="h-3.5 w-3.5" /> Export PDF
                     </button>

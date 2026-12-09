@@ -72,7 +72,7 @@ export const DataSekolahPage: React.FC = () => {
   };
 
   const inputCls =
-    'w-full rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-sm outline-none focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 transition';
+    'w-full rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-sm outline-none focus:bg-white focus:border-[#447BFF] focus:ring-4 focus:ring-[#447BFF]/15 transition';
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
@@ -85,7 +85,7 @@ export const DataSekolahPage: React.FC = () => {
         </div>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-6 py-2.5 text-sm shadow-md shadow-emerald-900/20 transition cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-6 py-2.5 text-sm shadow-md shadow-black/15 transition cursor-pointer"
         >
           <Save className="h-4 w-4" /> Simpan Perubahan
         </button>
@@ -116,7 +116,7 @@ export const DataSekolahPage: React.FC = () => {
             <button
               type="button"
               onClick={() => logoRef.current?.click()}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-2.5 text-xs cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2.5 text-xs cursor-pointer"
             >
               <ImagePlus className="h-3.5 w-3.5" /> Unggah Logo
             </button>
@@ -220,7 +220,7 @@ export const DataSekolahPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleAddKurikulum}
-                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-3.5 py-2 text-xs transition cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-3.5 py-2 text-xs transition cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Tambah
                 </button>
@@ -265,7 +265,7 @@ export const DataSekolahPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {KELAS_LIST.map((k) => (
             <div key={k.key} className="rounded-2xl bg-[#F8F8F6] border border-zinc-200/70 p-4 space-y-2.5">
-              <div className="text-xs font-bold text-emerald-800">{k.label}</div>
+              <div className="text-xs font-bold text-[#3B63F6]">{k.label}</div>
               <input
                 className={inputCls}
                 placeholder={`Label Rombel (mis. ${k.romawi} A)`}

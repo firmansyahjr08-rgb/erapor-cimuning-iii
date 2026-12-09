@@ -32,7 +32,7 @@ export const AkunPage: React.FC = () => {
   };
 
   const inp =
-    'w-full rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-sm outline-none focus:bg-white focus:border-emerald-600';
+    'w-full rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-sm outline-none focus:bg-white focus:border-[#447BFF]';
 
   return (
     <div className="max-w-xl space-y-5">
@@ -44,7 +44,7 @@ export const AkunPage: React.FC = () => {
       </div>
 
       <form onSubmit={handleSubmit} className="bento-card p-6 space-y-4">
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 text-emerald-800 px-3.5 py-1.5 text-xs font-bold">
+        <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50/90 text-indigo-800 px-3.5 py-1.5 text-xs font-bold">
           <ShieldCheck className="h-4 w-4" /> Password disimpan dalam bentuk hash SHA-256 + salt
         </div>
 
@@ -71,7 +71,7 @@ export const AkunPage: React.FC = () => {
 
         <div className="pt-2 border-t border-zinc-100 space-y-3">
           <div className="flex items-center gap-1.5 text-xs font-bold text-zinc-700">
-            <KeyRound className="h-3.5 w-3.5 text-amber-600" /> Pertanyaan Pemulihan (Reset Password)
+            <KeyRound className="h-3.5 w-3.5 text-[#8A6BFF]" /> Pertanyaan Pemulihan (Reset Password)
           </div>
           <input className={inp} value={recoveryQuestion} onChange={(e) => setRecoveryQuestion(e.target.value)} />
           <input
@@ -84,7 +84,7 @@ export const AkunPage: React.FC = () => {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-6 py-2.5 text-sm cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-6 py-2.5 text-sm cursor-pointer"
         >
           <Save className="h-4 w-4" /> Simpan Perubahan Akun
         </button>

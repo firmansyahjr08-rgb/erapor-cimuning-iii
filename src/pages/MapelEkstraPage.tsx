@@ -143,13 +143,13 @@ export const MapelEkstraPage: React.FC = () => {
         <div className="bento-card p-6 space-y-5">
           <form onSubmit={addMapel} className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <input
-              className="sm:col-span-5 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-emerald-600"
+              className="sm:col-span-5 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
               placeholder="Nama Mata Pelajaran"
               value={mapelNama}
               onChange={(e) => setMapelNama(e.target.value)}
             />
             <input
-              className="sm:col-span-2 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-emerald-600"
+              className="sm:col-span-2 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
               placeholder="Singkatan"
               value={mapelSingkatan}
               onChange={(e) => setMapelSingkatan(e.target.value)}
@@ -166,7 +166,7 @@ export const MapelEkstraPage: React.FC = () => {
             </select>
             <button
               type="submit"
-              className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-2.5 text-xs cursor-pointer"
+              className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2.5 text-xs cursor-pointer"
             >
               <Plus className="h-4 w-4" /> Tambah
             </button>
@@ -200,7 +200,7 @@ export const MapelEkstraPage: React.FC = () => {
                     <div className="sm:col-span-2 flex justify-end gap-1.5">
                       <button
                         onClick={() => saveEditMapel(m.id)}
-                        className="p-2 rounded-full bg-emerald-800 text-white cursor-pointer"
+                        className="p-2 rounded-full bg-[#141418] text-white cursor-pointer"
                         title="Simpan"
                       >
                         <Check className="h-3.5 w-3.5" />
@@ -217,7 +217,7 @@ export const MapelEkstraPage: React.FC = () => {
                 ) : (
                   <>
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="h-7 w-7 rounded-full bg-emerald-50 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">
+                      <span className="h-7 w-7 rounded-full bg-indigo-50/90 text-indigo-800 font-bold text-xs flex items-center justify-center shrink-0">
                         {i + 1}
                       </span>
                       <div className="min-w-0">
@@ -236,7 +236,7 @@ export const MapelEkstraPage: React.FC = () => {
                           setEditMapelSingkatan(m.singkatan);
                           setEditMapelAgama(m.agama || '');
                         }}
-                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer"
+                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#3B63F6] cursor-pointer"
                         title="Edit Mata Pelajaran"
                       >
                         <Edit3 className="h-4 w-4" />
@@ -265,12 +265,12 @@ export const MapelEkstraPage: React.FC = () => {
         <div className="bento-card p-6 space-y-5">
           <form onSubmit={addEkstra} className="flex gap-3">
             <input
-              className="flex-1 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-emerald-600"
+              className="flex-1 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
               placeholder="Nama Kegiatan Ekstrakurikuler (contoh: Pramuka, Pencak Silat)"
               value={ekstraNama}
               onChange={(e) => setEkstraNama(e.target.value)}
             />
-            <button type="submit" className="inline-flex items-center gap-1 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-5 py-2.5 text-xs cursor-pointer">
+            <button type="submit" className="inline-flex items-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer">
               <Plus className="h-4 w-4" /> Tambah
             </button>
           </form>
@@ -285,7 +285,7 @@ export const MapelEkstraPage: React.FC = () => {
                       value={editEkstraNama}
                       onChange={(e) => setEditEkstraNama(e.target.value)}
                     />
-                    <button onClick={() => saveEditEkstra(ek.id)} className="p-2 rounded-full bg-emerald-800 text-white cursor-pointer">
+                    <button onClick={() => saveEditEkstra(ek.id)} className="p-2 rounded-full bg-[#141418] text-white cursor-pointer">
                       <Check className="h-3.5 w-3.5" />
                     </button>
                     <button onClick={() => setEditEkstraId(null)} className="p-2 rounded-full bg-zinc-100 text-zinc-600 cursor-pointer">
@@ -304,7 +304,7 @@ export const MapelEkstraPage: React.FC = () => {
                           setEditEkstraId(ek.id);
                           setEditEkstraNama(ek.nama);
                         }}
-                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer"
+                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#3B63F6] cursor-pointer"
                         title="Edit Ekstrakurikuler"
                       >
                         <Edit3 className="h-4 w-4" />
@@ -334,12 +334,12 @@ export const MapelEkstraPage: React.FC = () => {
         <div className="bento-card p-6 space-y-5">
           <form onSubmit={addKoku} className="flex gap-3">
             <input
-              className="flex-1 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-emerald-600"
+              className="flex-1 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
               placeholder="Nama Kegiatan Kokurikuler / Projek P5"
               value={kokuNama}
               onChange={(e) => setKokuNama(e.target.value)}
             />
-            <button type="submit" className="inline-flex items-center gap-1 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-5 py-2.5 text-xs cursor-pointer">
+            <button type="submit" className="inline-flex items-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer">
               <Plus className="h-4 w-4" /> Tambah
             </button>
           </form>
@@ -354,7 +354,7 @@ export const MapelEkstraPage: React.FC = () => {
                       value={editKokuNama}
                       onChange={(e) => setEditKokuNama(e.target.value)}
                     />
-                    <button onClick={() => saveEditKoku(k.id)} className="p-2 rounded-full bg-emerald-800 text-white cursor-pointer">
+                    <button onClick={() => saveEditKoku(k.id)} className="p-2 rounded-full bg-[#141418] text-white cursor-pointer">
                       <Check className="h-3.5 w-3.5" />
                     </button>
                     <button onClick={() => setEditKokuId(null)} className="p-2 rounded-full bg-zinc-100 text-zinc-600 cursor-pointer">
@@ -364,7 +364,7 @@ export const MapelEkstraPage: React.FC = () => {
                 ) : (
                   <>
                     <div className="flex items-center gap-3">
-                      <span className="h-7 w-7 rounded-full bg-emerald-50 text-emerald-800 font-bold text-xs flex items-center justify-center">{i + 1}</span>
+                      <span className="h-7 w-7 rounded-full bg-indigo-50/90 text-indigo-800 font-bold text-xs flex items-center justify-center">{i + 1}</span>
                       <div>
                         <div className="text-sm font-bold text-zinc-900">{k.nama}</div>
                         <div className="text-[11px] text-zinc-500">{k.dimensiIds.length} dimensi dipilih (atur di menu Tujuan Pembelajaran)</div>
@@ -376,7 +376,7 @@ export const MapelEkstraPage: React.FC = () => {
                           setEditKokuId(k.id);
                           setEditKokuNama(k.nama);
                         }}
-                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer"
+                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#3B63F6] cursor-pointer"
                         title="Edit Kokurikuler"
                       >
                         <Edit3 className="h-4 w-4" />

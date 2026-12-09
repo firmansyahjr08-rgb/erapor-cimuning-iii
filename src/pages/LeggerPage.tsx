@@ -71,13 +71,13 @@ export const LeggerPage: React.FC = () => {
           </button>
           <button
             onClick={() => exportLeggerPdf(data, kelasKey, semester, modePeringkat)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <FileDown className="h-3.5 w-3.5" /> PDF Landscape
           </button>
           <button
             onClick={() => exportLeggerWord(data, kelasKey, semester, modePeringkat)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <FileText className="h-3.5 w-3.5" /> Word (.docx)
           </button>
@@ -95,30 +95,30 @@ export const LeggerPage: React.FC = () => {
         <table className="w-full text-left border-separate border-spacing-0 text-xs whitespace-nowrap">
           <thead>
             {/* Row 1: Grouped Headers matching Bangbin 6.1 */}
-            <tr className="bg-emerald-900 text-white text-[11px] uppercase">
-              <th rowSpan={2} className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-emerald-800 sticky left-0 z-20 bg-emerald-900">
+            <tr className="bg-[#181A22] text-white text-[11px] uppercase">
+              <th rowSpan={2} className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/10 sticky left-0 z-20 bg-[#181A22]">
                 No
               </th>
-              <th rowSpan={2} className="py-2.5 px-3 min-w-[180px] border-r border-emerald-800 sticky left-[44px] z-20 bg-emerald-900 shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]">
+              <th rowSpan={2} className="py-2.5 px-3 min-w-[180px] border-r border-white/10 sticky left-[44px] z-20 bg-[#181A22] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]">
                 Nama Siswa
               </th>
-              <th colSpan={akademikColCount} className="py-2 px-2 text-center border-b border-r border-emerald-800">
+              <th colSpan={akademikColCount} className="py-2 px-2 text-center border-b border-r border-white/10">
                 Nilai Akademik
               </th>
-              <th colSpan={4} className="py-2 px-2 text-center border-b border-r border-emerald-800 bg-emerald-950/50">
+              <th colSpan={4} className="py-2 px-2 text-center border-b border-r border-white/10 bg-[#11131A]/70">
                 Absensi
               </th>
               {data.kokurikuler.length > 0 && (
-                <th colSpan={data.kokurikuler.length} className="py-2 px-2 text-center border-b border-r border-emerald-800">
+                <th colSpan={data.kokurikuler.length} className="py-2 px-2 text-center border-b border-r border-white/10">
                   Kegiatan Kokurikuler
                 </th>
               )}
               {data.ekstrakurikuler.length > 0 && (
-                <th colSpan={data.ekstrakurikuler.length} className="py-2 px-2 text-center border-b border-r border-emerald-800 bg-emerald-950/50">
+                <th colSpan={data.ekstrakurikuler.length} className="py-2 px-2 text-center border-b border-r border-white/10 bg-[#11131A]/70">
                   Kegiatan Ekstrakurikuler
                 </th>
               )}
-              <th rowSpan={2} className="py-2.5 px-2.5 text-center border-r border-emerald-800">
+              <th rowSpan={2} className="py-2.5 px-2.5 text-center border-r border-white/10">
                 Rank
               </th>
               <th rowSpan={2} className="py-2.5 px-3 rounded-tr-xl min-w-[140px]">
@@ -127,7 +127,7 @@ export const LeggerPage: React.FC = () => {
             </tr>
 
             {/* Row 2: Sub-column Headers */}
-            <tr className="bg-emerald-800 text-emerald-50 text-[11px]">
+            <tr className="bg-[#141418] text-emerald-50 text-[11px]">
               {hasAgamaMapel && (
                 <th className="py-2 px-2 text-center border-r border-emerald-700/60" title="Pendidikan Agama (otomatis sesuai agama siswa)">
                   Agama
@@ -138,10 +138,10 @@ export const LeggerPage: React.FC = () => {
                   {m.singkatan}
                 </th>
               ))}
-              <th className="py-2 px-2 text-center bg-emerald-950/60 text-amber-300 font-bold border-r border-emerald-700/60">
+              <th className="py-2 px-2 text-center bg-emerald-950/60 text-[#7DD3FC] font-bold border-r border-emerald-700/60">
                 JML
               </th>
-              <th className="py-2 px-2 text-center bg-emerald-950/60 text-amber-300 font-bold border-r border-emerald-700/60">
+              <th className="py-2 px-2 text-center bg-emerald-950/60 text-[#7DD3FC] font-bold border-r border-emerald-700/60">
                 RR
               </th>
               <th className="py-2 px-2 text-center border-r border-emerald-700/60">S</th>
@@ -170,11 +170,11 @@ export const LeggerPage: React.FC = () => {
               </tr>
             ) : (
               displayRows.map((r, i) => (
-                <tr key={r.siswa.id} className="group hover:bg-[#f0fdf4] transition-colors">
-                  <td className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center text-zinc-400 border-b border-r border-zinc-100 sticky left-0 z-10 bg-white group-hover:bg-[#f0fdf4]">
+                <tr key={r.siswa.id} className="group hover:bg-[#F4F6FD] transition-colors">
+                  <td className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center text-zinc-400 border-b border-r border-zinc-100 sticky left-0 z-10 bg-white group-hover:bg-[#F4F6FD]">
                     {i + 1}
                   </td>
-                  <td className="py-2.5 px-3 font-bold text-zinc-900 border-b border-r border-zinc-200 sticky left-[44px] z-10 bg-white group-hover:bg-[#f0fdf4] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.14)]">
+                  <td className="py-2.5 px-3 font-bold text-zinc-900 border-b border-r border-zinc-200 sticky left-[44px] z-10 bg-white group-hover:bg-[#F4F6FD] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.14)]">
                     {r.siswa.nama}
                   </td>
                   {hasAgamaMapel && (
@@ -187,10 +187,10 @@ export const LeggerPage: React.FC = () => {
                       {r.nilaiPerMapel[m.id] ?? '-'}
                     </td>
                   ))}
-                  <td className="py-2.5 px-2 text-center font-extrabold text-emerald-900 bg-emerald-50/60 border-r border-zinc-100">
+                  <td className="py-2.5 px-2 text-center font-extrabold text-[#141418] bg-emerald-50/60 border-r border-zinc-100">
                     {r.jumlah}
                   </td>
-                  <td className="py-2.5 px-2 text-center font-bold text-emerald-900 bg-emerald-50/60 border-r border-zinc-200">
+                  <td className="py-2.5 px-2 text-center font-bold text-[#141418] bg-emerald-50/60 border-r border-zinc-200">
                     {r.rataRata}
                   </td>
                   <td className="py-2.5 px-2 text-center text-zinc-600 border-r border-zinc-100">{r.absensi.sakit}</td>

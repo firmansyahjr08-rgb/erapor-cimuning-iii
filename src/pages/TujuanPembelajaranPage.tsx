@@ -185,7 +185,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
             <select
               value={selectedMapelId}
               onChange={(e) => setSelectedMapelId(e.target.value)}
-              className="rounded-full bg-[#F5F5F2] border border-zinc-200 px-4 py-2 text-xs font-bold text-zinc-800 outline-none focus:border-emerald-600"
+              className="rounded-full bg-[#F5F5F2] border border-zinc-200 px-4 py-2 text-xs font-bold text-zinc-800 outline-none focus:border-[#447BFF]"
             >
               {data.mapel.map((m) => (
                 <option key={m.id} value={m.id}>{m.nama}</option>
@@ -194,7 +194,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
 
             <button
               onClick={handleOpenMaster}
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 font-semibold px-4 py-2 text-xs shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 font-semibold px-4 py-2 text-xs shadow-sm cursor-pointer"
             >
               <BookMarked className="h-3.5 w-3.5" /> Ambil dari Bank Master {kelasInfo.label}
             </button>
@@ -205,11 +205,11 @@ export const TujuanPembelajaranPage: React.FC = () => {
               value={newTp}
               onChange={(e) => setNewTp(e.target.value)}
               placeholder="Tulis deskripsi Tujuan Pembelajaran baru..."
-              className="flex-1 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-emerald-600"
+              className="flex-1 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2.5 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-5 py-2.5 text-xs cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer"
             >
               <Plus className="h-4 w-4" /> Tambah TP
             </button>
@@ -224,7 +224,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
               currentTps.map((tp, idx) => (
                 <div key={tp.id} className="py-3 flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <span className="h-6 w-6 rounded-full bg-emerald-50 text-emerald-800 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="h-6 w-6 rounded-full bg-indigo-50/90 text-indigo-800 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                       TP{idx + 1}
                     </span>
                     <span className="text-xs text-zinc-800 leading-relaxed">{tp.deskripsi}</span>
@@ -252,7 +252,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
           <div className="flex justify-end">
             <button
               onClick={() => setShowDimensiModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 font-semibold px-4 py-2 text-xs shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 font-semibold px-4 py-2 text-xs shadow-sm cursor-pointer"
             >
               <Settings2 className="h-3.5 w-3.5" /> Kelola Master Dimensi ({data.dimensiMaster.length})
             </button>
@@ -347,7 +347,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="sm:col-span-2 rounded-full bg-emerald-800 text-white font-semibold py-2 text-xs cursor-pointer"
+                  className="sm:col-span-2 rounded-full bg-[#141418] text-white font-semibold py-2 text-xs cursor-pointer"
                 >
                   + Tambah
                 </button>
@@ -401,7 +401,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
               </div>
             </div>
             <div className="px-6 py-3.5 border-t border-zinc-100 flex justify-end">
-              <button onClick={() => setShowDimensiModal(false)} className="rounded-full bg-emerald-800 text-white px-5 py-2 text-xs font-semibold cursor-pointer">
+              <button onClick={() => setShowDimensiModal(false)} className="rounded-full bg-[#141418] text-white px-5 py-2 text-xs font-semibold cursor-pointer">
                 Selesai
               </button>
             </div>
@@ -439,7 +439,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                     }
                     setCheckedMaster([]);
                   }}
-                  className="sm:col-span-4 rounded-xl bg-[#F5F5F2] border border-zinc-200 px-3.5 py-2 text-xs font-bold text-emerald-900"
+                  className="sm:col-span-4 rounded-xl bg-[#F5F5F2] border border-zinc-200 px-3.5 py-2 text-xs font-bold text-[#141418]"
                 >
                   {KELAS_LIST.map((k) => (
                     <option key={k.key} value={k.key}>
@@ -466,11 +466,11 @@ export const TujuanPembelajaranPage: React.FC = () => {
                   value={newMasterTp}
                   onChange={(e) => setNewMasterTp(e.target.value)}
                   placeholder={`Tambah TP baru ke Bank Master (${getKelasInfo(masterKelas).label})...`}
-                  className="flex-1 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:bg-white focus:border-emerald-600"
+                  className="flex-1 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:bg-white focus:border-[#447BFF]"
                 />
                 <button
                   type="submit"
-                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 px-3.5 py-2 text-xs font-semibold cursor-pointer transition"
+                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-3.5 py-2 text-xs font-semibold cursor-pointer transition"
                 >
                   <Plus className="h-3.5 w-3.5" /> Tambah ke Bank
                 </button>
@@ -483,7 +483,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                     <div
                       key={`custom-${idx}`}
                       className={`flex items-start gap-2.5 p-3 rounded-xl border text-xs ${
-                        checked ? 'bg-emerald-50 border-emerald-500' : 'bg-amber-50/40 border-amber-200/80'
+                        checked ? 'bg-indigo-50/80 border-indigo-400' : 'bg-amber-50/40 border-amber-200/80'
                       }`}
                     >
                       <label className="flex-1 flex items-start gap-2.5 cursor-pointer">
@@ -495,7 +495,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                               checked ? prev.filter((x) => x !== desc) : [...prev, desc]
                             )
                           }
-                          className="mt-0.5 accent-emerald-700"
+                          className="mt-0.5 accent-[#447BFF]"
                         />
                         <span className="flex-1">
                           <span className="inline-block mr-1.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px] px-2 py-0.5">
@@ -522,7 +522,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                     <label
                       key={`builtin-${idx}`}
                       className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer text-xs ${
-                        checked ? 'bg-emerald-50 border-emerald-500' : 'bg-[#F8F8F6] border-zinc-200/70'
+                        checked ? 'bg-indigo-50/80 border-indigo-400' : 'bg-[#F8F8F6] border-zinc-200/70'
                       }`}
                     >
                       <input
@@ -533,7 +533,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                             checked ? prev.filter((x) => x !== desc) : [...prev, desc]
                           )
                         }
-                        className="mt-0.5 accent-emerald-700"
+                        className="mt-0.5 accent-[#447BFF]"
                       />
                       <span>{desc}</span>
                     </label>
@@ -556,7 +556,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                 <button
                   onClick={handleApplyMaster}
                   disabled={checkedMaster.length === 0}
-                  className="rounded-full bg-emerald-800 hover:bg-emerald-900 disabled:opacity-50 text-white px-5 py-2 text-xs font-semibold cursor-pointer"
+                  className="rounded-full bg-[#141418] hover:bg-[#27272E] disabled:opacity-50 text-white px-5 py-2 text-xs font-semibold cursor-pointer"
                 >
                   Tambahkan TP Terpilih
                 </button>
