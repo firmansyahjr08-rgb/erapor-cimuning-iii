@@ -99,13 +99,13 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap gap-2.5 mt-6">
             <button
               onClick={() => onNavigate('data-siswa')}
-              className="rounded-full bg-white hover:bg-zinc-50 border border-black/[0.07] text-[#141418] font-semibold px-5 py-2.5 text-xs shadow-xs transition cursor-pointer"
+              className="rounded-full bg-white/85 hover:bg-white border border-white/95 text-[#141418] font-semibold px-5 py-2.5 text-xs shadow-[0_6px_16px_-6px_rgba(30,48,95,0.14),inset_0_1px_1px_rgba(255,255,255,1)] transition cursor-pointer"
             >
               Kelola Siswa
             </button>
             <button
               onClick={() => onNavigate('cetak')}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs shadow-[0_8px_20px_-6px_rgba(20,20,24,0.45)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs shadow-[0_10px_22px_-8px_rgba(20,20,24,0.45)] transition cursor-pointer"
             >
               Cetak Rapor <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -136,7 +136,7 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
               </div>
               <button
                 onClick={() => onNavigate('nilai-pelajaran')}
-                className="rounded-full bg-white text-[#141418] border border-white font-semibold px-4 py-2 text-xs shadow-[0_6px_16px_-6px_rgba(68,123,255,0.28)] hover:bg-blue-50/70 transition cursor-pointer"
+                className="rounded-full bg-white/85 hover:bg-white text-[#141418] border border-white/95 font-semibold px-4 py-2 text-xs shadow-[0_6px_16px_-6px_rgba(30,48,95,0.14),inset_0_1px_1px_rgba(255,255,255,1)] transition cursor-pointer"
               >
                 Input Nilai
               </button>
@@ -163,13 +163,13 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             <div className="mt-4 flex gap-2">
               <button
                 onClick={() => onNavigate('legger')}
-                className="rounded-full bg-white/18 hover:bg-white/28 text-white font-semibold px-4 py-2 text-xs backdrop-blur-xs transition cursor-pointer"
+                className="rounded-full bg-white/85 hover:bg-white text-[#141418] border border-white/95 font-semibold px-4 py-2 text-xs shadow-[0_6px_16px_-6px_rgba(30,48,95,0.18)] transition cursor-pointer"
               >
                 Buka Legger
               </button>
               <button
                 onClick={() => onNavigate('cetak')}
-                className="rounded-full bg-white hover:bg-blue-50 text-[#141418] font-semibold px-4 py-2 text-xs shadow-sm transition cursor-pointer"
+                className="rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-4 py-2 text-xs shadow-[0_10px_22px_-8px_rgba(20,20,24,0.45)] transition cursor-pointer"
               >
                 Cetak Sekarang
               </button>
@@ -212,20 +212,20 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             <div className="space-y-2 mt-4">
               <button
                 onClick={handleBackup}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2.5 text-xs transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2.5 text-xs shadow-[0_10px_22px_-8px_rgba(20,20,24,0.45)] transition cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" /> Backup Data (JSON)
               </button>
               <button
                 onClick={() => fileRef.current?.click()}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold py-2.5 text-xs transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white/85 hover:bg-white border border-white/95 text-[#141418] font-semibold py-2.5 text-xs shadow-[0_6px_16px_-6px_rgba(30,48,95,0.14),inset_0_1px_1px_rgba(255,255,255,1)] transition cursor-pointer"
               >
                 <Upload className="h-3.5 w-3.5" /> Restore Backup
               </button>
               <input ref={fileRef} type="file" accept=".json" onChange={handleRestore} className="hidden" />
               <button
                 onClick={handleReset}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold py-2 text-xs transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-rose-50/85 hover:bg-rose-100/90 border border-rose-200/70 text-rose-700 font-semibold py-2 text-xs transition cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Reset Data Awal
               </button>

@@ -177,7 +177,7 @@ export const InputNilaiPelajaranPage: React.FC = () => {
           </button>
           <button
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/85 hover:bg-white text-[#141418] border border-white/95 shadow-[0_6px_16px_-6px_rgba(30,48,95,0.14),inset_0_1px_1px_rgba(255,255,255,1)] px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Upload className="h-3.5 w-3.5" /> Impor Excel
           </button>

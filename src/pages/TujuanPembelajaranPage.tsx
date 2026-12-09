@@ -194,7 +194,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
 
             <button
               onClick={handleOpenMaster}
-              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 font-semibold px-4 py-2 text-xs shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/85 hover:bg-white text-[#141418] border border-white/95 shadow-[0_6px_16px_-6px_rgba(30,48,95,0.14),inset_0_1px_1px_rgba(255,255,255,1)] font-semibold px-4 py-2 text-xs shadow-sm cursor-pointer"
             >
               <BookMarked className="h-3.5 w-3.5" /> Ambil dari Bank Master {kelasInfo.label}
             </button>
@@ -252,7 +252,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
           <div className="flex justify-end">
             <button
               onClick={() => setShowDimensiModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 font-semibold px-4 py-2 text-xs shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/85 hover:bg-white text-[#141418] border border-white/95 shadow-[0_6px_16px_-6px_rgba(30,48,95,0.14),inset_0_1px_1px_rgba(255,255,255,1)] font-semibold px-4 py-2 text-xs shadow-sm cursor-pointer"
             >
               <Settings2 className="h-3.5 w-3.5" /> Kelola Master Dimensi ({data.dimensiMaster.length})
             </button>
@@ -470,7 +470,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-indigo-50/85 hover:bg-indigo-100/80 text-indigo-950 border border-indigo-200/70 px-3.5 py-2 text-xs font-semibold cursor-pointer transition"
+                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-white/85 hover:bg-white text-[#141418] border border-white/95 shadow-[0_6px_16px_-6px_rgba(30,48,95,0.14),inset_0_1px_1px_rgba(255,255,255,1)] px-3.5 py-2 text-xs font-semibold cursor-pointer transition"
                 >
                   <Plus className="h-3.5 w-3.5" /> Tambah ke Bank
                 </button>
