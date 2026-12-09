@@ -10,24 +10,100 @@ interface MascotState {
   durationMs: number;
 }
 
-const CHAT_PAIRS: Array<[string, string]> = [
-  ['Semangat Pak/Bu Guru!', 'E-Rapor siap nih!'],
-  ['Udah bel masuk belum?', 'Yuk masuk kelas!'],
-  ['SDN Cimuning III!', 'Maju & Hebat!'],
-  ['Nilai aku bagus ya?', 'Pasti juara dong!'],
-  ['Halo semuanya!', 'Selamat pagi!'],
-];
+type TimePeriod = 'pagi' | 'istirahat' | 'siang_akhir' | 'pulang' | 'malam';
 
-const CHASE_LINES: Array<[string, string]> = [
-  ['Ayo kejar aku!', 'Tungguin dong!'],
-  ['Haha kena deh!', 'Wlee gak kena!'],
-  ['Lomba lari yuk!', 'Siapa takut!'],
-];
+function getTimePeriod(hour = new Date().getHours()): TimePeriod {
+  if (hour >= 5 && hour < 11) return 'pagi';
+  if (hour >= 11 && hour < 14) return 'istirahat';
+  if (hour >= 14 && hour < 16) return 'siang_akhir';
+  if (hour >= 16 && hour < 19) return 'pulang';
+  return 'malam';
+}
 
-const JOY_LINES: Array<[string, string]> = [
-  ['Yeay! Semangat!', 'Asyik banget!'],
-  ['Horeee!', 'Cimuning III top!'],
-];
+const GREETING_BY_TIME: Record<TimePeriod, [string, string]> = {
+  pagi: ['Selamat pagi, Pak/Bu Guru!', 'Yuk semangat hari ini!'],
+  istirahat: ['Udah jam istirahat nih!', 'Jangan lupa makan siang!'],
+  siang_akhir: ['Selamat siang, Pak/Bu Guru!', 'Dikit lagi selesai nih!'],
+  pulang: ['Udah sore, waktunya pulang!', 'Hati-hati di jalan ya!'],
+  malam: ['Masih lembur, Pak/Bu Guru?', 'Jangan lupa istirahat ya!'],
+};
+
+const CHAT_BY_TIME: Record<TimePeriod, Array<[string, string]>> = {
+  pagi: [
+    ['Udah bel masuk belum?', 'Yuk masuk kelas!'],
+    ['Semangat ngajar pagi ini!', 'SDN Cimuning III Hebat!'],
+    ['Selamat pagi semuanya!', 'Siap belajar bareng!'],
+    ['Nilai aku bagus ya?', 'Pasti juara dong!'],
+  ],
+  istirahat: [
+    ['Udah jam 12, istirahat yuk!', 'Jangan lupa makan siang!'],
+    ['Pak/Bu Guru istirahat dulu!', 'Biar makin semangat!'],
+    ['Ke kantin bareng yuk!', 'Ayooo, udah lapar nih!'],
+    ['Istirahat sebentar ya!', 'E-Rapornya aman tersimpan!'],
+  ],
+  siang_akhir: [
+    ['Semangat dikit lagi sore!', 'E-Rapornya rapi terus!'],
+    ['Bentaran lagi jam pulang!', 'Yuk beresin dulu tugasnya!'],
+    ['SDN Cimuning III!', 'Maju, Cerdas & Hebat!'],
+  ],
+  pulang: [
+    ['Udah jam 4, waktunya pulang!', 'Sampai ketemu besok ya!'],
+    ['Yuk pulang, udah sore nih!', 'Hati-hati di jalan, Pak/Bu!'],
+    ['Data rapor udah disimpan?', 'Siap, waktunya istirahat!'],
+    ['Dadah semuanya!', 'Pulang bareng yuk!'],
+  ],
+  malam: [
+    ['Semangat lembur rapornya!', 'Jangan terlalu malam ya!'],
+    ['Minum air dulu, Pak/Bu!', 'Biar besok tetap fit!'],
+    ['Hebat banget demi murid!', 'SDN Cimuning III Jaya!'],
+  ],
+};
+
+const CHASE_BY_TIME: Record<TimePeriod, Array<[string, string]>> = {
+  pagi: [
+    ['Ayo kejar ke kelas!', 'Tungguin dong!'],
+    ['Lomba lari pagi yuk!', 'Siapa takut!'],
+  ],
+  istirahat: [
+    ['Duluan ke kantin ya!', 'Eh tungguin aku!'],
+    ['Main kejar-kejaran yuk!', 'Haha kena deh!'],
+  ],
+  siang_akhir: [
+    ['Ayo kejar aku!', 'Tungguin dong!'],
+    ['Haha gak kena!', 'Wlee awas ya!'],
+  ],
+  pulang: [
+    ['Yeay pulang duluan!', 'Tungguin pulang bareng!'],
+    ['Ayo cepat, udah sore!', 'Siap, meluncur!'],
+  ],
+  malam: [
+    ['Ayo semangat lembur!', 'Dikit lagi beres nih!'],
+    ['Jangan ngantuk ya!', 'Haha masih melek kok!'],
+  ],
+};
+
+const JOY_BY_TIME: Record<TimePeriod, Array<[string, string]>> = {
+  pagi: [
+    ['Yeay! Pagi ceria!', 'Semangat belajar!'],
+    ['Horeee!', 'Cimuning III top!'],
+  ],
+  istirahat: [
+    ['Yeay jam istirahat!', 'Waktunya makan siang!'],
+    ['Asyik istirahat!', 'Seger banget!'],
+  ],
+  siang_akhir: [
+    ['Yeay! Semangat!', 'Dikit lagi pulang!'],
+    ['Horeee!', 'Cimuning III hebat!'],
+  ],
+  pulang: [
+    ['Yeay waktunya pulang!', 'Sampai jumpa besok!'],
+    ['Horeee udah sore!', 'Hati-hati di jalan!'],
+  ],
+  malam: [
+    ['Semangat Pak/Bu Guru!', 'Bentar lagi beres!'],
+    ['Tetap jaga kesehatan!', 'Cimuning III keren!'],
+  ],
+};
 
 function BoyMascotSvg({ pose }: { pose: Pose }) {
   const isRun = pose === 'run';
@@ -265,18 +341,19 @@ const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 const randBetween = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 export const RunningMascots: React.FC = () => {
+  const [initBoyGreet, initGirlGreet] = GREETING_BY_TIME[getTimePeriod()];
   const [boy, setBoy] = useState<MascotState>({
     x: 20,
     facing: 1,
     pose: 'wave',
-    bubble: 'Halo Pak/Bu Guru!',
+    bubble: initBoyGreet,
     durationMs: 900,
   });
   const [girl, setGirl] = useState<MascotState>({
     x: 72,
     facing: -1,
     pose: 'wave',
-    bubble: 'Semangat ya!',
+    bubble: initGirlGreet,
     durationMs: 900,
   });
 
@@ -329,7 +406,8 @@ export const RunningMascots: React.FC = () => {
         currentBoyX = boyTarget;
         currentGirlX = girlTarget;
 
-        const [line1, line2] = pick(CHAT_PAIRS);
+        const period = getTimePeriod();
+        const [line1, line2] = pick(CHAT_BY_TIME[period]);
         schedule(() => {
           setBoy((b) => ({ ...b, facing: 1, pose: 'wave', bubble: line1, durationMs: 300 }));
           setGirl((g) => ({ ...g, facing: -1, pose: 'idle', bubble: '', durationMs: 300 }));
@@ -346,7 +424,7 @@ export const RunningMascots: React.FC = () => {
         }, walkMs + 4700);
       } else if (scene === 1) {
         // SCENE: Boy chases Girl playfully to the right!
-        const [lineA, lineB] = pick(CHASE_LINES);
+        const [lineA, lineB] = pick(CHASE_BY_TIME[getTimePeriod()]);
         const targetRight = randBetween(72, 86);
         const chaseMs = 2700;
 
@@ -378,7 +456,7 @@ export const RunningMascots: React.FC = () => {
         }, chaseMs + 2100);
       } else if (scene === 2) {
         // SCENE: Girl chases Boy playfully to the left!
-        const [lineA, lineB] = pick(CHASE_LINES);
+        const [lineA, lineB] = pick(CHASE_BY_TIME[getTimePeriod()]);
         const targetLeft = randBetween(8, 22);
         const chaseMs = 2700;
 
@@ -413,7 +491,7 @@ export const RunningMascots: React.FC = () => {
         const bSpot = randBetween(14, 42);
         const gSpot = randBetween(54, 82);
         const walkMs = 2000;
-        const [j1, j2] = pick(JOY_LINES);
+        const [j1, j2] = pick(JOY_BY_TIME[getTimePeriod()]);
 
         setBoy({
           x: bSpot,
