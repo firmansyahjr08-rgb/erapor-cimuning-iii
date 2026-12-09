@@ -58,17 +58,19 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
   const sidebarContent = (
     <div className="flex flex-col h-full">
       {/* Brand */}
-      <div className="px-4 py-3.5 flex items-center gap-3 border-b border-black/[0.05]">
-        <div className="h-10 w-10 rounded-2xl bg-white/25 backdrop-blur-md border border-white/70 flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(30,48,95,0.2),inset_0_1.5px_2px_rgba(255,255,255,0.9)] shrink-0 p-1">
-          <img
-            src={data.sekolah.logoBase64 || '/logo-sdn-cimuning-iii.png'}
-            alt="Logo SDN CIMUNING III"
-            className="h-full w-full object-contain"
-          />
-        </div>
-        <div className="min-w-0">
-          <div className="font-bold text-sm text-[#141418] truncate">E-Rapor Digital</div>
-          <div className="text-[11px] font-medium text-[#447BFF] truncate">SDN CIMUNING III</div>
+      <div className="p-3 border-b border-black/[0.05]">
+        <div className="rounded-2xl bg-white/30 backdrop-blur-md border border-white/75 p-2.5 flex items-center gap-3 shadow-[0_8px_20px_-8px_rgba(30,48,95,0.18),inset_0_1.5px_2px_rgba(255,255,255,0.92)]">
+          <div className="h-10 w-10 rounded-xl bg-white/30 backdrop-blur-sm border border-white/75 flex items-center justify-center shadow-[0_4px_12px_-4px_rgba(30,48,95,0.18),inset_0_1px_1.5px_rgba(255,255,255,0.9)] shrink-0 p-1">
+            <img
+              src={data.sekolah.logoBase64 || '/logo-sdn-cimuning-iii.png'}
+              alt="Logo SDN CIMUNING III"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div className="min-w-0">
+            <div className="font-bold text-sm text-[#141418] truncate leading-tight">E-Rapor Digital</div>
+            <div className="text-[11px] font-semibold text-[#3B63F6] truncate mt-0.5">SDN CIMUNING III</div>
+          </div>
         </div>
       </div>
 
