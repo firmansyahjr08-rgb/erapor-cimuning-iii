@@ -176,8 +176,8 @@ export const LoginPage: React.FC = () => {
 
       {/* BOTTOM FLOATING APPLE GLASS DOCK (Courtyard Paving Zone) */}
       <footer className="relative z-10 w-full max-w-5xl mx-auto animate-dock-in">
-        {/* Articulated Running Boy & Girl Mascots right along the top edge of Login Dock */}
-        <RunningMascots />
+        {/* Articulated Running Boy & Girl Mascots synced to live clock */}
+        <RunningMascots now={now} />
 
         <div className="glass-panel rounded-[2rem] px-5 py-4 sm:px-7 sm:py-5 text-zinc-900">
           {error && (

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 type Pose = 'run' | 'idle' | 'wave' | 'jump';
 
@@ -10,10 +10,26 @@ interface MascotState {
   durationMs: number;
 }
 
+type DaySlot = 'pagi' | 'siang' | 'sore' | 'malam';
+
+function getDaySlot(now: Date): DaySlot {
+  const mins = now.getHours() * 60 + now.getMinutes();
+  if (mins >= 5 * 60 && mins < 11 * 60) return 'pagi';
+  if (mins >= 11 * 60 && mins < 15 * 60) return 'siang';
+  if (mins >= 15 * 60 && mins < 18 * 60 + 30) return 'sore';
+  return 'malam';
+}
+
+function formatJam(now: Date): string {
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  return `${hh}.${mm}`;
+}
+
+// Universal funny SD dialogues valid at any hour
 const RANDOM_CHAT_PAIRS: Array<[string, string]> = [
   ['SDN CIMUNING III...', 'Hebaaaat !!!!'],
   ['Semangat Pak/Bu Guru!', 'E-Rapor siap nih!'],
-  ['Udah bel masuk belum?', 'Yuk masuk kelas!'],
   ['Nilai aku bagus ya?', 'Pasti juara dong!'],
   ['Halo semuanya!', 'Semangat terus ya!'],
   ['PR Matematika udah?', 'Udah dong, gampang!'],
@@ -21,20 +37,16 @@ const RANDOM_CHAT_PAIRS: Array<[string, string]> = [
   ['Tas kamu berat banget!', 'Banyak buku cerita nih!'],
   ['Eh pensilku ketinggalan!', 'Nih pinjem punya aku!'],
   ['Siapa piket hari ini?', 'Aku! Kelas udah bersih!'],
-  ['Pak/Bu Guru udah ngopi?', 'Biar makin fokus ya!'],
   ['Nanti ekskul Pramuka ya?', 'Siap, seru banget tuh!'],
   ['Aku hafal perkalian lho!', 'Wah keren, ajarin dong!'],
-  ['Cuacanya cerah banget!', 'Enak buat olahraga nih!'],
   ['Rapor semester ini siap?', 'Beresss, cepat & rapi!'],
   ['Jangan lupa senyum hari ini!', 'Siap, senyum paling manis!'],
-  ['Tadi sarapan pakai apa?', 'Nasi goreng buatan Mama!'],
   ['Buku gambarnya lucu!', 'Makasih, aku gambar sekolah!'],
   ['Semangat input nilainya!', 'Pak/Bu Guru terbaik!'],
   ['Cimuning III selalu juara!', 'Maju, Cerdas & Berprestasi!'],
   ['Eh penghapusku hilang!', 'Coba cek di kolong meja!'],
   ['Kok kamu nyengir terus?', 'Habis dapat bintang 5!'],
   ['Siapa paling rajin?', 'Semua murid Cimuning III!'],
-  ['Tadi upacara rapi banget!', 'Iya dong, barisnya lurus!'],
   ['Bekalmu hari ini apa?', 'Nugget sama telur dadar!'],
   ['Eh dasiku miring gak?', 'Aman, udah ganteng kok!'],
   ['Sepatumu baru ya?', 'Hehe iya, masih mengkilap!'],
@@ -51,14 +63,11 @@ const RANDOM_CHAT_PAIRS: Array<[string, string]> = [
   ['Kamu bisa bahasa Sunda?', 'Tiasa atuh, kumaha damang?'],
   ['Damang alhamdulillah!', 'Wih pinter banget sih!'],
   ['Jangan lupa cuci tangan ya!', 'Siap, biar selalu sehat!'],
-  ['Tadi hujan gak di rumahmu?', 'Cerah banget kok tadi!'],
   ['Kapan kita lomba cerdas cermat?', 'Yuk latihan dari sekarang!'],
   ['Eh bolpenku tintanya habis!', 'Tenang, aku bawa cadangan!'],
   ['Cita-citamu mau jadi apa?', 'Jadi dokter biar bantu orang!'],
   ['Kalau aku mau jadi guru!', 'Wah mulia banget tuh!'],
   ['Suaramu bagus pas nyanyi!', 'Makasih, nanti latihan lagi!'],
-  ['Tadi siapa yang datang duluan?', 'Aku dong, jam setengah 7!'],
-  ['Wah rajin banget sih!', 'Biar gak pernah telat!'],
   ['Eh kucing sekolah lagi tidur!', 'Jangan diganggu, lucu banget!'],
   ['Tanaman kelas udah disiram?', 'Udah seger semuanya!'],
   ['Lagu Indonesia Raya siap?', 'Siap, nyanyi yang lantang!'],
@@ -87,7 +96,7 @@ const RANDOM_CHASE_LINES: Array<[string, string]> = [
   ['Ayo pemanasan PJOK!', 'Siap, lari santai!'],
   ['Dikit lagi ketangkap!', 'Gak bakal kena wlee!'],
   ['Putar balik cepat!', 'Eh kok jago banget sih!'],
-  ['Lari pagi biar sehat!', 'Betul, kuat terus!'],
+  ['Olahraga biar sehat!', 'Betul, kuat terus!'],
   ['Awas ada garis finish!', 'Yeay aku duluan!'],
 ];
 
@@ -106,50 +115,73 @@ const RANDOM_JOY_LINES: Array<[string, string]> = [
   ['Sukses selalu semuanya!', 'Aamiin, semangat!'],
 ];
 
-function getTimeBonusChats(now = new Date()): Array<[string, string]> {
+function getTimeSyncedChats(now: Date): Array<[string, string]> {
   const mins = now.getHours() * 60 + now.getMinutes();
-  // 11:30 - 11:59: Menjelang istirahat
+  const jam = formatJam(now);
+  const slot = getDaySlot(now);
+
+  // Special exact-schedule windows:
   if (mins >= 11 * 60 + 30 && mins < 12 * 60) {
     return [
-      ['Sebentar lagi jam 12 nih!', 'Asyik, bentar lagi istirahat!'],
-      ['Udah mau jam istirahat!', 'Siap-siap makan siang yuk!'],
+      [`Udah jam ${jam}, mau istirahat!`, 'Asyik, bentar lagi jam 12!'],
+      ['Sebentar lagi jam istirahat!', 'Siap-siap makan siang yuk!'],
     ];
   }
-  // 12:00 - 13:30: Waktunya istirahat
   if (mins >= 12 * 60 && mins <= 13 * 60 + 30) {
     return [
-      ['Waktunya istirahat nih!', 'Jangan lupa makan siang ya!'],
-      ['Pak/Bu Guru istirahat dulu!', 'Ke kantin yuk, udah jam 12!'],
+      [`Udah jam ${jam}, waktunya istirahat!`, 'Jangan lupa makan siang ya!'],
+      ['Pak/Bu Guru istirahat dulu!', 'Ke kantin yuk, udah siang!'],
     ];
   }
-  // 15:30 - 15:59: Menjelang pulang
   if (mins >= 15 * 60 + 30 && mins < 16 * 60) {
     return [
+      [`Udah jam ${jam}, mau jam pulang!`, 'Yuk beres-beres dulu!'],
       ['Sebentar lagi jam 4 sore!', 'Asyik, bentar lagi pulang!'],
-      ['Yuk beres-beres dulu!', 'Sebentar lagi waktunya pulang!'],
     ];
   }
-  // 16:00 - 17:30: Waktunya pulang
   if (mins >= 16 * 60 && mins <= 17 * 60 + 30) {
     return [
-      ['Udah jam 4, waktunya pulang!', 'Hati-hati di jalan, Pak/Bu!'],
-      ['Yeay waktunya pulang!', 'Sampai ketemu besok ya!'],
+      [`Udah jam ${jam}, waktunya pulang!`, 'Hati-hati di jalan, Pak/Bu!'],
+      ['Yeay udah sore, yuk pulang!', 'Sampai ketemu besok ya!'],
     ];
   }
-  // 19:00 - 04:59: Lembur malam
-  if (now.getHours() >= 19 || now.getHours() < 5) {
+
+  // General time-of-day synced chats:
+  if (slot === 'pagi') {
     return [
-      ['Masih lembur, Pak/Bu Guru?', 'Jangan terlalu malam ya!'],
+      [`Masih jam ${jam} pagi, seger banget!`, 'Yuk semangat belajar!'],
+      ['Tadi sarapan pakai apa?', 'Nasi goreng buatan Mama!'],
+      ['Udah bel masuk belum?', 'Yuk masuk kelas!'],
+      ['Tadi upacara rapi banget!', 'Iya dong, barisnya lurus!'],
+      ['Pak/Bu Guru udah ngopi pagi?', 'Biar makin fokus ya!'],
     ];
   }
-  return [];
+  if (slot === 'siang') {
+    return [
+      [`Udah jam ${jam} siang nih!`, 'Tetap semangat ya Pak/Bu!'],
+      ['Siang-siang gini minum air yuk!', 'Biar gak dehidrasi!'],
+      ['Semangat pelajaran siangnya!', 'Cimuning III pantang kendor!'],
+    ];
+  }
+  if (slot === 'sore') {
+    return [
+      [`Udah jam ${jam} sore nih!`, 'Sebentar lagi selesai ya!'],
+      ['Sore yang adem banget!', 'Enak buat beres-beres kelas!'],
+      ['Semangat sore, Pak/Bu Guru!', 'Data E-Rapor aman tersimpan!'],
+    ];
+  }
+  return [
+    [`Udah jam ${jam} malam, Pak/Bu!`, 'Jangan lupa istirahat ya!'],
+    ['Semangat lembur E-Rapornya!', 'Jangan terlalu malam ya!'],
+    ['Minum air hangat dulu, Pak/Bu!', 'Biar besok pagi tetap fit!'],
+  ];
 }
 
-function getTimeSalutation(now = new Date()): string {
-  const h = now.getHours();
-  if (h >= 5 && h < 11) return 'Selamat pagi, semangat ya!';
-  if (h >= 11 && h < 15) return 'Selamat siang, semangat ya!';
-  if (h >= 15 && h < 19) return 'Selamat sore, semangat ya!';
+function getTimeSalutation(now: Date): string {
+  const slot = getDaySlot(now);
+  if (slot === 'pagi') return 'Selamat pagi, semangat ya!';
+  if (slot === 'siang') return 'Selamat siang, semangat ya!';
+  if (slot === 'sore') return 'Selamat sore, semangat ya!';
   return 'Selamat malam, semangat ya!';
 }
 
@@ -428,7 +460,10 @@ function createShufflePicker<T>(items: T[]) {
   };
 }
 
-export const RunningMascots: React.FC = () => {
+export const RunningMascots: React.FC<{ now: Date }> = ({ now }) => {
+  const nowRef = useRef<Date>(now);
+  nowRef.current = now;
+
   const [boy, setBoy] = useState<MascotState>({
     x: 20,
     facing: 1,
@@ -496,7 +531,7 @@ export const RunningMascots: React.FC = () => {
         currentBoyX = boyTarget;
         currentGirlX = girlTarget;
 
-        const [line1, line2] = nextChat(getTimeBonusChats());
+        const [line1, line2] = nextChat(getTimeSyncedChats(nowRef.current));
         schedule(() => {
           setBoy((b) => ({ ...b, facing: 1, pose: 'wave', bubble: line1, durationMs: 300 }));
           setGirl((g) => ({ ...g, facing: -1, pose: 'idle', bubble: '', durationMs: 300 }));
@@ -619,7 +654,7 @@ export const RunningMascots: React.FC = () => {
     // 4) Enter endless random playful scenes
     schedule(() => {
       setBoy((b) => ({ ...b, pose: 'idle', bubble: '' }));
-      setGirl((g) => ({ ...g, pose: 'wave', bubble: getTimeSalutation() }));
+      setGirl((g) => ({ ...g, pose: 'wave', bubble: getTimeSalutation(nowRef.current) }));
     }, 2800);
 
     schedule(() => {
