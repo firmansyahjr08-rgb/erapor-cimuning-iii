@@ -145,15 +145,15 @@ export const LoginPage: React.FC = () => {
       />
 
       {/* TOP BAR (Sky/Tree Zone — zero overlap on people) */}
-      <header className="relative z-10 w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 animate-header-in">
-        <div className="inline-flex items-center gap-2.5 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
+      <header className="relative z-10 w-full max-w-6xl mx-auto flex flex-wrap md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3 animate-header-in">
+        <div className="justify-self-start inline-flex items-center gap-2.5 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
           <span className="h-2.5 w-2.5 rounded-full bg-[#4CC3FF] shadow-[0_0_10px_#4CC3FF] animate-pulse" />
           <span>{data.sekolah.namaSekolah}</span>
           <span className="text-white/45">•</span>
           <span className="text-sky-200">NPSN {data.sekolah.npsn}</span>
         </div>
 
-        <div className="hidden md:inline-flex items-center rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-6 py-2 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45),inset_0_1px_1.5px_rgba(255,255,255,0.28)]">
+        <div className="hidden md:inline-flex justify-self-center items-center rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-6 py-2 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45),inset_0_1px_1.5px_rgba(255,255,255,0.28)]">
           <h1 className="text-base lg:text-lg font-extrabold tracking-tight text-white">
             E-Rapor{' '}
             <span className="bg-gradient-to-r from-[#7DD3FC] via-[#A5B4FC] to-[#E9D5FF] bg-clip-text text-transparent">
@@ -162,7 +162,7 @@ export const LoginPage: React.FC = () => {
           </h1>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
+        <div className="justify-self-end inline-flex items-center gap-2 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
           <Clock className="h-3.5 w-3.5 text-sky-300" />
           <span>{formattedDate}</span>
           <span className="text-white/40">•</span>
