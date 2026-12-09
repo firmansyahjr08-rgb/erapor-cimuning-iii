@@ -11,9 +11,9 @@ interface MascotState {
 }
 
 const RANDOM_CHAT_PAIRS: Array<[string, string]> = [
+  ['SDN CIMUNING III...', 'Hebaaaat !!!!'],
   ['Semangat Pak/Bu Guru!', 'E-Rapor siap nih!'],
   ['Udah bel masuk belum?', 'Yuk masuk kelas!'],
-  ['SDN Cimuning III!', 'Maju & Hebat!'],
   ['Nilai aku bagus ya?', 'Pasti juara dong!'],
   ['Halo semuanya!', 'Semangat terus ya!'],
 ];
@@ -25,8 +25,8 @@ const RANDOM_CHASE_LINES: Array<[string, string]> = [
 ];
 
 const RANDOM_JOY_LINES: Array<[string, string]> = [
+  ['SDN CIMUNING III...', 'Hebaaaat !!!!'],
   ['Yeay! Semangat!', 'Asyik banget!'],
-  ['Horeee!', 'Cimuning III top!'],
 ];
 
 function getTimeBonusChats(now = new Date()): Array<[string, string]> {
@@ -386,17 +386,17 @@ export const RunningMascots: React.FC = () => {
         schedule(() => {
           setBoy((b) => ({ ...b, facing: 1, pose: 'wave', bubble: line1, durationMs: 300 }));
           setGirl((g) => ({ ...g, facing: -1, pose: 'idle', bubble: '', durationMs: 300 }));
-        }, walkMs + 100);
+        }, walkMs + 150);
 
         schedule(() => {
           setBoy((b) => ({ ...b, pose: 'idle', bubble: '' }));
           setGirl((g) => ({ ...g, pose: 'wave', bubble: line2 }));
-        }, walkMs + 2300);
+        }, walkMs + 3350);
 
         schedule(() => {
           setGirl((g) => ({ ...g, bubble: '' }));
           runNextScene();
-        }, walkMs + 4700);
+        }, walkMs + 6650);
       } else if (scene === 1) {
         // SCENE: Boy chases Girl playfully to the right!
         const [lineA, lineB] = pick(RANDOM_CHASE_LINES);
@@ -428,7 +428,7 @@ export const RunningMascots: React.FC = () => {
         schedule(() => {
           setGirl((g) => ({ ...g, bubble: '' }));
           runNextScene();
-        }, chaseMs + 2100);
+        }, chaseMs + 2800);
       } else if (scene === 2) {
         // SCENE: Girl chases Boy playfully to the left!
         const [lineA, lineB] = pick(RANDOM_CHASE_LINES);
@@ -460,7 +460,7 @@ export const RunningMascots: React.FC = () => {
         schedule(() => {
           setBoy((b) => ({ ...b, bubble: '' }));
           runNextScene();
-        }, chaseMs + 2100);
+        }, chaseMs + 2800);
       } else {
         // SCENE: Random wander + jump for joy together!
         const bSpot = randBetween(14, 42);
@@ -494,16 +494,16 @@ export const RunningMascots: React.FC = () => {
           setBoy((b) => ({ ...b, pose: 'idle', bubble: '' }));
           setGirl((g) => ({ ...g, pose: 'idle', bubble: '' }));
           runNextScene();
-        }, walkMs + 2700);
+        }, walkMs + 3500);
       }
     };
 
-    // Short greeting then jump straight into lively random scenes
+    // Give enough time to read the initial greeting before starting random scenes
     schedule(() => {
       setBoy((b) => ({ ...b, bubble: '' }));
       setGirl((g) => ({ ...g, bubble: '' }));
       runNextScene();
-    }, 1100);
+    }, 3000);
 
     return () => {
       cancelled = true;
