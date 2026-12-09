@@ -160,16 +160,16 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
               Rapor Nilai, Cover &amp; Data Siswa, Mutasi, Legger Landscape, dan Laporan Kokurikuler
               tersedia dalam format PDF &amp; Word (.docx).
             </p>
-            <div className="mt-4 flex gap-2">
+            <div className="mt-4 flex items-center gap-2">
               <button
                 onClick={() => onNavigate('legger')}
-                className="rounded-full bg-white/20 hover:bg-white/30 text-white border border-white/35 font-semibold px-4 py-2 text-xs backdrop-blur-md transition cursor-pointer"
+                className="rounded-full bg-white/20 hover:bg-white/30 text-white border border-white/40 font-semibold px-4 py-2 text-xs backdrop-blur-md transition cursor-pointer"
               >
                 Buka Legger
               </button>
               <button
                 onClick={() => onNavigate('cetak')}
-                className="rounded-full bg-white hover:bg-blue-50 text-[#3B63F6] font-bold px-4 py-2 text-xs shadow-[0_8px_20px_-6px_rgba(20,40,120,0.3)] transition cursor-pointer"
+                className="rounded-full bg-white hover:bg-blue-50 text-[#3B63F6] border border-white font-bold px-4 py-2 text-xs shadow-[0_8px_20px_-6px_rgba(20,40,120,0.3)] transition cursor-pointer"
               >
                 Cetak Sekarang
               </button>
