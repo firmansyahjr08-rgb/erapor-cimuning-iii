@@ -4,7 +4,6 @@ import {
   Clock,
   Eye,
   EyeOff,
-  GraduationCap,
   KeyRound,
   Lock,
   ShieldCheck,
@@ -189,12 +188,12 @@ export const LoginPage: React.FC = () => {
               <div className="flex flex-col lg:flex-row lg:items-center gap-3">
                 {/* Brand mini */}
                 <div className="flex items-center gap-3 lg:pr-2 shrink-0">
-                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-[#4CC3FF] via-[#447BFF] to-[#8A6BFF] text-white flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(68,123,255,0.55)] shrink-0">
-                    {data.sekolah.logoBase64 ? (
-                      <img src={data.sekolah.logoBase64} alt="Logo" className="h-8 w-8 object-contain rounded-lg" />
-                    ) : (
-                      <GraduationCap className="h-5 w-5" />
-                    )}
+                  <div className="h-11 w-11 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/95 flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(30,48,95,0.24),inset_0_1.5px_2px_rgba(255,255,255,1)] shrink-0 p-1">
+                    <img
+                      src={data.sekolah.logoBase64 || '/tut-wuri-handayani.png'}
+                      alt="Logo Tut Wuri Handayani"
+                      className="h-full w-full object-contain"
+                    />
                   </div>
                   <div>
                     <div className="text-sm font-extrabold text-[#141418] leading-tight">Masuk ke Aplikasi</div>
@@ -277,8 +276,12 @@ export const LoginPage: React.FC = () => {
             <form onSubmit={handleSetup} className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#4CC3FF] via-[#447BFF] to-[#8A6BFF] text-white flex items-center justify-center shadow">
-                    <GraduationCap className="h-5 w-5" />
+                  <div className="h-9 w-9 rounded-xl bg-white/85 backdrop-blur-xl border border-white/95 flex items-center justify-center shadow-[0_6px_14px_-5px_rgba(30,48,95,0.22),inset_0_1px_1.5px_rgba(255,255,255,1)] p-1">
+                    <img
+                      src={data.sekolah.logoBase64 || '/tut-wuri-handayani.png'}
+                      alt="Logo Tut Wuri Handayani"
+                      className="h-full w-full object-contain"
+                    />
                   </div>
                   <div>
                     <div className="text-sm font-extrabold text-zinc-900">Buat Akun Lokal (Setup Pertama Kali)</div>
