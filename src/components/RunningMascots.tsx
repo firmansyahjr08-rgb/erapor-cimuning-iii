@@ -119,30 +119,42 @@ function GirlMascotSvg() {
 
         {/* Head Group */}
         <g style={{ transformOrigin: '50px 48px', animationDelay: '0.18s' }} className="mascot-head-bob">
-          {/* Hair Crown */}
-          <path d="M27 36 C25 11, 75 11, 73 36 C73 48, 67 52, 62 50 L38 50 C33 52, 27 48, 27 36 Z" fill="#1E1E24" />
-          {/* Face */}
-          <circle cx="51" cy="33" r="18.5" fill="#FFD6A5" stroke="#E5B27C" strokeWidth="0.9" />
-          {/* Swept Bangs */}
-          <path d="M32 30 C35 16, 67 16, 70 30 C63 23, 56 20, 48 24 C42 27, 37 26, 32 30 Z" fill="#1E1E24" />
+          {/* Full Back & Side Bob Hair */}
+          <path
+            d="M25 36 C24 9, 76 9, 75 36 C76 48, 70 55, 62 53 L38 53 C30 55, 24 48, 25 36 Z"
+            fill="#1C1917"
+          />
+          {/* Bouncy Back Ponytail */}
+          <ellipse cx="24" cy="34" rx="7" ry="10" transform="rotate(18 24 34)" fill="#1C1917" />
+          {/* Face (tucked cleanly inside hair) */}
+          <circle cx="52" cy="35" r="17" fill="#FFD6A5" stroke="#E5B27C" strokeWidth="0.9" />
+          {/* Full Top Hair Crown + Swept Bangs (completely covers top of head!) */}
+          <path
+            d="M27 33 C27 10, 74 10, 73 31 C68 23, 60 21, 52 24 C45 27, 36 25, 32 34 Z"
+            fill="#1C1917"
+          />
+          {/* Side Hair Locks */}
+          <path d="M31 28 Q29 41 35 48 Q38 41 36 31 Z" fill="#1C1917" />
+          <path d="M68 27 Q72 38 68 46 Q64 40 66 30 Z" fill="#1C1917" />
           {/* Cute Red Hair Ribbon */}
-          <circle cx="35" cy="21" r="3.5" fill="#F43F5E" />
-          <circle cx="39" cy="18" r="2.8" fill="#FB7185" />
+          <circle cx="31" cy="23" r="4" fill="#F43F5E" />
+          <circle cx="36" cy="20" r="3.2" fill="#FB7185" />
+          <circle cx="33.5" cy="21.5" r="1.6" fill="#FFE4E6" />
           {/* Eyes (blinking) */}
-          <g className="mascot-blink" style={{ transformOrigin: '53px 33px', animationDelay: '1.1s' }}>
-            <ellipse cx="48" cy="33" rx="3.4" ry="3.8" fill="#FFFFFF" stroke="#1E1E24" strokeWidth="0.8" />
-            <circle cx="49.2" cy="33" r="1.8" fill="#1E1E24" />
-            <circle cx="49.8" cy="32.2" r="0.6" fill="#FFFFFF" />
-            <ellipse cx="59" cy="33" rx="3.4" ry="3.8" fill="#FFFFFF" stroke="#1E1E24" strokeWidth="0.8" />
-            <circle cx="60.2" cy="33" r="1.8" fill="#1E1E24" />
-            <circle cx="60.8" cy="32.2" r="0.6" fill="#FFFFFF" />
+          <g className="mascot-blink" style={{ transformOrigin: '54px 35px', animationDelay: '1.1s' }}>
+            <ellipse cx="49" cy="35" rx="3.3" ry="3.7" fill="#FFFFFF" stroke="#1E1E24" strokeWidth="0.8" />
+            <circle cx="50.2" cy="35" r="1.8" fill="#1E1E24" />
+            <circle cx="50.8" cy="34.2" r="0.6" fill="#FFFFFF" />
+            <ellipse cx="60" cy="35" rx="3.3" ry="3.7" fill="#FFFFFF" stroke="#1E1E24" strokeWidth="0.8" />
+            <circle cx="61.2" cy="35" r="1.8" fill="#1E1E24" />
+            <circle cx="61.8" cy="34.2" r="0.6" fill="#FFFFFF" />
           </g>
           {/* Rosy cheeks */}
-          <ellipse cx="41" cy="39" rx="3.2" ry="1.9" fill="#FDA4AF" opacity="0.7" />
-          <ellipse cx="64" cy="39" rx="3.2" ry="1.9" fill="#FDA4AF" opacity="0.7" />
+          <ellipse cx="42" cy="41" rx="3" ry="1.8" fill="#FDA4AF" opacity="0.7" />
+          <ellipse cx="65" cy="41" rx="3" ry="1.8" fill="#FDA4AF" opacity="0.7" />
           {/* Happy smile */}
-          <path d="M48 40 Q54 47 60 40 Z" fill="#FB7185" stroke="#BE123C" strokeWidth="0.8" />
-          <path d="M51 43 Q54 45.5 57 43" stroke="#FDBA74" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+          <path d="M49 42 Q55 48 61 42 Z" fill="#FB7185" stroke="#BE123C" strokeWidth="0.8" />
+          <path d="M52 44.5 Q55 47 58 44.5" stroke="#FDBA74" strokeWidth="1.4" strokeLinecap="round" fill="none" />
         </g>
 
         {/* Front Arm */}
