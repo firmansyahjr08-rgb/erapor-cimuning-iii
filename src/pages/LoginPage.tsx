@@ -263,9 +263,9 @@ export const LoginPage: React.FC = () => {
                     setConfirmPassword('');
                     setMode('reset');
                   }}
-                  className="font-bold text-[#3B63F6] hover:text-[#1D4ED8] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-md border border-white/75 px-3.5 py-1 text-[11px] font-semibold text-[#2563EB] hover:text-[#1D4ED8] shadow-[0_4px_12px_-4px_rgba(30,48,95,0.2),inset_0_1px_1.5px_rgba(255,255,255,0.9)] transition cursor-pointer"
                 >
-                  Lupa / Reset Password?
+                  <KeyRound className="h-3 w-3" /> Lupa / Reset Password?
                 </button>
               </div>
             </form>
