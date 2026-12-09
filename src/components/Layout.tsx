@@ -167,19 +167,19 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
 
   return (
     <div className="min-h-screen flex bg-transparent relative">
-      {/* Slow-moving ambient aurora light layer behind Liquid Glass */}
+      {/* Smooth ambient aurora light layer behind Liquid Glass */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none print:hidden" aria-hidden="true">
         <div
-          className="aurora-orb-a absolute -top-[18%] -left-[10%] h-[58vh] w-[58vw] rounded-full blur-3xl opacity-75"
-          style={{ background: 'radial-gradient(circle, rgba(96, 195, 255, 0.55) 0%, transparent 68%)' }}
+          className="aurora-orb-a absolute -top-[16%] -left-[8%] h-[64vh] w-[58vw] rounded-full blur-3xl opacity-85"
+          style={{ background: 'radial-gradient(circle, rgba(72, 188, 255, 0.72) 0%, transparent 65%)' }}
         />
         <div
-          className="aurora-orb-b absolute -top-[12%] -right-[12%] h-[62vh] w-[56vw] rounded-full blur-3xl opacity-70"
-          style={{ background: 'radial-gradient(circle, rgba(168, 148, 255, 0.58) 0%, transparent 68%)' }}
+          className="aurora-orb-b absolute -top-[10%] -right-[10%] h-[66vh] w-[56vw] rounded-full blur-3xl opacity-80"
+          style={{ background: 'radial-gradient(circle, rgba(162, 134, 255, 0.72) 0%, transparent 65%)' }}
         />
         <div
-          className="aurora-orb-c absolute -bottom-[18%] left-[22%] h-[56vh] w-[60vw] rounded-full blur-3xl opacity-65"
-          style={{ background: 'radial-gradient(circle, rgba(244, 178, 224, 0.52) 0%, transparent 68%)' }}
+          className="aurora-orb-c absolute -bottom-[16%] left-[18%] h-[62vh] w-[58vw] rounded-full blur-3xl opacity-75"
+          style={{ background: 'radial-gradient(circle, rgba(246, 168, 222, 0.68) 0%, transparent 65%)' }}
         />
       </div>
 
