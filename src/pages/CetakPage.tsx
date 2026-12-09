@@ -321,9 +321,11 @@ export const CetakPage: React.FC = () => {
               <div className="border-2 border-zinc-800 rounded-2xl p-8 text-center space-y-4">
                 <div className="font-extrabold text-lg">RAPOR PESERTA DIDIK</div>
                 <div className="font-bold text-sm">SEKOLAH DASAR (SD)</div>
-                {data.sekolah.logoBase64 && (
-                  <img src={data.sekolah.logoBase64} alt="Logo" className="h-24 w-24 mx-auto object-contain" />
-                )}
+                <img
+                  src={data.sekolah.logoBase64 || '/logo-sdn-cimuning-iii.png'}
+                  alt="Logo SDN CIMUNING III"
+                  className="h-24 w-24 mx-auto object-contain"
+                />
                 <div className="pt-4">
                   <div className="text-zinc-500">Nama Peserta Didik:</div>
                   <div className="mt-1 inline-block border border-zinc-800 px-8 py-2 font-extrabold text-base">

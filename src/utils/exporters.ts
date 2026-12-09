@@ -549,9 +549,30 @@ export async function exportRaporWord(
 // ============================================================
 // 3. COVER & DATA SISWA — PDF & WORD
 // ============================================================
-export function exportDataSiswaPdf(data: EraporData, siswaList: Siswa[]) {
+let cachedDefaultSchoolLogo: string | null = null;
+async function getDefaultSchoolLogoDataUrl(): Promise<string> {
+  if (cachedDefaultSchoolLogo) return cachedDefaultSchoolLogo;
+  try {
+    const res = await fetch('/logo-sdn-cimuning-iii.png');
+    if (!res.ok) return '';
+    const blob = await res.blob();
+    const dataUrl = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(blob);
+    });
+    cachedDefaultSchoolLogo = dataUrl;
+    return dataUrl;
+  } catch {
+    return '';
+  }
+}
+
+export async function exportDataSiswaPdf(data: EraporData, siswaList: Siswa[]) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const s = data.sekolah;
+  const coverLogo = s.logoBase64 || (await getDefaultSchoolLogoDataUrl());
 
   siswaList.forEach((siswa, idx) => {
     if (idx > 0) doc.addPage();
@@ -563,9 +584,9 @@ export function exportDataSiswaPdf(data: EraporData, siswaList: Siswa[]) {
     doc.setFontSize(13);
     doc.text('SEKOLAH DASAR (SD)', 105, 46, { align: 'center' });
 
-    if (s.logoBase64) {
+    if (coverLogo) {
       try {
-        doc.addImage(s.logoBase64, 'PNG', 82, 62, 46, 46);
+        doc.addImage(coverLogo, 'PNG', 82, 62, 46, 46);
       } catch {
         // ignore invalid image
       }

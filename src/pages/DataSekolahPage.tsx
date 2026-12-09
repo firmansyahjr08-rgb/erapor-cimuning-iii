@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Building2, ImagePlus, Plus, Save, Trash2 } from 'lucide-react';
+import { ImagePlus, Plus, Save, Trash2 } from 'lucide-react';
 import { useErapor } from '../context/EraporContext';
 import { KELAS_LIST } from '../data/defaultData';
 import { DataSekolah } from '../types/erapor';
@@ -98,18 +98,15 @@ export const DataSekolahPage: React.FC = () => {
             <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-4">
               Logo Sekolah / Cover Rapor
             </div>
-            <div className="h-40 w-40 mx-auto rounded-3xl glass-tile border-2 border-dashed border-blue-200/80 flex items-center justify-center overflow-hidden">
-              {form.logoBase64 ? (
-                <img src={form.logoBase64} alt="Logo Sekolah" className="h-36 w-36 object-contain" />
-              ) : (
-                <div className="text-zinc-400 flex flex-col items-center gap-1.5">
-                  <Building2 className="h-10 w-10" />
-                  <span className="text-xs">Belum ada logo</span>
-                </div>
-              )}
+            <div className="h-40 w-40 mx-auto rounded-3xl glass-tile border border-white/95 flex items-center justify-center overflow-hidden p-2">
+              <img
+                src={form.logoBase64 || '/logo-sdn-cimuning-iii.png'}
+                alt="Logo SDN CIMUNING III"
+                className="h-36 w-36 object-contain"
+              />
             </div>
             <p className="text-[11px] text-zinc-500 mt-3">
-              Format PNG/JPG, maksimal 2 MB. Tampil di sidebar, login, dan Cover Rapor.
+              Logo HD SDN CIMUNING III aktif sebagai default. Tampil di Data Sekolah &amp; Cover Rapor (bisa diganti PNG/JPG maks. 2 MB).
             </p>
           </div>
           <div className="flex gap-2 mt-5 w-full">
