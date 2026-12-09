@@ -249,7 +249,11 @@ export const LoginPage: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-zinc-900/10 text-[11px] text-zinc-600">
-                <span>{data.sekolah.kurikulum || 'Kurikulum Merdeka'} • Kelas 1–6 • Tersimpan aman di komputer masing-masing</span>
+                <span>
+                  {data.sekolah.kurikulum || 'Kurikulum Merdeka'} • Kelas 1–6 • Tersimpan aman di komputer masing-masing
+                  <span className="mx-1.5 text-zinc-400">•</span>
+                  <span className="font-semibold text-zinc-500">V.1 • FirmansyahF</span>
+                </span>
                 <button
                   type="button"
                   onClick={() => {
