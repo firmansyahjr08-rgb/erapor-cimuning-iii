@@ -175,47 +175,33 @@ export const LoginPage: React.FC = () => {
 
       {/* BOTTOM FLOATING APPLE GLASS DOCK (Courtyard Paving Zone) */}
       <footer className="relative z-10 w-full max-w-5xl mx-auto animate-dock-in">
-        {/* Animated Liquid Glass Mascot Dots — Left (Boy) & Right (Girl) */}
+        {/* Playful Running Mascots (Boy & Girl) right along the top edge of Login Dock */}
         <div
-          className="pointer-events-none select-none absolute -top-14 sm:-top-16 left-3 sm:left-5 z-20 mascot-float-a"
+          className="pointer-events-none select-none absolute -top-[52px] sm:-top-[58px] inset-x-0 h-14 sm:h-16 z-20 overflow-visible"
           aria-hidden="true"
         >
-          <div className="relative h-14 w-14 sm:h-16 sm:w-16 flex items-center justify-center">
-            {/* Orbiting glowing dots */}
-            <div className="absolute -inset-2 dot-orbit-cw">
-              <span className="absolute top-0 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-[#4CC3FF] shadow-[0_0_10px_#4CC3FF]" />
-              <span className="absolute bottom-1 right-1 h-1.5 w-1.5 rounded-full bg-[#A5B4FC] shadow-[0_0_8px_#A5B4FC]" />
-              <span className="absolute top-1/2 left-0 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_8px_#ffffff]" />
-            </div>
-            {/* Liquid Glass bubble */}
-            <div className="h-full w-full rounded-full bg-white/30 backdrop-blur-md border border-white/80 p-1.5 shadow-[0_10px_24px_-6px_rgba(30,48,95,0.35),inset_0_1.5px_2px_rgba(255,255,255,0.95)] flex items-center justify-center">
+          {/* Running Boy */}
+          <div className="absolute bottom-0 w-14 h-14 sm:w-16 sm:h-16 mascot-runner-boy">
+            <div className="w-full h-full mascot-flip-boy flex flex-col items-center justify-end">
               <img
                 src="/mascot-boy.png"
                 alt="Maskot Siswa SDN CIMUNING III"
-                className="h-full w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]"
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain mascot-bounce drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)]"
               />
+              <span className="w-8 h-1.5 -mt-1 rounded-full bg-black/25 blur-[2px]" />
             </div>
           </div>
-        </div>
 
-        <div
-          className="pointer-events-none select-none absolute -top-14 sm:-top-16 right-3 sm:right-5 z-20 mascot-float-b"
-          aria-hidden="true"
-        >
-          <div className="relative h-14 w-14 sm:h-16 sm:w-16 flex items-center justify-center">
-            {/* Orbiting glowing dots */}
-            <div className="absolute -inset-2 dot-orbit-ccw">
-              <span className="absolute top-0 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full bg-[#F472B6] shadow-[0_0_10px_#F472B6]" />
-              <span className="absolute bottom-1 left-1 h-1.5 w-1.5 rounded-full bg-[#7DD3FC] shadow-[0_0_8px_#7DD3FC]" />
-              <span className="absolute top-1/2 right-0 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_8px_#ffffff]" />
-            </div>
-            {/* Liquid Glass bubble */}
-            <div className="h-full w-full rounded-full bg-white/30 backdrop-blur-md border border-white/80 p-1.5 shadow-[0_10px_24px_-6px_rgba(30,48,95,0.35),inset_0_1.5px_2px_rgba(255,255,255,0.95)] flex items-center justify-center">
+          {/* Running Girl */}
+          <div className="absolute bottom-0 w-14 h-14 sm:w-16 sm:h-16 mascot-runner-girl">
+            <div className="w-full h-full mascot-flip-girl flex flex-col items-center justify-end">
               <img
                 src="/mascot-girl.png"
                 alt="Maskot Siswi SDN CIMUNING III"
-                className="h-full w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.2)]"
+                className="w-12 h-12 sm:w-14 sm:h-14 object-contain mascot-bounce drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)]"
+                style={{ animationDelay: '0.21s' }}
               />
+              <span className="w-8 h-1.5 -mt-1 rounded-full bg-black/25 blur-[2px]" />
             </div>
           </div>
         </div>

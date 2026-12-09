@@ -458,38 +458,54 @@ label.rounded-full:active {
   animation: auroraDriftD 14s ease-in-out infinite;
 }
 
-/* Cute floating + orbiting dot animations for SDN CIMUNING III login mascots */
-@keyframes mascotFloatA {
-  0%, 100% { transform: translateY(0px) rotate(-3deg); }
-  50% { transform: translateY(-8px) rotate(3deg); }
+/* Playful running & bouncing mascots right along the top edge of Login Dock */
+@keyframes mascotPatrolLeftToRight {
+  0%   { left: 4%; }
+  48%  { left: calc(96% - 56px); }
+  50%  { left: calc(96% - 56px); }
+  98%  { left: 4%; }
+  100% { left: 4%; }
 }
 
-@keyframes mascotFloatB {
-  0%, 100% { transform: translateY(0px) rotate(3deg); }
-  50% { transform: translateY(-9px) rotate(-3deg); }
+@keyframes mascotFaceLeftToRight {
+  0%, 48%   { transform: scaleX(1); }
+  50%, 98%  { transform: scaleX(-1); }
+  100%      { transform: scaleX(1); }
 }
 
-@keyframes dotOrbitCW {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@keyframes mascotPatrolRightToLeft {
+  0%   { left: calc(96% - 56px); }
+  48%  { left: 4%; }
+  50%  { left: 4%; }
+  98%  { left: calc(96% - 56px); }
+  100% { left: calc(96% - 56px); }
 }
 
-@keyframes dotOrbitCCW {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
+@keyframes mascotFaceRightToLeft {
+  0%, 48%   { transform: scaleX(-1); }
+  50%, 98%  { transform: scaleX(1); }
+  100%      { transform: scaleX(-1); }
 }
 
-.mascot-float-a {
-  animation: mascotFloatA 3.6s ease-in-out infinite;
+@keyframes mascotBounceRun {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50%      { transform: translateY(-9px) rotate(6deg); }
 }
-.mascot-float-b {
-  animation: mascotFloatB 4.1s ease-in-out infinite;
+
+.mascot-runner-boy {
+  animation: mascotPatrolLeftToRight 14s linear infinite;
 }
-.dot-orbit-cw {
-  animation: dotOrbitCW 7s linear infinite;
+.mascot-flip-boy {
+  animation: mascotFaceLeftToRight 14s steps(1, end) infinite;
 }
-.dot-orbit-ccw {
-  animation: dotOrbitCCW 8.5s linear infinite;
+.mascot-runner-girl {
+  animation: mascotPatrolRightToLeft 16s linear infinite;
+}
+.mascot-flip-girl {
+  animation: mascotFaceRightToLeft 16s steps(1, end) infinite;
+}
+.mascot-bounce {
+  animation: mascotBounceRun 0.42s ease-in-out infinite;
 }
 
 /* Subtle custom scrollbars */
