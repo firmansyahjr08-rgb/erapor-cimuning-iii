@@ -177,12 +177,59 @@ function getTimeSyncedChats(now: Date): Array<[string, string]> {
   ];
 }
 
+const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'] as const;
+
+function getDaySyncedChats(now: Date): Array<[string, string]> {
+  const d = now.getDay();
+  if (d === 1) {
+    return [
+      ['Hari Senin nih, siap upacara!', 'Baris rapi & semangat!'],
+      ['Selamat hari Senin, Pak/Bu!', 'Awali pekan dengan ceria!'],
+    ];
+  }
+  if (d === 2) {
+    return [
+      ['Hari Selasa makin semangat!', 'Yuk lanjut belajar seru!'],
+      ['Selasa ceria di Cimuning III!', 'Siap kejar prestasi!'],
+    ];
+  }
+  if (d === 3) {
+    return [
+      ['Udah hari Rabu, tengah pekan!', 'Jangan kendor semangatnya!'],
+      ['Hari Rabu pakai batik keren!', 'Cimuning III selalu rapi!'],
+    ];
+  }
+  if (d === 4) {
+    return [
+      ['Hari Kamis penuh prestasi!', 'Semangat belajar Bahasa Sunda!'],
+      ['Kamis ceria di Cimuning III!', 'Pak/Bu Guru semangat ya!'],
+    ];
+  }
+  if (d === 5) {
+    return [
+      ['Jumat berkah semuanya!', 'Siap senam & Jumat bersih!'],
+      ['Asyik hari Jumat nih!', 'Sebentar lagi akhir pekan!'],
+    ];
+  }
+  if (d === 6) {
+    return [
+      ['Hari Sabtu masih semangat!', 'Ada ekskul Pramuka ya?'],
+      ['Selamat berakhir pekan, Pak/Bu!', 'Jangan lupa istirahat ya!'],
+    ];
+  }
+  return [
+    ['Hari Minggu kok buka E-Rapor?', 'Wah rajin banget Pak/Bu Guru!'],
+    ['Selamat hari Minggu!', 'Tetap jaga kesehatan ya!'],
+  ];
+}
+
 function getTimeSalutation(now: Date): string {
   const slot = getDaySlot(now);
-  if (slot === 'pagi') return 'Selamat pagi, semangat ya!';
-  if (slot === 'siang') return 'Selamat siang, semangat ya!';
-  if (slot === 'sore') return 'Selamat sore, semangat ya!';
-  return 'Selamat malam, semangat ya!';
+  const hari = HARI_ID[now.getDay()];
+  if (slot === 'pagi') return `Selamat pagi, hari ${hari} ceria!`;
+  if (slot === 'siang') return `Selamat siang di hari ${hari}!`;
+  if (slot === 'sore') return `Selamat sore di hari ${hari}!`;
+  return `Selamat malam, semangat hari ${hari}!`;
 }
 
 function BoyMascotSvg({ pose }: { pose: Pose }) {
@@ -531,7 +578,10 @@ export const RunningMascots: React.FC<{ now: Date }> = ({ now }) => {
         currentBoyX = boyTarget;
         currentGirlX = girlTarget;
 
-        const [line1, line2] = nextChat(getTimeSyncedChats(nowRef.current));
+        const [line1, line2] = nextChat([
+          ...getTimeSyncedChats(nowRef.current),
+          ...getDaySyncedChats(nowRef.current),
+        ]);
         schedule(() => {
           setBoy((b) => ({ ...b, facing: 1, pose: 'wave', bubble: line1, durationMs: 300 }));
           setGirl((g) => ({ ...g, facing: -1, pose: 'idle', bubble: '', durationMs: 300 }));
