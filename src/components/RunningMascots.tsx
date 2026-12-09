@@ -68,15 +68,12 @@ function getTimeBonusChats(now = new Date()): Array<[string, string]> {
   return [];
 }
 
-function getInitialGreeting(now = new Date()): [string, string] {
-  const mins = now.getHours() * 60 + now.getMinutes();
-  if (mins >= 11 * 60 + 30 && mins <= 13 * 60 + 30) {
-    return ['Waktunya istirahat!', 'Jangan lupa makan siang!'];
-  }
-  if (mins >= 15 * 60 + 30 && mins <= 17 * 60 + 30) {
-    return ['Waktunya pulang!', 'Hati-hati di jalan ya!'];
-  }
-  return ['Halo Pak/Bu Guru!', 'Semangat ya!'];
+function getTimeSalutation(now = new Date()): string {
+  const h = now.getHours();
+  if (h >= 5 && h < 11) return 'Selamat pagi, semangat ya!';
+  if (h >= 11 && h < 15) return 'Selamat siang, semangat ya!';
+  if (h >= 15 && h < 19) return 'Selamat sore, semangat ya!';
+  return 'Selamat malam, semangat ya!';
 }
 
 function BoyMascotSvg({ pose }: { pose: Pose }) {
@@ -315,19 +312,18 @@ const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 const randBetween = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 export const RunningMascots: React.FC = () => {
-  const [initBoyGreet, initGirlGreet] = getInitialGreeting();
   const [boy, setBoy] = useState<MascotState>({
     x: 20,
     facing: 1,
     pose: 'wave',
-    bubble: initBoyGreet,
+    bubble: 'Halo Bu Guru & Pak Guru!',
     durationMs: 900,
   });
   const [girl, setGirl] = useState<MascotState>({
     x: 72,
     facing: -1,
-    pose: 'wave',
-    bubble: initGirlGreet,
+    pose: 'idle',
+    bubble: '',
     durationMs: 900,
   });
 
@@ -498,12 +494,30 @@ export const RunningMascots: React.FC = () => {
       }
     };
 
-    // Give enough time to read the initial greeting before starting random scenes
+    // Opening sequence with comfortable reading pauses:
+    // 1) "Halo Bu Guru & Pak Guru!" (0s - 2.8s)
+    // 2) "Selamat pagi/siang/sore, semangat ya!" (2.8s - 5.6s)
+    // 3) Yel-yel: "SDN CIMUNING III..." -> "Hebaaaat !!!!" (5.6s - 9.0s)
+    // 4) Enter endless random playful scenes
     schedule(() => {
-      setBoy((b) => ({ ...b, bubble: '' }));
-      setGirl((g) => ({ ...g, bubble: '' }));
+      setBoy((b) => ({ ...b, pose: 'idle', bubble: '' }));
+      setGirl((g) => ({ ...g, pose: 'wave', bubble: getTimeSalutation() }));
+    }, 2800);
+
+    schedule(() => {
+      setBoy((b) => ({ ...b, pose: 'jump', bubble: 'SDN CIMUNING III...' }));
+      setGirl((g) => ({ ...g, pose: 'idle', bubble: '' }));
+    }, 5600);
+
+    schedule(() => {
+      setGirl((g) => ({ ...g, pose: 'jump', bubble: 'Hebaaaat !!!!' }));
+    }, 6700);
+
+    schedule(() => {
+      setBoy((b) => ({ ...b, pose: 'idle', bubble: '' }));
+      setGirl((g) => ({ ...g, pose: 'idle', bubble: '' }));
       runNextScene();
-    }, 3000);
+    }, 9500);
 
     return () => {
       cancelled = true;
