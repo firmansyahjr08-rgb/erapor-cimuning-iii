@@ -1,12 +1,68 @@
 {
   "name": "erapor-cimuning-iii",
   "version": "1.0.0",
+  "description": "Aplikasi E-Rapor Digital Offline untuk SDN CIMUNING III Kota Bekasi",
+  "author": "SDN CIMUNING III • FirmansyahF",
   "private": true,
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 5173"
+    "preview": "vite preview --host 0.0.0.0 --port 5173",
+    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:mac": "npm run build && electron-builder --mac dmg zip --arm64 --x64"
+  },
+  "build": {
+    "appId": "id.sch.sdncimuning3.erapor",
+    "productName": "E-Rapor SDN CIMUNING III",
+    "copyright": "Copyright © 2026 SDN CIMUNING III Kota Bekasi",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "E-Rapor-SDN-CIMUNING-III-Setup-${version}-Windows-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "E-Rapor SDN CIMUNING III"
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.education",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["arm64", "x64"]
+        }
+      ],
+      "artifactName": "E-Rapor-SDN-CIMUNING-III-${version}-macOS-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "E-Rapor SDN CIMUNING III"
+    }
   },
   "dependencies": {
     "docx": "^9.5.1",
@@ -19,12 +75,14 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
     "@types/file-saver": "^2.0.7",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.5.2",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "tailwindcss": "^4.1.8",
-    "@tailwindcss/vite": "^4.1.8",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
   }
