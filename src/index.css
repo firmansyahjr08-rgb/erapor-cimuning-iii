@@ -487,9 +487,44 @@ label.rounded-full:active {
   100%      { transform: scaleX(-1); }
 }
 
-@keyframes mascotBounceRun {
-  0%, 100% { transform: translateY(0px) rotate(-6deg); }
-  50%      { transform: translateY(-9px) rotate(6deg); }
+@keyframes mascotBodyBob {
+  0%, 100% { transform: translateY(0px) rotate(3deg); }
+  50%      { transform: translateY(-6px) rotate(6deg); }
+}
+
+@keyframes mascotHeadBob {
+  0%, 100% { transform: rotate(-4deg) translateY(0px); }
+  50%      { transform: rotate(5deg) translateY(-2px); }
+}
+
+@keyframes mascotArmFront {
+  0%, 100% { transform: rotate(-36deg); }
+  50%      { transform: rotate(34deg); }
+}
+
+@keyframes mascotArmBack {
+  0%, 100% { transform: rotate(38deg); }
+  50%      { transform: rotate(-34deg); }
+}
+
+@keyframes mascotLegFront {
+  0%, 100% { transform: rotate(34deg); }
+  50%      { transform: rotate(-32deg); }
+}
+
+@keyframes mascotLegBack {
+  0%, 100% { transform: rotate(-34deg); }
+  50%      { transform: rotate(32deg); }
+}
+
+@keyframes mascotBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%, 97%      { transform: scaleY(0.1); }
+}
+
+@keyframes mascotShadowPulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.32; }
+  50%      { transform: scaleX(0.72); opacity: 0.18; }
 }
 
 .mascot-runner-boy {
@@ -504,8 +539,30 @@ label.rounded-full:active {
 .mascot-flip-girl {
   animation: mascotFaceRightToLeft 16s steps(1, end) infinite;
 }
-.mascot-bounce {
-  animation: mascotBounceRun 0.42s ease-in-out infinite;
+.mascot-body-bob {
+  animation: mascotBodyBob 0.34s ease-in-out infinite;
+}
+.mascot-head-bob {
+  animation: mascotHeadBob 0.68s ease-in-out infinite;
+}
+.mascot-arm-front {
+  animation: mascotArmFront 0.34s ease-in-out infinite;
+}
+.mascot-arm-back {
+  animation: mascotArmBack 0.34s ease-in-out infinite;
+}
+.mascot-leg-front {
+  animation: mascotLegFront 0.34s ease-in-out infinite;
+}
+.mascot-leg-back {
+  animation: mascotLegBack 0.34s ease-in-out infinite;
+}
+.mascot-blink {
+  animation: mascotBlink 3.6s ease-in-out infinite;
+}
+.mascot-shadow {
+  transform-origin: 50px 114px;
+  animation: mascotShadowPulse 0.34s ease-in-out infinite;
 }
 
 /* Subtle custom scrollbars */

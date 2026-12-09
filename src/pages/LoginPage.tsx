@@ -11,6 +11,7 @@ import {
   User,
 } from 'lucide-react';
 import { useErapor } from '../context/EraporContext';
+import { RunningMascots } from '../components/RunningMascots';
 
 type AuthMode = 'login' | 'setup' | 'reset';
 
@@ -175,36 +176,8 @@ export const LoginPage: React.FC = () => {
 
       {/* BOTTOM FLOATING APPLE GLASS DOCK (Courtyard Paving Zone) */}
       <footer className="relative z-10 w-full max-w-5xl mx-auto animate-dock-in">
-        {/* Playful Running Mascots (Boy & Girl) right along the top edge of Login Dock */}
-        <div
-          className="pointer-events-none select-none absolute -top-[52px] sm:-top-[58px] inset-x-0 h-14 sm:h-16 z-20 overflow-visible"
-          aria-hidden="true"
-        >
-          {/* Running Boy */}
-          <div className="absolute bottom-0 w-14 h-14 sm:w-16 sm:h-16 mascot-runner-boy">
-            <div className="w-full h-full mascot-flip-boy flex flex-col items-center justify-end">
-              <img
-                src="/mascot-boy.png"
-                alt="Maskot Siswa SDN CIMUNING III"
-                className="w-12 h-12 sm:w-14 sm:h-14 object-contain mascot-bounce drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)]"
-              />
-              <span className="w-8 h-1.5 -mt-1 rounded-full bg-black/25 blur-[2px]" />
-            </div>
-          </div>
-
-          {/* Running Girl */}
-          <div className="absolute bottom-0 w-14 h-14 sm:w-16 sm:h-16 mascot-runner-girl">
-            <div className="w-full h-full mascot-flip-girl flex flex-col items-center justify-end">
-              <img
-                src="/mascot-girl.png"
-                alt="Maskot Siswi SDN CIMUNING III"
-                className="w-12 h-12 sm:w-14 sm:h-14 object-contain mascot-bounce drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)]"
-                style={{ animationDelay: '0.21s' }}
-              />
-              <span className="w-8 h-1.5 -mt-1 rounded-full bg-black/25 blur-[2px]" />
-            </div>
-          </div>
-        </div>
+        {/* Articulated Running Boy & Girl Mascots right along the top edge of Login Dock */}
+        <RunningMascots />
 
         <div className="glass-panel rounded-[2rem] px-5 py-4 sm:px-7 sm:py-5 text-zinc-900">
           {error && (
