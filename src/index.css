@@ -458,6 +458,40 @@ label.rounded-full:active {
   animation: auroraDriftD 14s ease-in-out infinite;
 }
 
+/* Cute floating + orbiting dot animations for SDN CIMUNING III login mascots */
+@keyframes mascotFloatA {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes mascotFloatB {
+  0%, 100% { transform: translateY(0px) rotate(3deg); }
+  50% { transform: translateY(-9px) rotate(-3deg); }
+}
+
+@keyframes dotOrbitCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dotOrbitCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.mascot-float-a {
+  animation: mascotFloatA 3.6s ease-in-out infinite;
+}
+.mascot-float-b {
+  animation: mascotFloatB 4.1s ease-in-out infinite;
+}
+.dot-orbit-cw {
+  animation: dotOrbitCW 7s linear infinite;
+}
+.dot-orbit-ccw {
+  animation: dotOrbitCCW 8.5s linear infinite;
+}
+
 /* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
