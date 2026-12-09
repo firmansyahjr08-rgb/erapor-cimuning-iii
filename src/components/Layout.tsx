@@ -160,8 +160,8 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
 
   return (
     <div className="min-h-screen flex bg-transparent">
-      {/* Desktop Floating Curved Glass Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 m-3.5 mr-0 rounded-[1.75rem] bg-[#FAF8F4]/80 backdrop-blur-2xl border border-white/90 shadow-[0_24px_48px_-18px_rgba(42,38,32,0.16),0_6px_16px_-8px_rgba(42,38,32,0.08),inset_0_2px_3px_rgba(255,255,255,1)] sticky top-3.5 h-[calc(100vh-1.75rem)] overflow-hidden">
+      {/* Desktop Floating Liquid Glass Sidebar */}
+      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 m-3.5 mr-0 rounded-[1.75rem] bg-white/52 backdrop-blur-3xl saturate-200 border border-white/85 shadow-[0_24px_48px_-18px_rgba(30,48,95,0.16),0_8px_20px_-10px_rgba(30,48,95,0.08),inset_0_2px_3px_rgba(255,255,255,1),inset_1.5px_0_2px_rgba(255,255,255,0.7)] sticky top-3.5 h-[calc(100vh-1.75rem)] overflow-hidden">
         {sidebarContent}
       </aside>
 
@@ -183,8 +183,8 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top Apple-style Frosted Bar */}
-        <header className="sticky top-0 z-30 bg-[#F6F3EE]/75 backdrop-blur-2xl border-b border-black/[0.05] px-4 sm:px-7 py-3">
+        {/* Topbar — Floating iOS 27 Liquid Glass Capsule */}
+        <header className="sticky top-3.5 z-30 mx-4 sm:mx-7 mt-3.5 rounded-[1.5rem] bg-white/55 backdrop-blur-3xl saturate-200 border border-white/85 shadow-[0_16px_36px_-14px_rgba(30,48,95,0.14),inset_0_1.5px_2px_rgba(255,255,255,1)] px-4 sm:px-6 py-2.5">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
