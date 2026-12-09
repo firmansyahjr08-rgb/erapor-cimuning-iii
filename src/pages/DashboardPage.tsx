@@ -67,9 +67,9 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
 
   return (
     <div className="space-y-6">
-      {/* Apple Bento Grid Top Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left White Hero Card (matching reference) */}
+      {/* Apple Bento Grid Top Row — Precision Aligned */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        {/* Left Hero Card */}
         <div className="lg:col-span-5 bento-card p-7 flex flex-col justify-between">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50/90 text-indigo-800 px-3 py-1 text-xs font-bold mb-4">
@@ -112,10 +112,10 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Center Stack: Pastel Pearl-Lavender Card + Iridescent Sky-Violet Card */}
-        <div className="lg:col-span-4 flex flex-col gap-5">
-          {/* Pastel Pearl-Lavender Card */}
-          <div className="bento-amber p-6 text-[#141418] flex flex-col justify-between flex-1">
+        {/* Right 7-Column Subgrid: Top Row (Kelas Aktif + Ringkasan) & Bottom Row (Export + Keamanan) aligned 100% flush */}
+        <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-7 gap-5 items-stretch">
+          {/* Top-Left: Pastel Pearl-Lavender Card */}
+          <div className="md:col-span-4 bento-amber p-5 text-[#141418] flex flex-col justify-between">
             <div className="flex items-start justify-between">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-600/80">
@@ -125,7 +125,7 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
                   {kelasInfo.label} ({data.sekolah.namaRombel[data.kelasAktif] || kelasInfo.romawi})
                 </div>
               </div>
-              <div className="h-10 w-10 rounded-2xl bg-white/80 text-[#447BFF] shadow-xs flex items-center justify-center">
+              <div className="h-10 w-10 rounded-2xl bg-white/80 text-[#447BFF] shadow-xs flex items-center justify-center shrink-0">
                 <Users className="h-5 w-5" />
               </div>
             </div>
@@ -143,23 +143,50 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Iridescent Sky-Blue -> Violet Card */}
-          <div className="bento-emerald p-6 text-white flex flex-col justify-between flex-1">
-            <div className="flex items-start justify-between">
-              <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
-                  Semester {semester} • {data.sekolah.tahunAjaran}
-                </div>
-                <div className="text-xl font-bold mt-1">Export PDF &amp; Word Siap</div>
+          {/* Top-Right: Ringkasan Data */}
+          <div className="md:col-span-3 bento-card p-5 flex flex-col justify-between">
+            <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">Ringkasan Data</div>
+            <div className="space-y-3 mt-3">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
+                  <BookOpen className="h-4 w-4 text-[#447BFF]" /> Mata Pelajaran
+                </span>
+                <span className="font-bold text-sm text-zinc-900">{data.mapel.length}</span>
               </div>
-              <div className="h-10 w-10 rounded-2xl bg-white/18 backdrop-blur-xs flex items-center justify-center">
-                <Printer className="h-5 w-5 text-white" />
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
+                  <ClipboardCheck className="h-4 w-4 text-[#8A6BFF]" /> TP Semester {semester}
+                </span>
+                <span className="font-bold text-sm text-zinc-900">{tpCount}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
+                  <FileSpreadsheet className="h-4 w-4 text-[#447BFF]" /> Total Siswa (1–6)
+                </span>
+                <span className="font-bold text-sm text-zinc-900">{data.siswa.length}</span>
               </div>
             </div>
-            <p className="text-xs text-white/85 mt-2 leading-relaxed">
-              Rapor Nilai, Cover &amp; Data Siswa, Mutasi, Legger Landscape, dan Laporan Kokurikuler
-              tersedia dalam format PDF &amp; Word (.docx).
-            </p>
+          </div>
+
+          {/* Bottom-Left: Iridescent Sky-Blue -> Violet Card */}
+          <div className="md:col-span-4 bento-emerald p-5 text-white flex flex-col justify-between">
+            <div>
+              <div className="flex items-start justify-between">
+                <div>
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
+                    Semester {semester} • {data.sekolah.tahunAjaran}
+                  </div>
+                  <div className="text-xl font-bold mt-1">Export PDF &amp; Word Siap</div>
+                </div>
+                <div className="h-10 w-10 rounded-2xl bg-white/18 backdrop-blur-xs flex items-center justify-center shrink-0">
+                  <Printer className="h-5 w-5 text-white" />
+                </div>
+              </div>
+              <p className="text-xs text-white/85 mt-2 leading-relaxed">
+                Rapor Nilai, Cover &amp; Data Siswa, Mutasi, Legger Landscape, dan Laporan Kokurikuler
+                tersedia dalam format PDF &amp; Word (.docx).
+              </p>
+            </div>
             <div className="mt-4 flex items-center gap-2">
               <button
                 onClick={() => onNavigate('legger')}
@@ -175,34 +202,9 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
               </button>
             </div>
           </div>
-        </div>
 
-        {/* Right Column: Stats & Backup */}
-        <div className="lg:col-span-3 flex flex-col gap-5">
-          <div className="bento-card p-5 space-y-3.5">
-            <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">Ringkasan Data</div>
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
-                <BookOpen className="h-4 w-4 text-[#447BFF]" /> Mata Pelajaran
-              </span>
-              <span className="font-bold text-sm text-zinc-900">{data.mapel.length}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
-                <ClipboardCheck className="h-4 w-4 text-[#8A6BFF]" /> TP Semester {semester}
-              </span>
-              <span className="font-bold text-sm text-zinc-900">{tpCount}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-600">
-                <FileSpreadsheet className="h-4 w-4 text-[#447BFF]" /> Total Siswa (1–6)
-              </span>
-              <span className="font-bold text-sm text-zinc-900">{data.siswa.length}</span>
-            </div>
-          </div>
-
-          {/* Backup & Restore Card */}
-          <div className="bento-card p-5 flex-1 flex flex-col justify-between">
+          {/* Bottom-Right: Backup & Restore Card */}
+          <div className="md:col-span-3 bento-card p-5 flex flex-col justify-between">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">Keamanan Data</div>
               <p className="text-xs text-zinc-500 mt-1">
