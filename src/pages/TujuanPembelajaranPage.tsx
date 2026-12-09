@@ -215,14 +215,14 @@ export const TujuanPembelajaranPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="divide-y divide-zinc-100">
+          <div className="space-y-2.5">
             {currentTps.length === 0 ? (
               <div className="py-10 text-center text-xs text-zinc-400">
                 Belum ada TP untuk mata pelajaran ini. Tambah manual atau klik <strong>Ambil dari Bank Master</strong>.
               </div>
             ) : (
               currentTps.map((tp, idx) => (
-                <div key={tp.id} className="py-3 flex items-start justify-between gap-3">
+                <div key={tp.id} className="glass-tile rounded-2xl px-4 py-3 flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
                     <span className="h-6 w-6 rounded-full bg-indigo-50/90 text-indigo-800 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                       TP{idx + 1}
@@ -270,15 +270,15 @@ export const TujuanPembelajaranPage: React.FC = () => {
                         key={dim.id}
                         type="button"
                         onClick={() => toggleKokuDimensi(koku.id, dim.id)}
-                        className={`w-full text-left rounded-2xl p-3 border transition flex items-start gap-3 cursor-pointer ${
+                        className={`w-full text-left rounded-2xl p-3.5 border transition flex items-start gap-3 cursor-pointer ${
                           active
-                            ? 'bg-emerald-50 border-emerald-600 text-emerald-950'
-                            : 'bg-[#F8F8F6] border-zinc-200/70 text-zinc-700 hover:bg-zinc-100'
+                            ? 'bg-gradient-to-r from-[#EEF4FF] to-[#F3EEFF] border-[#447BFF]/60 text-[#141418] shadow-[0_10px_24px_-12px_rgba(68,123,255,0.3)]'
+                            : 'glass-tile text-zinc-700'
                         }`}
                       >
                         <span
                           className={`h-5 w-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                            active ? 'bg-emerald-700 text-white' : 'bg-white border border-zinc-300'
+                            active ? 'bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white' : 'bg-white border border-zinc-300'
                           }`}
                         >
                           {active && <Check className="h-3 w-3" />}

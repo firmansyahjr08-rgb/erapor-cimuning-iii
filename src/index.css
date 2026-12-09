@@ -189,6 +189,76 @@
   background-color: rgba(255, 255, 255, 0.95);
 }
 
+/* Global Floating Liquid Glass Form Controls (outside dense data tables) */
+.bento-card input:not([type='checkbox']):not([type='radio']):not([type='file']):not(table input),
+.bento-card select:not(table select),
+.bento-card textarea:not(table textarea) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 255, 0.86) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 8px 18px -10px rgba(30, 48, 95, 0.16),
+    0 2px 5px -2px rgba(30, 48, 95, 0.08),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.bento-card input:not([type='checkbox']):not([type='radio']):not([type='file']):not(table input):focus,
+.bento-card select:not(table select):focus,
+.bento-card textarea:not(table textarea):focus {
+  background: #ffffff;
+  border-color: rgba(68, 123, 255, 0.55);
+  box-shadow:
+    0 10px 22px -10px rgba(68, 123, 255, 0.28),
+    0 0 0 3px rgba(68, 123, 255, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 1);
+}
+
+/* Floating Liquid Glass Inner Sub-Card / List Tile */
+.glass-tile {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 255, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 12px 26px -14px rgba(30, 48, 95, 0.18),
+    0 3px 8px -4px rgba(30, 48, 95, 0.08),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+}
+
+.glass-tile:hover {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 252, 255, 0.86) 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 34px -14px rgba(30, 48, 95, 0.22),
+    0 6px 14px -6px rgba(30, 48, 95, 0.1),
+    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+}
+
+/* Tactile Floating Pill Elevation for Buttons & Switchers */
+button.rounded-full,
+label.rounded-full,
+header select.rounded-full {
+  box-shadow:
+    0 10px 22px -10px rgba(30, 48, 95, 0.22),
+    0 3px 8px -4px rgba(30, 48, 95, 0.1),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.42);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+button.rounded-full:hover:not(:disabled),
+label.rounded-full:hover,
+header select.rounded-full:hover {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 14px 28px -10px rgba(30, 48, 95, 0.28),
+    0 5px 12px -5px rgba(30, 48, 95, 0.12),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+}
+
+button.rounded-full:active:not(:disabled),
+label.rounded-full:active {
+  transform: translateY(0) scale(0.985);
+}
+
 .glass-panel {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.72) 100%);
   backdrop-filter: blur(26px) saturate(180%);

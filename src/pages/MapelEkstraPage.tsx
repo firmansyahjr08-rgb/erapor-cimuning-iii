@@ -172,9 +172,9 @@ export const MapelEkstraPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="divide-y divide-zinc-100">
+          <div className="space-y-2.5">
             {data.mapel.map((m, i) => (
-              <div key={m.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+              <div key={m.id} className="glass-tile rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 {editMapelId === m.id ? (
                   <div className="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
                     <input
@@ -236,7 +236,7 @@ export const MapelEkstraPage: React.FC = () => {
                           setEditMapelSingkatan(m.singkatan);
                           setEditMapelAgama(m.agama || '');
                         }}
-                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#3B63F6] cursor-pointer"
+                        className="p-2 rounded-full bg-white/85 hover:bg-white text-[#3B63F6] border border-white/95 cursor-pointer"
                         title="Edit Mata Pelajaran"
                       >
                         <Edit3 className="h-4 w-4" />
@@ -275,9 +275,9 @@ export const MapelEkstraPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="divide-y divide-zinc-100">
+          <div className="space-y-2.5">
             {data.ekstrakurikuler.map((ek, i) => (
-              <div key={ek.id} className="py-3 flex items-center justify-between gap-3">
+              <div key={ek.id} className="glass-tile rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
                 {editEkstraId === ek.id ? (
                   <div className="flex-1 flex items-center gap-2">
                     <input
@@ -304,7 +304,7 @@ export const MapelEkstraPage: React.FC = () => {
                           setEditEkstraId(ek.id);
                           setEditEkstraNama(ek.nama);
                         }}
-                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#3B63F6] cursor-pointer"
+                        className="p-2 rounded-full bg-white/85 hover:bg-white text-[#3B63F6] border border-white/95 cursor-pointer"
                         title="Edit Ekstrakurikuler"
                       >
                         <Edit3 className="h-4 w-4" />
@@ -344,9 +344,9 @@ export const MapelEkstraPage: React.FC = () => {
             </button>
           </form>
 
-          <div className="divide-y divide-zinc-100">
+          <div className="space-y-2.5">
             {data.kokurikuler.map((k, i) => (
-              <div key={k.id} className="py-3 flex items-center justify-between gap-3">
+              <div key={k.id} className="glass-tile rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
                 {editKokuId === k.id ? (
                   <div className="flex-1 flex items-center gap-2">
                     <input
@@ -376,7 +376,7 @@ export const MapelEkstraPage: React.FC = () => {
                           setEditKokuId(k.id);
                           setEditKokuNama(k.nama);
                         }}
-                        className="p-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#3B63F6] cursor-pointer"
+                        className="p-2 rounded-full bg-white/85 hover:bg-white text-[#3B63F6] border border-white/95 cursor-pointer"
                         title="Edit Kokurikuler"
                       >
                         <Edit3 className="h-4 w-4" />

@@ -98,7 +98,7 @@ export const DataSekolahPage: React.FC = () => {
             <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-4">
               Logo Sekolah / Cover Rapor
             </div>
-            <div className="h-40 w-40 mx-auto rounded-3xl bg-[#F5F5F2] border-2 border-dashed border-zinc-300 flex items-center justify-center overflow-hidden">
+            <div className="h-40 w-40 mx-auto rounded-3xl glass-tile border-2 border-dashed border-blue-200/80 flex items-center justify-center overflow-hidden">
               {form.logoBase64 ? (
                 <img src={form.logoBase64} alt="Logo Sekolah" className="h-36 w-36 object-contain" />
               ) : (
@@ -264,7 +264,7 @@ export const DataSekolahPage: React.FC = () => {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {KELAS_LIST.map((k) => (
-            <div key={k.key} className="rounded-2xl bg-[#F8F8F6] border border-zinc-200/70 p-4 space-y-2.5">
+            <div key={k.key} className="rounded-2xl glass-tile p-4 space-y-2.5">
               <div className="text-xs font-bold text-[#3B63F6]">{k.label}</div>
               <input
                 className={inputCls}

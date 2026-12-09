@@ -256,8 +256,8 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
                 onClick={() => setKelasAktif(k.key)}
                 className={`rounded-2xl p-4 text-left transition-all duration-200 border cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-br from-[#4CC3FF] via-[#447BFF] to-[#8A6BFF] text-white border-white/30 shadow-[0_14px_28px_-12px_rgba(68,123,255,0.5)]'
-                    : 'bg-white/75 hover:bg-white hover:shadow-sm text-[#141418] border-white shadow-[0_4px_14px_-8px_rgba(20,20,30,0.08)]'
+                    ? 'bg-gradient-to-br from-[#4CC3FF] via-[#447BFF] to-[#8A6BFF] text-white border-white/45 shadow-[0_18px_36px_-12px_rgba(68,123,255,0.55),inset_0_1.5px_2px_rgba(255,255,255,0.5)] hover:-translate-y-0.5'
+                    : 'glass-tile text-[#141418]'
                 }`}
               >
                 <div className="flex items-center justify-between">
