@@ -1,0 +1,402 @@
+import React, { useEffect, useState } from 'react';
+import {
+  ArrowLeft,
+  Clock,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  KeyRound,
+  Lock,
+  ShieldCheck,
+  Sparkles,
+  User,
+} from 'lucide-react';
+import { useErapor } from '../context/EraporContext';
+
+type AuthMode = 'login' | 'setup' | 'reset';
+
+export const LoginPage: React.FC = () => {
+  const { account, setupAccount, login, resetPassword, data } = useErapor();
+  const [mode, setMode] = useState<AuthMode>(account ? 'login' : 'setup');
+
+  const [username, setUsername] = useState(account?.username || '');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [recoveryQuestion, setRecoveryQuestion] = useState(
+    account?.recoveryQuestion || 'Apa nama hewan peliharaan / kata rahasia Anda?'
+  );
+  const [recoveryAnswer, setRecoveryAnswer] = useState('');
+  const [showPwd, setShowPwd] = useState(false);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * -12;
+    const ny = (e.clientY / window.innerHeight - 0.5) * -8;
+    setParallax({ x: nx, y: ny });
+  };
+
+  const formattedClock = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  const formattedDate = now.toLocaleDateString('id-ID', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+
+  const handleSetup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (!username.trim()) return setError('Username wajib diisi.');
+    if (password.length < 4) return setError('Password minimal 4 karakter.');
+    if (password !== confirmPassword) return setError('Konfirmasi password tidak cocok.');
+    if (!recoveryAnswer.trim()) return setError('Jawaban pemulihan wajib diisi untuk fitur Reset Password.');
+    setBusy(true);
+    try {
+      await setupAccount({ username, password, recoveryQuestion, recoveryAnswer });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (!username.trim() || !password) return setError('Masukkan username dan password.');
+    setBusy(true);
+    try {
+      const res = await login(username, password);
+      if (!res.ok) setError(res.error || 'Gagal masuk.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (!username.trim()) return setError('Masukkan username Anda.');
+    if (!recoveryAnswer.trim()) return setError('Masukkan jawaban pemulihan atau NPSN sekolah.');
+    if (password.length < 4) return setError('Password baru minimal 4 karakter.');
+    if (password !== confirmPassword) return setError('Konfirmasi password baru tidak cocok.');
+    setBusy(true);
+    try {
+      const res = await resetPassword({
+        username,
+        recoveryInput: recoveryAnswer,
+        newPassword: password,
+      });
+      if (!res.ok) {
+        setError(res.error || 'Reset password gagal.');
+      } else {
+        setPassword('');
+        setConfirmPassword('');
+        setRecoveryAnswer('');
+        setMode('login');
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div
+      onMouseMove={handleMouseMove}
+      className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between p-4 sm:p-6 bg-emerald-950"
+    >
+      {/* Full-screen HD Group Photo with Smooth Parallax + Subtle Ken Burns */}
+      <div
+        className="absolute -inset-1.5 transition-transform duration-300 ease-out will-change-transform"
+        style={{ transform: `translate3d(${parallax.x * 0.5}px, ${parallax.y * 0.5}px, 0)` }}
+      >
+        <img
+          src="/login-bg-hd.jpg"
+          alt="Keluarga Besar Guru SDN CIMUNING III"
+          className="h-full w-full object-cover object-[center_46%] select-none animate-ken-burns"
+        />
+      </div>
+
+      {/* Top & Bottom ONLY atmospheric vignette — middle band (teachers) stays 100% crisp & clear! */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(2, 44, 34, 0.72) 0%, rgba(2, 44, 34, 0.14) 22%, rgba(0, 0, 0, 0.02) 48%, rgba(2, 44, 34, 0.16) 72%, rgba(2, 44, 34, 0.84) 100%)',
+        }}
+      />
+
+      {/* Ambient Golden-Hour & Emerald Bokeh Orbs in Sky/Corners (zero face overlap) */}
+      <div
+        className="pointer-events-none absolute -top-20 left-1/4 h-72 w-72 rounded-full blur-3xl mix-blend-screen animate-float-orb"
+        style={{ background: 'radial-gradient(circle, rgba(251, 191, 36, 0.45) 0%, transparent 70%)' }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full blur-3xl mix-blend-screen animate-float-orb"
+        style={{
+          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, transparent 70%)',
+          animationDelay: '3.5s',
+        }}
+      />
+
+      {/* TOP BAR (Sky/Tree Zone — zero overlap on people) */}
+      <header className="relative z-10 w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 animate-header-in">
+        <div className="inline-flex items-center gap-2.5 rounded-full bg-black/35 backdrop-blur-md border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] animate-pulse" />
+          <span>{data.sekolah.namaSekolah}</span>
+          <span className="text-white/45">•</span>
+          <span className="text-emerald-200">NPSN {data.sekolah.npsn}</span>
+        </div>
+
+        <div className="text-center hidden md:block">
+          <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.6)]">
+            E-Rapor Digital <span className="text-amber-300">SDN Cimuning III</span>
+          </h1>
+        </div>
+
+        <div className="inline-flex items-center gap-2 rounded-full bg-black/35 backdrop-blur-md border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
+          <Clock className="h-3.5 w-3.5 text-amber-300" />
+          <span>{formattedDate}</span>
+          <span className="text-white/40">•</span>
+          <span className="font-bold text-emerald-200 tabular-nums">{formattedClock}</span>
+        </div>
+      </header>
+
+      {/* MIDDLE ZONE — 100% OPEN & UNOBSTRUCTED FOR ALL 17 TEACHERS */}
+      <div className="relative z-10 flex-1 min-h-[260px] sm:min-h-[340px] pointer-events-none" />
+
+      {/* BOTTOM FLOATING APPLE GLASS DOCK (Courtyard Paving Zone) */}
+      <footer className="relative z-10 w-full max-w-5xl mx-auto animate-dock-in">
+        <div className="glass-panel rounded-[2rem] px-5 py-4 sm:px-7 sm:py-5 text-zinc-900">
+          {error && (
+            <div className="mb-3 rounded-2xl bg-rose-50/95 border border-rose-200 px-4 py-2 text-xs font-semibold text-rose-700">
+              {error}
+            </div>
+          )}
+
+          {/* MODE: LOGIN — Ultra-clean single-row macOS Dock */}
+          {mode === 'login' && (
+            <form onSubmit={handleLogin} className="space-y-3">
+              <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+                {/* Brand mini */}
+                <div className="flex items-center gap-3 lg:pr-2 shrink-0">
+                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-950 text-white flex items-center justify-center shadow-md shrink-0">
+                    {data.sekolah.logoBase64 ? (
+                      <img src={data.sekolah.logoBase64} alt="Logo" className="h-8 w-8 object-contain rounded-lg" />
+                    ) : (
+                      <GraduationCap className="h-5 w-5" />
+                    )}
+                  </div>
+                  <div>
+                    <div className="text-sm font-extrabold text-zinc-900 leading-tight">Masuk ke Aplikasi</div>
+                    <div className="text-[11px] text-zinc-600 flex items-center gap-1 mt-0.5">
+                      <ShieldCheck className="h-3 w-3 text-emerald-700" /> Login Lokal Offline
+                    </div>
+                  </div>
+                </div>
+
+                {/* Username */}
+                <div className="relative flex-1">
+                  <User className="h-4 w-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="Username"
+                    autoComplete="username"
+                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-10 pr-4 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/15 transition"
+                  />
+                </div>
+
+                {/* Password */}
+                <div className="relative flex-1">
+                  <Lock className="h-4 w-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type={showPwd ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Password"
+                    autoComplete="current-password"
+                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-10 pr-10 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/15 transition"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPwd((v) => !v)}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 cursor-pointer"
+                  >
+                    {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+
+                {/* Submit Pill */}
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-900 hover:from-emerald-800 hover:to-emerald-950 text-white font-bold px-7 py-2.5 text-sm shadow-lg shadow-emerald-900/25 transition active:scale-[0.98] disabled:opacity-60 shrink-0 cursor-pointer"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                  {busy ? 'Masuk...' : 'Masuk'}
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-zinc-900/10 text-[11px] text-zinc-600">
+                <span>Kurikulum Merdeka • Kelas 1–6 • Tersimpan aman di komputer masing-masing</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError('');
+                    setPassword('');
+                    setConfirmPassword('');
+                    setMode('reset');
+                  }}
+                  className="font-bold text-amber-800 hover:text-amber-900 hover:underline cursor-pointer"
+                >
+                  Lupa / Reset Password?
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* MODE: FIRST-TIME SETUP — Compact 2-row Glass Dock */}
+          {mode === 'setup' && (
+            <form onSubmit={handleSetup} className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-950 text-white flex items-center justify-center shadow">
+                    <GraduationCap className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-extrabold text-zinc-900">Buat Akun Lokal (Setup Pertama Kali)</div>
+                    <div className="text-[11px] text-zinc-600">Tersimpan terenkripsi di komputer ini — 100% offline</div>
+                  </div>
+                </div>
+                <label className="inline-flex items-center gap-1.5 text-xs text-zinc-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={showPwd}
+                    onChange={(e) => setShowPwd(e.target.checked)}
+                    className="rounded accent-emerald-700"
+                  />
+                  Tampilkan password
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                <div className="relative">
+                  <User className="h-3.5 w-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="Username baru"
+                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-9 pr-3 py-2 text-xs outline-none focus:border-emerald-600"
+                  />
+                </div>
+                <input
+                  type={showPwd ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password (min 4)"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                />
+                <input
+                  type={showPwd ? 'text' : 'password'}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Ulangi password"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                />
+                <div className="relative">
+                  <KeyRound className="h-3.5 w-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={recoveryAnswer}
+                    onChange={(e) => setRecoveryAnswer(e.target.value)}
+                    placeholder="Kata rahasia pemulihan"
+                    title={recoveryQuestion}
+                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-9 pr-3 py-2 text-xs outline-none focus:border-emerald-600"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="btn-shimmer rounded-full bg-gradient-to-r from-emerald-700 to-emerald-900 hover:from-emerald-800 hover:to-emerald-950 text-white font-bold py-2 px-5 text-xs shadow-lg shadow-emerald-900/20 cursor-pointer"
+                >
+                  {busy ? 'Menyimpan...' : 'Simpan & Masuk'}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* MODE: RESET PASSWORD — Compact Glass Dock */}
+          {mode === 'reset' && (
+            <form onSubmit={handleReset} className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-extrabold text-zinc-900">
+                  Reset Password Lokal{' '}
+                  <span className="text-xs font-normal text-zinc-600">
+                    (Gunakan jawaban pemulihan atau NPSN <strong>20254028</strong> — data nilai tetap aman)
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setError('');
+                    setMode('login');
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-zinc-700 hover:text-zinc-950 cursor-pointer"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" /> Kembali ke Login
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="Username"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                />
+                <input
+                  type="text"
+                  value={recoveryAnswer}
+                  onChange={(e) => setRecoveryAnswer(e.target.value)}
+                  placeholder="Jawaban / NPSN 20254028"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                />
+                <input
+                  type={showPwd ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password baru"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                />
+                <input
+                  type={showPwd ? 'text' : 'password'}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Ulangi baru"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                />
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold py-2 px-5 text-xs shadow-lg cursor-pointer"
+                >
+                  {busy ? 'Mereset...' : 'Simpan Password'}
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </footer>
+    </div>
+  );
+};
