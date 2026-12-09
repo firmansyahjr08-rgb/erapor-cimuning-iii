@@ -41,12 +41,12 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
           onSelectMenu(id);
           setMobileOpen(false);
         }}
-        className={`w-full flex items-center gap-3 rounded-2xl px-3.5 py-1.5 text-[13px] transition-all duration-200 ease-out active:scale-[0.98] cursor-pointer ${
-          indent ? 'pl-8 text-[12px]' : ''
+        className={`w-full flex items-center gap-3 rounded-2xl px-3.5 py-2 text-[13px] transition-all duration-200 ease-out active:scale-[0.98] cursor-pointer ${
+          indent ? 'pl-9 text-[12.5px]' : ''
         } ${
           active
-            ? 'bg-white/90 backdrop-blur-md text-[#141418] font-semibold shadow-[0_8px_18px_-6px_rgba(30,48,95,0.18),inset_0_1.5px_1.5px_rgba(255,255,255,1)] border border-white'
-            : 'bg-white/28 hover:bg-white/52 backdrop-blur-md text-zinc-700 font-medium hover:text-zinc-900 border border-white/60 shadow-[0_4px_12px_-6px_rgba(30,48,95,0.14),inset_0_1px_1px_rgba(255,255,255,0.85)]'
+            ? 'bg-white text-[#141418] font-semibold shadow-[0_6px_18px_-6px_rgba(20,20,30,0.14),inset_0_1px_0_rgba(255,255,255,1)] border border-white'
+            : 'text-zinc-600 font-medium hover:bg-white/60 hover:text-zinc-900 border border-transparent'
         }`}
       >
         <span className={`transition-colors duration-200 ${active ? 'text-[#447BFF]' : 'text-zinc-400'}`}>{icon}</span>
@@ -73,7 +73,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto px-3 py-2.5 space-y-1.5">
+      <nav className="flex-1 overflow-y-auto px-3 py-2.5 space-y-0.5">
         {navItem('dashboard', 'Dashboard', <LayoutDashboard className="h-4 w-4" />)}
         {navItem('data-sekolah', 'Data Sekolah', <Building2 className="h-4 w-4" />)}
         {navItem('data-siswa', 'Data Siswa', <Users className="h-4 w-4" />)}
@@ -84,7 +84,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
         <div className="pt-1">
           <button
             onClick={() => setOpenNilaiGroup((v) => !v)}
-            className="w-full flex items-center justify-between rounded-full bg-white/22 hover:bg-white/40 backdrop-blur-md border border-white/55 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-zinc-800 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-zinc-700 transition-colors cursor-pointer"
           >
             <span>Input Nilai</span>
             <ChevronDown
@@ -98,7 +98,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
               openNilaiGroup ? 'grid-rows-[1fr] opacity-100 mt-0.5' : 'grid-rows-[0fr] opacity-0'
             }`}
           >
-            <div className="overflow-hidden space-y-1.5 pt-1">
+            <div className="overflow-hidden space-y-1">
               {navItem('nilai-pelajaran', 'Nilai Pelajaran', <ClipboardCheck className="h-4 w-4" />, true)}
               {navItem('nilai-ekstra', 'Nilai Ekstra', <Award className="h-4 w-4" />, true)}
               {navItem('nilai-koku', 'Nilai Kokurikuler', <Sparkles className="h-4 w-4" />, true)}
@@ -112,7 +112,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
         <div className="pt-1">
           <button
             onClick={() => setOpenHasilGroup((v) => !v)}
-            className="w-full flex items-center justify-between rounded-full bg-white/22 hover:bg-white/40 backdrop-blur-md border border-white/55 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-500 hover:text-zinc-800 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-zinc-700 transition-colors cursor-pointer"
           >
             <span>Hasil Akhir</span>
             <ChevronDown
@@ -126,7 +126,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
               openHasilGroup ? 'grid-rows-[1fr] opacity-100 mt-0.5' : 'grid-rows-[0fr] opacity-0'
             }`}
           >
-            <div className="overflow-hidden space-y-1.5 pt-1">
+            <div className="overflow-hidden space-y-1">
               {navItem('legger', 'Legger Nilai', <FileSpreadsheet className="h-4 w-4" />, true)}
               {navItem('cetak', 'Cetak Rapor & Data', <Printer className="h-4 w-4" />, true)}
             </div>
