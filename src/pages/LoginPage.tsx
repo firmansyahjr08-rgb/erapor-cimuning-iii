@@ -153,13 +153,15 @@ export const LoginPage: React.FC = () => {
           <span className="text-sky-200">NPSN {data.sekolah.npsn}</span>
         </div>
 
-        <div className="hidden md:inline-flex justify-self-center items-center rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-6 py-2 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45),inset_0_1px_1.5px_rgba(255,255,255,0.28)]">
-          <h1 className="text-base lg:text-lg font-extrabold tracking-tight text-white">
-            E-Rapor{' '}
-            <span className="bg-gradient-to-r from-[#7DD3FC] via-[#A5B4FC] to-[#E9D5FF] bg-clip-text text-transparent">
-              Digital
-            </span>
-          </h1>
+        <div className="order-last basis-full flex justify-center md:order-none md:basis-auto md:justify-self-center">
+          <div className="inline-flex items-center rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-6 py-2 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45),inset_0_1px_1.5px_rgba(255,255,255,0.28)]">
+            <h1 className="text-base lg:text-lg font-extrabold tracking-tight text-white">
+              E-Rapor{' '}
+              <span className="bg-gradient-to-r from-[#7DD3FC] via-[#A5B4FC] to-[#E9D5FF] bg-clip-text text-transparent">
+                Digital
+              </span>
+            </h1>
+          </div>
         </div>
 
         <div className="justify-self-end inline-flex items-center gap-2 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
