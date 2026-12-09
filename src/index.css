@@ -539,6 +539,55 @@ label.rounded-full:active {
 .mascot-flip-girl {
   animation: mascotFaceRightToLeft 16s steps(1, end) infinite;
 }
+@keyframes mascotIdleBob {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-2.5px); }
+}
+
+@keyframes mascotJumpBob {
+  0%, 100% { transform: translateY(0px) scaleY(0.96); }
+  45%      { transform: translateY(-14px) scaleY(1.04); }
+}
+
+@keyframes mascotArmWave {
+  0%, 100% { transform: rotate(-48deg); }
+  50%      { transform: rotate(-78deg); }
+}
+
+@keyframes mascotArmUpBack {
+  0%, 100% { transform: rotate(52deg); }
+  50%      { transform: rotate(74deg); }
+}
+
+@keyframes mascotArmIdle {
+  0%, 100% { transform: rotate(4deg); }
+  50%      { transform: rotate(-5deg); }
+}
+
+@keyframes bubblePop {
+  0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+  100% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+}
+
+.mascot-idle-bob {
+  animation: mascotIdleBob 1.8s ease-in-out infinite;
+}
+.mascot-jump-bob {
+  animation: mascotJumpBob 0.56s ease-in-out infinite;
+}
+.mascot-arm-wave {
+  animation: mascotArmWave 0.42s ease-in-out infinite;
+}
+.mascot-arm-up-back {
+  animation: mascotArmUpBack 0.56s ease-in-out infinite;
+}
+.mascot-arm-idle {
+  animation: mascotArmIdle 2.2s ease-in-out infinite;
+}
+.animate-bubble-pop {
+  animation: bubblePop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .mascot-body-bob {
   animation: mascotBodyBob 0.34s ease-in-out infinite;
 }
