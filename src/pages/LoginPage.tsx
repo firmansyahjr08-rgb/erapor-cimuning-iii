@@ -190,8 +190,8 @@ export const LoginPage: React.FC = () => {
                 <div className="flex items-center gap-3 lg:pr-2 shrink-0">
                   <div className="h-11 w-11 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/95 flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(30,48,95,0.24),inset_0_1.5px_2px_rgba(255,255,255,1)] shrink-0 p-1">
                     <img
-                      src={data.sekolah.logoBase64 || '/tut-wuri-handayani.png'}
-                      alt="Logo Tut Wuri Handayani"
+                      src={data.sekolah.logoBase64 || '/logo-sdn-cimuning-iii.png'}
+                      alt="Logo SDN CIMUNING III"
                       className="h-full w-full object-contain"
                     />
                   </div>
@@ -278,8 +278,8 @@ export const LoginPage: React.FC = () => {
                 <div className="flex items-center gap-2.5">
                   <div className="h-9 w-9 rounded-xl bg-white/85 backdrop-blur-xl border border-white/95 flex items-center justify-center shadow-[0_6px_14px_-5px_rgba(30,48,95,0.22),inset_0_1px_1.5px_rgba(255,255,255,1)] p-1">
                     <img
-                      src={data.sekolah.logoBase64 || '/tut-wuri-handayani.png'}
-                      alt="Logo Tut Wuri Handayani"
+                      src={data.sekolah.logoBase64 || '/logo-sdn-cimuning-iii.png'}
+                      alt="Logo SDN CIMUNING III"
                       className="h-full w-full object-contain"
                     />
                   </div>
