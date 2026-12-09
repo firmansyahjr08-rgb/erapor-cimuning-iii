@@ -59,7 +59,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
     <div className="flex flex-col h-full">
       {/* Brand */}
       <div className="px-4 py-3.5 flex items-center gap-3 border-b border-black/[0.05]">
-        <div className="h-10 w-10 rounded-2xl bg-white/85 backdrop-blur-xl border border-white/95 flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(30,48,95,0.22),inset_0_1.5px_2px_rgba(255,255,255,1)] shrink-0 p-1">
+        <div className="h-10 w-10 rounded-2xl bg-white/25 backdrop-blur-md border border-white/70 flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(30,48,95,0.2),inset_0_1.5px_2px_rgba(255,255,255,0.9)] shrink-0 p-1">
           <img
             src={data.sekolah.logoBase64 || '/logo-sdn-cimuning-iii.png'}
             alt="Logo SDN CIMUNING III"
