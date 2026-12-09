@@ -105,7 +105,7 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             </button>
             <button
               onClick={() => onNavigate('cetak')}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs shadow-[0_10px_22px_-8px_rgba(20,20,24,0.45)] transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold px-5 py-2.5 text-xs shadow-[0_10px_24px_-8px_rgba(68,123,255,0.52)] transition cursor-pointer"
             >
               Cetak Rapor <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -163,13 +163,13 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             <div className="mt-4 flex gap-2">
               <button
                 onClick={() => onNavigate('legger')}
-                className="rounded-full bg-white/85 hover:bg-white text-[#141418] border border-white/95 font-semibold px-4 py-2 text-xs shadow-[0_6px_16px_-6px_rgba(30,48,95,0.18)] transition cursor-pointer"
+                className="rounded-full bg-white/20 hover:bg-white/30 text-white border border-white/35 font-semibold px-4 py-2 text-xs backdrop-blur-md transition cursor-pointer"
               >
                 Buka Legger
               </button>
               <button
                 onClick={() => onNavigate('cetak')}
-                className="rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-4 py-2 text-xs shadow-[0_10px_22px_-8px_rgba(20,20,24,0.45)] transition cursor-pointer"
+                className="rounded-full bg-white hover:bg-blue-50 text-[#3B63F6] font-bold px-4 py-2 text-xs shadow-[0_8px_20px_-6px_rgba(20,40,120,0.3)] transition cursor-pointer"
               >
                 Cetak Sekarang
               </button>
@@ -212,7 +212,7 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             <div className="space-y-2 mt-4">
               <button
                 onClick={handleBackup}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2.5 text-xs shadow-[0_10px_22px_-8px_rgba(20,20,24,0.45)] transition cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold py-2.5 text-xs shadow-[0_10px_24px_-8px_rgba(68,123,255,0.52)] transition cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" /> Backup Data (JSON)
               </button>

@@ -85,7 +85,7 @@ export const DataSekolahPage: React.FC = () => {
         </div>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-6 py-2.5 text-sm shadow-md shadow-black/15 transition cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold px-6 py-2.5 text-sm shadow-md shadow-[#447BFF]/25 transition cursor-pointer"
         >
           <Save className="h-4 w-4" /> Simpan Perubahan
         </button>
@@ -116,7 +116,7 @@ export const DataSekolahPage: React.FC = () => {
             <button
               type="button"
               onClick={() => logoRef.current?.click()}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2.5 text-xs cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold py-2.5 text-xs cursor-pointer"
             >
               <ImagePlus className="h-3.5 w-3.5" /> Unggah Logo
             </button>
@@ -220,7 +220,7 @@ export const DataSekolahPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleAddKurikulum}
-                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-3.5 py-2 text-xs transition cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold px-3.5 py-2 text-xs transition cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Tambah
                 </button>

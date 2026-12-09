@@ -129,7 +129,7 @@ export const DataPelengkapPage: React.FC = () => {
           </button>
           <button
             onClick={() => toast('Seluruh Data Pelengkap sudah tersimpan otomatis di komputer ini.', 'success')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Save className="h-3.5 w-3.5" /> Simpan Semua
           </button>
@@ -204,7 +204,7 @@ export const DataPelengkapPage: React.FC = () => {
             </div>
             <button
               onClick={() => setShowInspirasi(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 hover:bg-[#141418] text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 hover:bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer"
             >
               <Lightbulb className="h-3.5 w-3.5 text-[#7DD3FC]" /> Inspirasi
             </button>
@@ -331,7 +331,7 @@ export const DataPelengkapPage: React.FC = () => {
             placeholder="Cth: Juara 1 Lomba Cerdas Cermat"
             className="sm:col-span-4 rounded-xl bg-[#F8F8F6] border border-zinc-200 px-3 py-2 text-xs"
           />
-          <button type="submit" className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2 text-xs cursor-pointer">
+          <button type="submit" className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold py-2 text-xs cursor-pointer">
             <Plus className="h-3.5 w-3.5" /> Tambah
           </button>
         </form>
@@ -395,7 +395,7 @@ export const DataPelengkapPage: React.FC = () => {
                       navigator.clipboard.writeText(txt);
                       toast('Catatan disalin ke clipboard.', 'success');
                     }}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#141418] text-white px-3 py-1.5 text-[11px] font-semibold shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-3 py-1.5 text-[11px] font-semibold shrink-0 cursor-pointer"
                   >
                     <Copy className="h-3 w-3" /> Salin
                   </button>

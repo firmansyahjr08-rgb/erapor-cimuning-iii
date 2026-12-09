@@ -220,7 +220,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
               <select
                 value={data.sekolah.semester}
                 onChange={(e) => setSemesterAktif(e.target.value as SemesterKey)}
-                className="rounded-full bg-[#141418] text-white shadow-[0_6px_16px_-6px_rgba(20,20,24,0.4)] px-3.5 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
+                className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white shadow-[0_8px_20px_-6px_rgba(68,123,255,0.45)] px-3.5 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
               >
                 <option value="1">Semester 1 (Ganjil)</option>
                 <option value="2">Semester 2 (Genap)</option>

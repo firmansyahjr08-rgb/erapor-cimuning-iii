@@ -71,7 +71,7 @@ export const LeggerPage: React.FC = () => {
           </button>
           <button
             onClick={() => exportLeggerPdf(data, kelasKey, semester, modePeringkat)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <FileDown className="h-3.5 w-3.5" /> PDF Landscape
           </button>

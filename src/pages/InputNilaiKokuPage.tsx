@@ -99,7 +99,7 @@ export const InputNilaiKokuPage: React.FC = () => {
             </button>
             <button
               onClick={() => exportKokuPdf(data, kelasKey, semester, koku, siswaList)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               <FileDown className="h-3.5 w-3.5" /> Export PDF
             </button>
@@ -137,7 +137,7 @@ export const InputNilaiKokuPage: React.FC = () => {
           </select>
           <button
             onClick={handleBulk}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
           >
             <Wand2 className="h-3.5 w-3.5" /> Isi Semua
           </button>
@@ -257,7 +257,7 @@ export const InputNilaiKokuPage: React.FC = () => {
                   setShowPredikatModal(false);
                   toast('Label predikat Kokurikuler diperbarui.', 'success');
                 }}
-                className="rounded-full bg-[#141418] text-white px-5 py-2 text-xs font-semibold cursor-pointer"
+                className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-5 py-2 text-xs font-semibold cursor-pointer"
               >
                 Selesai
               </button>

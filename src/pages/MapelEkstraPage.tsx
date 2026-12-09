@@ -166,7 +166,7 @@ export const MapelEkstraPage: React.FC = () => {
             </select>
             <button
               type="submit"
-              className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold py-2.5 text-xs cursor-pointer"
+              className="sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold py-2.5 text-xs cursor-pointer"
             >
               <Plus className="h-4 w-4" /> Tambah
             </button>
@@ -200,7 +200,7 @@ export const MapelEkstraPage: React.FC = () => {
                     <div className="sm:col-span-2 flex justify-end gap-1.5">
                       <button
                         onClick={() => saveEditMapel(m.id)}
-                        className="p-2 rounded-full bg-[#141418] text-white cursor-pointer"
+                        className="p-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white cursor-pointer"
                         title="Simpan"
                       >
                         <Check className="h-3.5 w-3.5" />
@@ -270,7 +270,7 @@ export const MapelEkstraPage: React.FC = () => {
               value={ekstraNama}
               onChange={(e) => setEkstraNama(e.target.value)}
             />
-            <button type="submit" className="inline-flex items-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer">
+            <button type="submit" className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer">
               <Plus className="h-4 w-4" /> Tambah
             </button>
           </form>
@@ -285,7 +285,7 @@ export const MapelEkstraPage: React.FC = () => {
                       value={editEkstraNama}
                       onChange={(e) => setEditEkstraNama(e.target.value)}
                     />
-                    <button onClick={() => saveEditEkstra(ek.id)} className="p-2 rounded-full bg-[#141418] text-white cursor-pointer">
+                    <button onClick={() => saveEditEkstra(ek.id)} className="p-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white cursor-pointer">
                       <Check className="h-3.5 w-3.5" />
                     </button>
                     <button onClick={() => setEditEkstraId(null)} className="p-2 rounded-full bg-zinc-100 text-zinc-600 cursor-pointer">
@@ -339,7 +339,7 @@ export const MapelEkstraPage: React.FC = () => {
               value={kokuNama}
               onChange={(e) => setKokuNama(e.target.value)}
             />
-            <button type="submit" className="inline-flex items-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer">
+            <button type="submit" className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer">
               <Plus className="h-4 w-4" /> Tambah
             </button>
           </form>
@@ -354,7 +354,7 @@ export const MapelEkstraPage: React.FC = () => {
                       value={editKokuNama}
                       onChange={(e) => setEditKokuNama(e.target.value)}
                     />
-                    <button onClick={() => saveEditKoku(k.id)} className="p-2 rounded-full bg-[#141418] text-white cursor-pointer">
+                    <button onClick={() => saveEditKoku(k.id)} className="p-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white cursor-pointer">
                       <Check className="h-3.5 w-3.5" />
                     </button>
                     <button onClick={() => setEditKokuId(null)} className="p-2 rounded-full bg-zinc-100 text-zinc-600 cursor-pointer">

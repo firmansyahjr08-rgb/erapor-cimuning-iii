@@ -374,7 +374,7 @@ export const InputNilaiPelajaranPage: React.FC = () => {
                   setShowPredikatModal(false);
                   toast('Predikat diperbarui dan langsung sinkron ke Rapor PDF & Word.', 'success');
                 }}
-                className="rounded-full bg-[#141418] text-white font-semibold px-6 py-2 text-xs cursor-pointer"
+                className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white font-semibold px-6 py-2 text-xs cursor-pointer"
               >
                 Selesai
               </button>

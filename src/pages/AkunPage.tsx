@@ -84,7 +84,7 @@ export const AkunPage: React.FC = () => {
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-6 py-2.5 text-sm cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold px-6 py-2.5 text-sm cursor-pointer"
         >
           <Save className="h-4 w-4" /> Simpan Perubahan Akun
         </button>

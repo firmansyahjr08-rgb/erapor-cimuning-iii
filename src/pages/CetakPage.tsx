@@ -81,7 +81,7 @@ export const CetakPage: React.FC = () => {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => exportRaporPdf(data, kelasKey, semester, siswaList)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               <FileDown className="h-3.5 w-3.5" /> Semua Rapor (PDF)
             </button>
@@ -142,7 +142,7 @@ export const CetakPage: React.FC = () => {
                     </button>
                     <button
                       onClick={() => exportRaporPdf(data, kelasKey, semester, [s])}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white px-3 py-1.5 font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white px-3 py-1.5 font-semibold cursor-pointer"
                     >
                       <FileDown className="h-3 w-3" /> PDF
                     </button>
@@ -197,7 +197,7 @@ export const CetakPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => exportRaporPdf(data, kelasKey, semester, [previewRapor])}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#141418] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
                 >
                   <FileDown className="h-3.5 w-3.5" /> Download PDF
                 </button>
@@ -301,7 +301,7 @@ export const CetakPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => exportDataSiswaPdf(data, [previewDataSiswa])}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#141418] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-4 py-1.5 text-xs font-semibold cursor-pointer"
                 >
                   <FileDown className="h-3.5 w-3.5" /> PDF
                 </button>
@@ -420,7 +420,7 @@ export const CetakPage: React.FC = () => {
                         toast('Data Mutasi tersimpan otomatis.', 'success');
                         exportMutasiPdf(data, kelasKey, semester, mutasiSiswa);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
                     >
                       <FileDown className="h-3.5 w-3.5" /> Export PDF
                     </button>

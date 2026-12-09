@@ -208,7 +208,7 @@ export const DataSiswaPage: React.FC = () => {
               setIsNew(true);
               setModalSiswa(emptySiswa(data.kelasAktif));
             }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2 text-xs shadow-md shadow-black/15 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold px-5 py-2 text-xs shadow-md shadow-[#447BFF]/25 cursor-pointer"
           >
             <Plus className="h-4 w-4" /> Tambah Siswa
           </button>
@@ -413,7 +413,7 @@ export const DataSiswaPage: React.FC = () => {
                 <button type="button" onClick={() => setModalSiswa(null)} className="rounded-full bg-zinc-100 px-5 py-2 text-xs font-semibold text-zinc-700 cursor-pointer">
                   Batal
                 </button>
-                <button type="submit" className="rounded-full bg-[#141418] hover:bg-[#27272E] px-6 py-2 text-xs font-semibold text-white cursor-pointer">
+                <button type="submit" className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] px-6 py-2 text-xs font-semibold text-white cursor-pointer">
                   Simpan Siswa
                 </button>
               </div>

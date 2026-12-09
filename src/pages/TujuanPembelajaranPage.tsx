@@ -209,7 +209,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white font-semibold px-5 py-2.5 text-xs cursor-pointer"
             >
               <Plus className="h-4 w-4" /> Tambah TP
             </button>
@@ -347,7 +347,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="sm:col-span-2 rounded-full bg-[#141418] text-white font-semibold py-2 text-xs cursor-pointer"
+                  className="sm:col-span-2 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white font-semibold py-2 text-xs cursor-pointer"
                 >
                   + Tambah
                 </button>
@@ -401,7 +401,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
               </div>
             </div>
             <div className="px-6 py-3.5 border-t border-zinc-100 flex justify-end">
-              <button onClick={() => setShowDimensiModal(false)} className="rounded-full bg-[#141418] text-white px-5 py-2 text-xs font-semibold cursor-pointer">
+              <button onClick={() => setShowDimensiModal(false)} className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-5 py-2 text-xs font-semibold cursor-pointer">
                 Selesai
               </button>
             </div>
@@ -556,7 +556,7 @@ export const TujuanPembelajaranPage: React.FC = () => {
                 <button
                   onClick={handleApplyMaster}
                   disabled={checkedMaster.length === 0}
-                  className="rounded-full bg-[#141418] hover:bg-[#27272E] disabled:opacity-50 text-white px-5 py-2 text-xs font-semibold cursor-pointer"
+                  className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] disabled:opacity-50 text-white px-5 py-2 text-xs font-semibold cursor-pointer"
                 >
                   Tambahkan TP Terpilih
                 </button>
