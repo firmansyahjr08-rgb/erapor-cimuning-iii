@@ -297,12 +297,35 @@ function GirlMascotSvg({ pose }: { pose: Pose }) {
 }
 
 function SpeechBubble({ text }: { text: string }) {
+  const [typing, setTyping] = useState(false);
+
+  useEffect(() => {
+    if (!text) {
+      setTyping(false);
+      return;
+    }
+    setTyping(true);
+    const t = window.setTimeout(() => setTyping(false), 520);
+    return () => clearTimeout(t);
+  }, [text]);
+
   if (!text) return null;
   return (
-    <div className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap animate-bubble-pop z-30">
-      <div className="relative rounded-full bg-white/82 backdrop-blur-md border border-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[#141418] shadow-[0_6px_16px_-4px_rgba(20,30,65,0.28)]">
-        {text}
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-2 w-2 rotate-45 bg-white/85 border-r border-b border-white/90" />
+    <div className="absolute bottom-[calc(100%-2px)] left-1/2 -translate-x-1/2 whitespace-nowrap z-30 pointer-events-none">
+      <div
+        key={typing ? 'typing' : text}
+        className="relative animate-bubble-pop rounded-full bg-white/86 backdrop-blur-md border border-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[#141418] shadow-[0_6px_16px_-4px_rgba(20,30,65,0.28)]"
+      >
+        {typing ? (
+          <span className="inline-flex items-center gap-1 py-0.5 px-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3A6DF0] animate-typing-dot" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3A6DF0] animate-typing-dot" style={{ animationDelay: '0.16s' }} />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3A6DF0] animate-typing-dot" style={{ animationDelay: '0.32s' }} />
+          </span>
+        ) : (
+          text
+        )}
+        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 h-2 w-2 rotate-45 bg-white/88 border-r border-b border-white/90" />
       </div>
     </div>
   );
