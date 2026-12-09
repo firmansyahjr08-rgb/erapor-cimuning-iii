@@ -435,6 +435,12 @@ label.rounded-full:active {
   50% { transform: translate3d(22vw, -24vh, 0) scale(1.16); }
 }
 
+@keyframes auroraDriftD {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(24vw, -22vh, 0) scale(1.15); }
+  70% { transform: translate3d(-10vw, -12vh, 0) scale(0.95); }
+}
+
 .aurora-orb-a {
   will-change: transform;
   animation: auroraDriftA 12s ease-in-out infinite;
@@ -446,6 +452,10 @@ label.rounded-full:active {
 .aurora-orb-c {
   will-change: transform;
   animation: auroraDriftC 13.5s ease-in-out infinite;
+}
+.aurora-orb-d {
+  will-change: transform;
+  animation: auroraDriftD 14s ease-in-out infinite;
 }
 
 /* Subtle custom scrollbars */

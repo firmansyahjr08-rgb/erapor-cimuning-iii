@@ -181,6 +181,10 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
           className="aurora-orb-c absolute -bottom-[16%] left-[18%] h-[62vh] w-[58vw] rounded-full blur-3xl opacity-75"
           style={{ background: 'radial-gradient(circle, rgba(246, 168, 222, 0.68) 0%, transparent 65%)' }}
         />
+        <div
+          className="aurora-orb-d absolute bottom-[4%] -left-[8%] h-[58vh] w-[54vw] rounded-full blur-3xl opacity-80"
+          style={{ background: 'radial-gradient(circle, rgba(94, 234, 212, 0.62) 0%, transparent 65%)' }}
+        />
       </div>
 
       {/* Desktop Floating Liquid Glass Sidebar */}
