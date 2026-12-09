@@ -19,8 +19,12 @@ jobs:
         include:
           - os: windows-latest
             cmd: npm run dist:win
+            files: release/*.exe
           - os: macos-latest
             cmd: npm run dist:mac
+            files: |
+              release/*.dmg
+              release/*.zip
 
     steps:
       - name: Checkout repository
@@ -40,28 +44,7 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
-      - name: Upload installer artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: erapor-installer-${{ matrix.os }}
-          path: |
-            release/*.exe
-            release/*.dmg
-            release/*.zip
-            release/*.blockmap
-          if-no-files-found: error
-
-  release:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download all artifacts
-        uses: actions/download-artifact@v4
-        with:
-          path: artifacts
-          merge-multiple: true
-
-      - name: Publish GitHub Release
+      - name: Publish installer directly to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0-desktop
@@ -71,9 +54,6 @@ jobs:
             - **Windows (64-bit)**: `E-Rapor-SDN-CIMUNING-III-Setup-1.0.0-Windows-x64.exe`
             - **macOS (Apple Silicon M1/M2/M3/M4)**: `E-Rapor-SDN-CIMUNING-III-1.0.0-macOS-arm64.dmg`
             - **macOS (Intel)**: `E-Rapor-SDN-CIMUNING-III-1.0.0-macOS-x64.dmg`
-          files: |
-            artifacts/*.exe
-            artifacts/*.dmg
-            artifacts/*.zip
+          files: ${{ matrix.files }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
