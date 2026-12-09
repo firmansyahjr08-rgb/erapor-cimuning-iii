@@ -109,7 +109,7 @@ export const LoginPage: React.FC = () => {
   return (
     <div
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between p-4 sm:p-6 bg-emerald-950"
+      className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between p-4 sm:p-6 bg-[#11131C]"
     >
       {/* Full-screen HD Group Photo with Smooth Parallax + Subtle Ken Burns */}
       <div
@@ -128,43 +128,46 @@ export const LoginPage: React.FC = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(2, 44, 34, 0.72) 0%, rgba(2, 44, 34, 0.14) 22%, rgba(0, 0, 0, 0.02) 48%, rgba(2, 44, 34, 0.16) 72%, rgba(2, 44, 34, 0.84) 100%)',
+            'linear-gradient(to bottom, rgba(16, 20, 36, 0.72) 0%, rgba(16, 20, 36, 0.14) 22%, rgba(0, 0, 0, 0.02) 48%, rgba(16, 20, 36, 0.16) 72%, rgba(16, 20, 36, 0.84) 100%)',
         }}
       />
 
-      {/* Ambient Golden-Hour & Emerald Bokeh Orbs in Sky/Corners (zero face overlap) */}
+      {/* Ambient Sky-Blue & Iridescent Lavender Bokeh Orbs in Sky/Corners (zero face overlap) */}
       <div
         className="pointer-events-none absolute -top-20 left-1/4 h-72 w-72 rounded-full blur-3xl mix-blend-screen animate-float-orb"
-        style={{ background: 'radial-gradient(circle, rgba(251, 191, 36, 0.45) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(76, 195, 255, 0.45) 0%, transparent 70%)' }}
       />
       <div
         className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full blur-3xl mix-blend-screen animate-float-orb"
         style={{
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(138, 107, 255, 0.45) 0%, transparent 70%)',
           animationDelay: '3.5s',
         }}
       />
 
       {/* TOP BAR (Sky/Tree Zone — zero overlap on people) */}
       <header className="relative z-10 w-full max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 animate-header-in">
-        <div className="inline-flex items-center gap-2.5 rounded-full bg-black/35 backdrop-blur-md border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] animate-pulse" />
+        <div className="inline-flex items-center gap-2.5 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#4CC3FF] shadow-[0_0_10px_#4CC3FF] animate-pulse" />
           <span>{data.sekolah.namaSekolah}</span>
           <span className="text-white/45">•</span>
-          <span className="text-emerald-200">NPSN {data.sekolah.npsn}</span>
+          <span className="text-sky-200">NPSN {data.sekolah.npsn}</span>
         </div>
 
         <div className="text-center hidden md:block">
-          <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.6)]">
-            E-Rapor Digital <span className="text-amber-300">SDN Cimuning III</span>
+          <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.65)]">
+            E-Rapor Digital{' '}
+            <span className="bg-gradient-to-r from-[#7DD3FC] via-[#A5B4FC] to-[#E9D5FF] bg-clip-text text-transparent">
+              SDN Cimuning III
+            </span>
           </h1>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-full bg-black/35 backdrop-blur-md border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
-          <Clock className="h-3.5 w-3.5 text-amber-300" />
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-4 py-2 text-xs font-semibold text-white shadow-lg">
+          <Clock className="h-3.5 w-3.5 text-sky-300" />
           <span>{formattedDate}</span>
           <span className="text-white/40">•</span>
-          <span className="font-bold text-emerald-200 tabular-nums">{formattedClock}</span>
+          <span className="font-bold text-indigo-200 tabular-nums">{formattedClock}</span>
         </div>
       </header>
 
@@ -186,7 +189,7 @@ export const LoginPage: React.FC = () => {
               <div className="flex flex-col lg:flex-row lg:items-center gap-3">
                 {/* Brand mini */}
                 <div className="flex items-center gap-3 lg:pr-2 shrink-0">
-                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-950 text-white flex items-center justify-center shadow-md shrink-0">
+                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-[#4CC3FF] via-[#447BFF] to-[#8A6BFF] text-white flex items-center justify-center shadow-[0_8px_18px_-6px_rgba(68,123,255,0.55)] shrink-0">
                     {data.sekolah.logoBase64 ? (
                       <img src={data.sekolah.logoBase64} alt="Logo" className="h-8 w-8 object-contain rounded-lg" />
                     ) : (
@@ -194,9 +197,9 @@ export const LoginPage: React.FC = () => {
                     )}
                   </div>
                   <div>
-                    <div className="text-sm font-extrabold text-zinc-900 leading-tight">Masuk ke Aplikasi</div>
+                    <div className="text-sm font-extrabold text-[#141418] leading-tight">Masuk ke Aplikasi</div>
                     <div className="text-[11px] text-zinc-600 flex items-center gap-1 mt-0.5">
-                      <ShieldCheck className="h-3 w-3 text-emerald-700" /> Login Lokal Offline
+                      <ShieldCheck className="h-3 w-3 text-[#447BFF]" /> Login Lokal Offline
                     </div>
                   </div>
                 </div>
@@ -210,7 +213,7 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Username"
                     autoComplete="username"
-                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-10 pr-4 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/15 transition"
+                    className="w-full rounded-full bg-white/95 border border-white shadow-2xs pl-10 pr-4 py-2.5 text-sm outline-none focus:border-[#447BFF] focus:ring-4 focus:ring-[#447BFF]/15 transition"
                   />
                 </div>
 
@@ -223,7 +226,7 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Password"
                     autoComplete="current-password"
-                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-10 pr-10 py-2.5 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/15 transition"
+                    className="w-full rounded-full bg-white/95 border border-white shadow-2xs pl-10 pr-10 py-2.5 text-sm outline-none focus:border-[#447BFF] focus:ring-4 focus:ring-[#447BFF]/15 transition"
                   />
                   <button
                     type="button"
@@ -238,15 +241,15 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-900 hover:from-emerald-800 hover:to-emerald-950 text-white font-bold px-7 py-2.5 text-sm shadow-lg shadow-emerald-900/25 transition active:scale-[0.98] disabled:opacity-60 shrink-0 cursor-pointer"
+                  className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-bold px-7 py-2.5 text-sm shadow-[0_10px_24px_-8px_rgba(20,20,24,0.5)] transition active:scale-[0.98] disabled:opacity-60 shrink-0 cursor-pointer"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#7DD3FC]" />
                   {busy ? 'Masuk...' : 'Masuk'}
                 </button>
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-zinc-900/10 text-[11px] text-zinc-600">
-                <span>Kurikulum Merdeka • Kelas 1–6 • Tersimpan aman di komputer masing-masing</span>
+                <span>{data.sekolah.kurikulum || 'Kurikulum Merdeka'} • Kelas 1–6 • Tersimpan aman di komputer masing-masing</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -255,7 +258,7 @@ export const LoginPage: React.FC = () => {
                     setConfirmPassword('');
                     setMode('reset');
                   }}
-                  className="font-bold text-amber-800 hover:text-amber-900 hover:underline cursor-pointer"
+                  className="font-bold text-[#3B63F6] hover:text-[#1D4ED8] hover:underline cursor-pointer"
                 >
                   Lupa / Reset Password?
                 </button>
@@ -268,7 +271,7 @@ export const LoginPage: React.FC = () => {
             <form onSubmit={handleSetup} className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-950 text-white flex items-center justify-center shadow">
+                  <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#4CC3FF] via-[#447BFF] to-[#8A6BFF] text-white flex items-center justify-center shadow">
                     <GraduationCap className="h-5 w-5" />
                   </div>
                   <div>
@@ -281,7 +284,7 @@ export const LoginPage: React.FC = () => {
                     type="checkbox"
                     checked={showPwd}
                     onChange={(e) => setShowPwd(e.target.checked)}
-                    className="rounded accent-emerald-700"
+                    className="rounded accent-[#447BFF]"
                   />
                   Tampilkan password
                 </label>
@@ -295,7 +298,7 @@ export const LoginPage: React.FC = () => {
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="Username baru"
-                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-9 pr-3 py-2 text-xs outline-none focus:border-emerald-600"
+                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-9 pr-3 py-2 text-xs outline-none focus:border-[#447BFF]"
                   />
                 </div>
                 <input
@@ -303,14 +306,14 @@ export const LoginPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password (min 4)"
-                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-[#447BFF]"
                 />
                 <input
                   type={showPwd ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Ulangi password"
-                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-[#447BFF]"
                 />
                 <div className="relative">
                   <KeyRound className="h-3.5 w-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -320,13 +323,13 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => setRecoveryAnswer(e.target.value)}
                     placeholder="Kata rahasia pemulihan"
                     title={recoveryQuestion}
-                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-9 pr-3 py-2 text-xs outline-none focus:border-emerald-600"
+                    className="w-full rounded-full bg-white/95 border border-zinc-200 pl-9 pr-3 py-2 text-xs outline-none focus:border-[#447BFF]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="btn-shimmer rounded-full bg-gradient-to-r from-emerald-700 to-emerald-900 hover:from-emerald-800 hover:to-emerald-950 text-white font-bold py-2 px-5 text-xs shadow-lg shadow-emerald-900/20 cursor-pointer"
+                  className="btn-shimmer rounded-full bg-[#141418] hover:bg-[#27272E] text-white font-bold py-2 px-5 text-xs shadow-lg shadow-black/25 cursor-pointer"
                 >
                   {busy ? 'Menyimpan...' : 'Simpan & Masuk'}
                 </button>
@@ -362,33 +365,33 @@ export const LoginPage: React.FC = () => {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Username"
-                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-[#447BFF]"
                 />
                 <input
                   type="text"
                   value={recoveryAnswer}
                   onChange={(e) => setRecoveryAnswer(e.target.value)}
                   placeholder="Jawaban / NPSN 20254028"
-                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-[#447BFF]"
                 />
                 <input
                   type={showPwd ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password baru"
-                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-[#447BFF]"
                 />
                 <input
                   type={showPwd ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Ulangi baru"
-                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-emerald-600"
+                  className="w-full rounded-full bg-white/95 border border-zinc-200 px-3.5 py-2 text-xs outline-none focus:border-[#447BFF]"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="rounded-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold py-2 px-5 text-xs shadow-lg cursor-pointer"
+                  className="rounded-full bg-gradient-to-r from-[#447BFF] to-[#8A6BFF] hover:opacity-95 text-white font-bold py-2 px-5 text-xs shadow-lg cursor-pointer"
                 >
                   {busy ? 'Mereset...' : 'Simpan Password'}
                 </button>

@@ -160,8 +160,8 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
 
   return (
     <div className="min-h-screen flex bg-transparent">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 bg-[#FAF8F4]/72 backdrop-blur-2xl border-r border-black/[0.06] sticky top-0 h-screen">
+      {/* Desktop Floating Curved Glass Sidebar */}
+      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 m-3.5 mr-0 rounded-[1.75rem] bg-[#FAF8F4]/80 backdrop-blur-2xl border border-white/90 shadow-[0_24px_48px_-18px_rgba(42,38,32,0.16),0_6px_16px_-8px_rgba(42,38,32,0.08),inset_0_2px_3px_rgba(255,255,255,1)] sticky top-3.5 h-[calc(100vh-1.75rem)] overflow-hidden">
         {sidebarContent}
       </aside>
 
