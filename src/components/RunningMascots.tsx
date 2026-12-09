@@ -16,17 +16,40 @@ const RANDOM_CHAT_PAIRS: Array<[string, string]> = [
   ['Udah bel masuk belum?', 'Yuk masuk kelas!'],
   ['Nilai aku bagus ya?', 'Pasti juara dong!'],
   ['Halo semuanya!', 'Semangat terus ya!'],
+  ['PR Matematika udah?', 'Udah dong, gampang!'],
+  ['Hari ini pelajaran apa?', 'IPA sama Bahasa Sunda!'],
+  ['Tas kamu berat banget!', 'Banyak buku cerita nih!'],
+  ['Eh pensilku ketinggalan!', 'Nih pinjem punya aku!'],
+  ['Siapa piket hari ini?', 'Aku! Kelas udah bersih!'],
+  ['Pak/Bu Guru udah ngopi?', 'Biar makin fokus ya!'],
+  ['Nanti ekskul Pramuka ya?', 'Siap, seru banget tuh!'],
+  ['Aku hafal perkalian lho!', 'Wah keren, ajarin dong!'],
+  ['Cuacanya cerah banget!', 'Enak buat olahraga nih!'],
+  ['Rapor semester ini siap?', 'Beresss, cepat & rapi!'],
+  ['Jangan lupa senyum hari ini!', 'Siap, senyum paling manis!'],
+  ['Tadi sarapan pakai apa?', 'Nasi goreng buatan Mama!'],
+  ['Buku gambarnya lucu!', 'Makasih, aku gambar sekolah!'],
+  ['Semangat input nilainya!', 'Pak/Bu Guru terbaik!'],
+  ['Cimuning III selalu juara!', 'Maju, Cerdas & Berprestasi!'],
 ];
 
 const RANDOM_CHASE_LINES: Array<[string, string]> = [
   ['Ayo kejar aku!', 'Tungguin dong!'],
   ['Haha kena deh!', 'Wlee gak kena!'],
   ['Lomba lari yuk!', 'Siapa takut!'],
+  ['Wusss cepat banget!', 'Awas kesandung ya!'],
+  ['Tangkap kalau bisa!', 'Sini jangan kabur!'],
+  ['Ayo balapan ke kelas!', 'Aku pasti menang!'],
+  ['Hehe aku duluan!', 'Tungguin bareng dong!'],
 ];
 
 const RANDOM_JOY_LINES: Array<[string, string]> = [
   ['SDN CIMUNING III...', 'Hebaaaat !!!!'],
   ['Yeay! Semangat!', 'Asyik banget!'],
+  ['Horeee dapat nilai 100!', 'Keren banget sih!'],
+  ['Belajar itu seru!', 'Setuju banget!'],
+  ['Kelas kita paling kompak!', 'Juara terus!'],
+  ['Semangat Pak/Bu Guru!', 'Kami sayang Guru!'],
 ];
 
 function getTimeBonusChats(now = new Date()): Array<[string, string]> {
@@ -334,6 +357,23 @@ function SpeechBubble({ text }: { text: string }) {
 const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 const randBetween = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
 
+function createShufflePicker<T>(items: T[]) {
+  let bag: T[] = [];
+  return (extra: T[] = []): T => {
+    if (extra.length > 0 && Math.random() < 0.35) {
+      return pick(extra);
+    }
+    if (bag.length === 0) {
+      bag = [...items];
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [bag[i], bag[j]] = [bag[j], bag[i]];
+      }
+    }
+    return bag.pop() as T;
+  };
+}
+
 export const RunningMascots: React.FC = () => {
   const [boy, setBoy] = useState<MascotState>({
     x: 20,
@@ -364,6 +404,9 @@ export const RunningMascots: React.FC = () => {
     let currentBoyX = 20;
     let currentGirlX = 72;
     let lastScene = -1;
+    const nextChat = createShufflePicker(RANDOM_CHAT_PAIRS);
+    const nextChase = createShufflePicker(RANDOM_CHASE_LINES);
+    const nextJoy = createShufflePicker(RANDOM_JOY_LINES);
 
     const runNextScene = () => {
       if (cancelled) return;
@@ -399,9 +442,7 @@ export const RunningMascots: React.FC = () => {
         currentBoyX = boyTarget;
         currentGirlX = girlTarget;
 
-        const bonusChats = getTimeBonusChats();
-        const chatPool = bonusChats.length > 0 ? [...bonusChats, ...RANDOM_CHAT_PAIRS] : RANDOM_CHAT_PAIRS;
-        const [line1, line2] = pick(chatPool);
+        const [line1, line2] = nextChat(getTimeBonusChats());
         schedule(() => {
           setBoy((b) => ({ ...b, facing: 1, pose: 'wave', bubble: line1, durationMs: 300 }));
           setGirl((g) => ({ ...g, facing: -1, pose: 'idle', bubble: '', durationMs: 300 }));
@@ -418,7 +459,7 @@ export const RunningMascots: React.FC = () => {
         }, walkMs + 6650);
       } else if (scene === 1) {
         // SCENE: Boy chases Girl playfully to the right!
-        const [lineA, lineB] = pick(RANDOM_CHASE_LINES);
+        const [lineA, lineB] = nextChase();
         const targetRight = randBetween(72, 86);
         const chaseMs = 2700;
 
@@ -450,7 +491,7 @@ export const RunningMascots: React.FC = () => {
         }, chaseMs + 2800);
       } else if (scene === 2) {
         // SCENE: Girl chases Boy playfully to the left!
-        const [lineA, lineB] = pick(RANDOM_CHASE_LINES);
+        const [lineA, lineB] = nextChase();
         const targetLeft = randBetween(8, 22);
         const chaseMs = 2700;
 
@@ -485,7 +526,7 @@ export const RunningMascots: React.FC = () => {
         const bSpot = randBetween(14, 42);
         const gSpot = randBetween(54, 82);
         const walkMs = 2000;
-        const [j1, j2] = pick(RANDOM_JOY_LINES);
+        const [j1, j2] = nextJoy();
 
         setBoy({
           x: bSpot,
