@@ -235,15 +235,8 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
         <main className="flex-1 p-4 sm:p-7 max-w-7xl w-full mx-auto">{children}</main>
       </div>
 
-      {/* Floating Liquid Glass Micro Watermark (UI only — excluded from print & exports) */}
-      <div className="fixed bottom-3 right-4 z-20 pointer-events-none select-none print:hidden">
-        <div className="rounded-full bg-white/55 backdrop-blur-xl border border-white/80 px-3 py-1 text-[10px] font-semibold tracking-wider text-zinc-500/90 shadow-[0_6px_16px_-6px_rgba(30,48,95,0.16),inset_0_1px_1px_rgba(255,255,255,0.95)]">
-          V.1 • FirmansyahF
-        </div>
-      </div>
-
       {/* Toast Container */}
-      <div className="fixed bottom-12 right-5 z-50 flex flex-col gap-2 max-w-sm">
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm">
         {toasts.map((t) => (
           <div
             key={t.id}
