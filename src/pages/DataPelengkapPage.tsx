@@ -148,7 +148,7 @@ export const DataPelengkapPage: React.FC = () => {
 
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#181A22] text-white text-[11px] uppercase">
+              <tr className="bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white text-[11px] uppercase">
                 <th className="py-2.5 px-2.5 rounded-tl-xl w-9 text-center">No</th>
                 <th className="py-2.5 px-2.5">Nama Siswa</th>
                 <th className="py-2.5 px-1.5 text-center w-16">Sakit</th>
@@ -204,15 +204,15 @@ export const DataPelengkapPage: React.FC = () => {
             </div>
             <button
               onClick={() => setShowInspirasi(true)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 hover:bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white px-3.5 py-1.5 text-xs font-bold cursor-pointer"
             >
-              <Lightbulb className="h-3.5 w-3.5 text-[#7DD3FC]" /> Inspirasi
+              <Lightbulb className="h-3.5 w-3.5 text-white" /> Inspirasi
             </button>
           </div>
 
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#181A22] text-white text-[11px] uppercase">
+              <tr className="bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white text-[11px] uppercase">
                 <th className="py-2.5 px-2.5 rounded-tl-xl w-9 text-center">No</th>
                 <th className="py-2.5 px-2.5 w-44">Nama Siswa</th>
                 <th className="py-2.5 px-2.5 rounded-tr-xl">Catatan</th>

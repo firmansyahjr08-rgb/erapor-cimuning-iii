@@ -95,30 +95,30 @@ export const LeggerPage: React.FC = () => {
         <table className="w-full text-left border-separate border-spacing-0 text-xs whitespace-nowrap">
           <thead>
             {/* Row 1: Grouped Headers matching Bangbin 6.1 */}
-            <tr className="bg-[#181A22] text-white text-[11px] uppercase">
-              <th rowSpan={2} className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/10 sticky left-0 z-20 bg-[#181A22]">
+            <tr className="bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white text-[11px] uppercase">
+              <th rowSpan={2} className="py-2.5 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/20 sticky left-0 z-20 bg-[#3B82F6]">
                 No
               </th>
-              <th rowSpan={2} className="py-2.5 px-3 min-w-[180px] border-r border-white/10 sticky left-[44px] z-20 bg-[#181A22] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]">
+              <th rowSpan={2} className="py-2.5 px-3 min-w-[180px] border-r border-white/20 sticky left-[44px] z-20 bg-[#3B82F6] shadow-[2px_0_10px_-4px_rgba(37,99,235,0.45)]">
                 Nama Siswa
               </th>
-              <th colSpan={akademikColCount} className="py-2 px-2 text-center border-b border-r border-white/10">
+              <th colSpan={akademikColCount} className="py-2 px-2 text-center border-b border-r border-white/20">
                 Nilai Akademik
               </th>
-              <th colSpan={4} className="py-2 px-2 text-center border-b border-r border-white/10 bg-[#11131A]/70">
+              <th colSpan={4} className="py-2 px-2 text-center border-b border-r border-white/20 bg-white/10">
                 Absensi
               </th>
               {data.kokurikuler.length > 0 && (
-                <th colSpan={data.kokurikuler.length} className="py-2 px-2 text-center border-b border-r border-white/10">
+                <th colSpan={data.kokurikuler.length} className="py-2 px-2 text-center border-b border-r border-white/20">
                   Kegiatan Kokurikuler
                 </th>
               )}
               {data.ekstrakurikuler.length > 0 && (
-                <th colSpan={data.ekstrakurikuler.length} className="py-2 px-2 text-center border-b border-r border-white/10 bg-[#11131A]/70">
+                <th colSpan={data.ekstrakurikuler.length} className="py-2 px-2 text-center border-b border-r border-white/20 bg-white/10">
                   Kegiatan Ekstrakurikuler
                 </th>
               )}
-              <th rowSpan={2} className="py-2.5 px-2.5 text-center border-r border-white/10">
+              <th rowSpan={2} className="py-2.5 px-2.5 text-center border-r border-white/20">
                 Rank
               </th>
               <th rowSpan={2} className="py-2.5 px-3 rounded-tr-xl min-w-[140px]">
@@ -127,34 +127,34 @@ export const LeggerPage: React.FC = () => {
             </tr>
 
             {/* Row 2: Sub-column Headers */}
-            <tr className="bg-[#141418] text-emerald-50 text-[11px]">
+            <tr className="bg-[#2F6AE0] text-blue-50 text-[11px]">
               {hasAgamaMapel && (
-                <th className="py-2 px-2 text-center border-r border-emerald-700/60" title="Pendidikan Agama (otomatis sesuai agama siswa)">
+                <th className="py-2 px-2 text-center border-r border-white/20" title="Pendidikan Agama (otomatis sesuai agama siswa)">
                   Agama
                 </th>
               )}
               {nonAgamaMapel.map((m) => (
-                <th key={m.id} className="py-2 px-2 text-center border-r border-emerald-700/60" title={m.nama}>
+                <th key={m.id} className="py-2 px-2 text-center border-r border-white/20" title={m.nama}>
                   {m.singkatan}
                 </th>
               ))}
-              <th className="py-2 px-2 text-center bg-emerald-950/60 text-[#7DD3FC] font-bold border-r border-emerald-700/60">
+              <th className="py-2 px-2 text-center bg-[#2554C7] text-white font-bold border-r border-white/20">
                 JML
               </th>
-              <th className="py-2 px-2 text-center bg-emerald-950/60 text-[#7DD3FC] font-bold border-r border-emerald-700/60">
+              <th className="py-2 px-2 text-center bg-[#2554C7] text-white font-bold border-r border-white/20">
                 RR
               </th>
-              <th className="py-2 px-2 text-center border-r border-emerald-700/60">S</th>
-              <th className="py-2 px-2 text-center border-r border-emerald-700/60">I</th>
-              <th className="py-2 px-2 text-center border-r border-emerald-700/60">A</th>
-              <th className="py-2 px-2 text-center font-bold border-r border-emerald-700/60">JL</th>
+              <th className="py-2 px-2 text-center border-r border-white/20">S</th>
+              <th className="py-2 px-2 text-center border-r border-white/20">I</th>
+              <th className="py-2 px-2 text-center border-r border-white/20">A</th>
+              <th className="py-2 px-2 text-center font-bold border-r border-white/20">JL</th>
               {data.kokurikuler.map((k) => (
-                <th key={k.id} className="py-2 px-2.5 text-center border-r border-emerald-700/60 font-medium">
+                <th key={k.id} className="py-2 px-2.5 text-center border-r border-white/20 font-medium">
                   {k.nama}
                 </th>
               ))}
               {data.ekstrakurikuler.map((e) => (
-                <th key={e.id} className="py-2 px-2.5 text-center border-r border-emerald-700/60 font-medium">
+                <th key={e.id} className="py-2 px-2.5 text-center border-r border-white/20 font-medium">
                   {e.nama}
                 </th>
               ))}

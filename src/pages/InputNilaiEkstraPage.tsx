@@ -171,7 +171,7 @@ export const InputNilaiEkstraPage: React.FC = () => {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] hover:from-[#2563EB] hover:to-[#4F46E5] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" /> Template Excel
           </button>
@@ -197,16 +197,16 @@ export const InputNilaiEkstraPage: React.FC = () => {
         <table className="w-full text-left border-separate border-spacing-0 text-xs whitespace-nowrap">
           <thead>
             {/* Row 1: Group Headers per Ekstrakurikuler */}
-            <tr className="bg-[#181A22] text-white text-[11px]">
+            <tr className="bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white text-[11px]">
               <th
                 rowSpan={2}
-                className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/10 sticky left-0 z-20 bg-[#181A22]"
+                className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/20 sticky left-0 z-20 bg-[#3B82F6]"
               >
                 No
               </th>
               <th
                 rowSpan={2}
-                className="py-3 px-3 min-w-[180px] border-r border-white/10 sticky left-[44px] z-20 bg-[#181A22] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]"
+                className="py-3 px-3 min-w-[180px] border-r border-white/20 sticky left-[44px] z-20 bg-[#3B82F6] shadow-[2px_0_10px_-4px_rgba(37,99,235,0.45)]"
               >
                 Nama Siswa
               </th>
@@ -214,8 +214,8 @@ export const InputNilaiEkstraPage: React.FC = () => {
                 <th
                   key={ek.id}
                   colSpan={2}
-                  className={`py-2.5 px-3 text-center font-bold border-b border-white/10 ${
-                    idx < data.ekstrakurikuler.length - 1 ? 'border-r border-white/10' : 'rounded-tr-xl'
+                  className={`py-2.5 px-3 text-center font-bold border-b border-white/20 ${
+                    idx < data.ekstrakurikuler.length - 1 ? 'border-r border-white/20' : 'rounded-tr-xl'
                   }`}
                 >
                   {ek.nama}
@@ -224,7 +224,7 @@ export const InputNilaiEkstraPage: React.FC = () => {
             </tr>
 
             {/* Row 2: Predikat + Inline "Pilih Semua" + Deskripsi */}
-            <tr className="bg-emerald-50 text-emerald-950 text-[11px] border-b border-emerald-200">
+            <tr className="bg-[#EEF4FF] text-[#1E3A8A] text-[11px] border-b border-blue-200/70">
               {data.ekstrakurikuler.map((ek) => (
                 <React.Fragment key={ek.id}>
                   <th className="py-2 px-2.5 border-r border-emerald-100 min-w-[165px]">

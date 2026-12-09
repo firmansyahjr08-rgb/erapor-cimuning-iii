@@ -111,13 +111,13 @@ export const CetakPage: React.FC = () => {
       <div className="bento-card p-5 overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-zinc-200 text-zinc-500 uppercase text-[11px]">
-              <th className="py-3 px-2.5 w-10">No</th>
+            <tr className="bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white uppercase text-[11px]">
+              <th className="py-3 px-2.5 rounded-tl-xl w-10">No</th>
               <th className="py-3 px-2.5">Nama Peserta Didik</th>
               <th className="py-3 px-2.5">NIS / NISN</th>
               <th className="py-3 px-2.5 text-center">Rapor Nilai</th>
               <th className="py-3 px-2.5 text-center">Cover &amp; Data</th>
-              <th className="py-3 px-2.5 text-center">Mutasi</th>
+              <th className="py-3 px-2.5 rounded-tr-xl text-center">Mutasi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-100">

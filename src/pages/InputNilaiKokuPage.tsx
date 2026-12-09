@@ -153,15 +153,15 @@ export const InputNilaiKokuPage: React.FC = () => {
           <div className="overflow-x-auto rounded-xl border border-zinc-200/70">
           <table className="w-full text-left border-separate border-spacing-0 text-xs">
             <thead>
-              <tr className="bg-[#181A22] text-white text-[11px] uppercase whitespace-nowrap">
-                <th className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/10 sticky left-0 z-20 bg-[#181A22]">
+              <tr className="bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white text-[11px] uppercase whitespace-nowrap">
+                <th className="py-3 px-2 w-[44px] min-w-[44px] max-w-[44px] text-center border-r border-white/20 sticky left-0 z-20 bg-[#3B82F6]">
                   No
                 </th>
-                <th className="py-3 px-3 min-w-[180px] border-r border-white/10 sticky left-[44px] z-20 bg-[#181A22] shadow-[2px_0_8px_-4px_rgba(0,0,0,0.35)]">
+                <th className="py-3 px-3 min-w-[180px] border-r border-white/20 sticky left-[44px] z-20 bg-[#3B82F6] shadow-[2px_0_10px_-4px_rgba(37,99,235,0.45)]">
                   Nama Siswa
                 </th>
                 {dims.map((d) => (
-                  <th key={d!.id} className="py-3 px-2 text-center min-w-[110px] border-r border-white/10">{d!.nama}</th>
+                  <th key={d!.id} className="py-3 px-2 text-center min-w-[110px] border-r border-white/20">{d!.nama}</th>
                 ))}
                 <th className="py-3 px-3 min-w-[260px]">Preview Deskripsi Rapor</th>
               </tr>

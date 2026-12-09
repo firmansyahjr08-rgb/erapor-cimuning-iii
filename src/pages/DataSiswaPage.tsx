@@ -230,15 +230,15 @@ export const DataSiswaPage: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-zinc-200 text-zinc-500 uppercase tracking-wider text-[11px]">
-                <th className="py-3 px-3 w-10">No</th>
+              <tr className="bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white uppercase tracking-wider text-[11px]">
+                <th className="py-3 px-3 rounded-tl-xl w-10">No</th>
                 <th className="py-3 px-3">Nama Peserta Didik</th>
                 <th className="py-3 px-3">NIS / NISN</th>
                 <th className="py-3 px-3">JK</th>
                 <th className="py-3 px-3">Agama</th>
                 <th className="py-3 px-3">TTL</th>
                 <th className="py-3 px-3">Orang Tua</th>
-                <th className="py-3 px-3 text-right">Aksi</th>
+                <th className="py-3 px-3 rounded-tr-xl text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-100">
