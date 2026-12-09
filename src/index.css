@@ -423,6 +423,37 @@ label.rounded-full:active {
   pointer-events: none;
 }
 
+/* Super-slow GPU-accelerated ambient aurora drift behind Liquid Glass */
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(7vw, 5vh, 0) scale(1.08); }
+  66% { transform: translate3d(-4vw, 8vh, 0) scale(0.96); }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(-8vw, 6vh, 0) scale(1.1); }
+  66% { transform: translate3d(5vw, -5vh, 0) scale(0.95); }
+}
+
+@keyframes auroraDriftC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, -7vh, 0) scale(1.09); }
+}
+
+.aurora-orb-a {
+  will-change: transform;
+  animation: auroraDriftA 26s ease-in-out infinite;
+}
+.aurora-orb-b {
+  will-change: transform;
+  animation: auroraDriftB 32s ease-in-out infinite;
+}
+.aurora-orb-c {
+  will-change: transform;
+  animation: auroraDriftC 28s ease-in-out infinite;
+}
+
 /* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 7px;

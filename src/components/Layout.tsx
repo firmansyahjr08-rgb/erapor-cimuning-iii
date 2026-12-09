@@ -166,7 +166,23 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
   );
 
   return (
-    <div className="min-h-screen flex bg-transparent">
+    <div className="min-h-screen flex bg-transparent relative">
+      {/* Slow-moving ambient aurora light layer behind Liquid Glass */}
+      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none print:hidden" aria-hidden="true">
+        <div
+          className="aurora-orb-a absolute -top-[18%] -left-[10%] h-[58vh] w-[58vw] rounded-full blur-3xl opacity-75"
+          style={{ background: 'radial-gradient(circle, rgba(96, 195, 255, 0.55) 0%, transparent 68%)' }}
+        />
+        <div
+          className="aurora-orb-b absolute -top-[12%] -right-[12%] h-[62vh] w-[56vw] rounded-full blur-3xl opacity-70"
+          style={{ background: 'radial-gradient(circle, rgba(168, 148, 255, 0.58) 0%, transparent 68%)' }}
+        />
+        <div
+          className="aurora-orb-c absolute -bottom-[18%] left-[22%] h-[56vh] w-[60vw] rounded-full blur-3xl opacity-65"
+          style={{ background: 'radial-gradient(circle, rgba(244, 178, 224, 0.52) 0%, transparent 68%)' }}
+        />
+      </div>
+
       {/* Desktop Floating Liquid Glass Sidebar */}
       <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 m-3.5 mr-0 rounded-[1.75rem] bg-white/32 backdrop-blur-xl saturate-190 border border-white/80 shadow-[0_24px_48px_-18px_rgba(30,48,95,0.16),0_8px_20px_-10px_rgba(30,48,95,0.08),inset_0_2px_3px_rgba(255,255,255,0.95),inset_1.5px_0_2px_rgba(255,255,255,0.65)] sticky top-3.5 h-[calc(100vh-1.75rem)] overflow-hidden">
         {sidebarContent}
