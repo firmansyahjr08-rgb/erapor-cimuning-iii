@@ -63,11 +63,12 @@
     font-family: 'SIGText', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
     background-color: #EEF2F9;
     background-image:
-      radial-gradient(ellipse 68% 58% at 12% 10%, rgba(125, 211, 252, 0.44) 0%, transparent 62%),
-      radial-gradient(ellipse 60% 55% at 88% 14%, rgba(196, 181, 253, 0.46) 0%, transparent 62%),
-      radial-gradient(ellipse 56% 52% at 78% 88%, rgba(251, 207, 232, 0.38) 0%, transparent 60%),
-      radial-gradient(ellipse 58% 50% at 16% 86%, rgba(165, 243, 252, 0.36) 0%, transparent 60%),
-      linear-gradient(155deg, #F4F7FC 0%, #ECEEF8 52%, #F3EFF9 100%);
+      radial-gradient(ellipse 68% 58% at 12% 10%, rgba(96, 195, 255, 0.56) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 55% at 88% 14%, rgba(178, 156, 255, 0.58) 0%, transparent 60%),
+      radial-gradient(ellipse 52% 48% at 50% 48%, rgba(165, 224, 255, 0.34) 0%, transparent 62%),
+      radial-gradient(ellipse 56% 52% at 78% 88%, rgba(248, 185, 224, 0.48) 0%, transparent 58%),
+      radial-gradient(ellipse 58% 50% at 16% 86%, rgba(125, 232, 248, 0.46) 0%, transparent 58%),
+      linear-gradient(155deg, #EEF4FC 0%, #E7EAF8 52%, #F0EAF8 100%);
     background-attachment: fixed;
     color: #141418;
     -webkit-font-smoothing: antialiased;
@@ -94,16 +95,16 @@
 /* Apple iOS 27 Liquid Glass Surface — Crystal Specular Rim + High-Saturation Refraction */
 .bento-card {
   position: relative;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.42) 100%);
-  backdrop-filter: blur(28px) saturate(210%);
-  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.24) 100%);
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
   border-radius: 1.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
     0 24px 48px -18px rgba(30, 48, 95, 0.16),
     0 8px 20px -10px rgba(30, 48, 95, 0.08),
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
-    inset 1.5px 0 2px rgba(255, 255, 255, 0.68),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 1.5px 0 2px rgba(255, 255, 255, 0.62),
     inset 0 -2px 6px rgba(99, 128, 214, 0.12);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -121,9 +122,9 @@
 .bento-emerald {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(64, 192, 255, 0.88) 0%, rgba(64, 118, 255, 0.88) 52%, rgba(132, 102, 255, 0.9) 100%);
-  backdrop-filter: blur(26px) saturate(200%);
-  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  background: linear-gradient(135deg, rgba(64, 192, 255, 0.78) 0%, rgba(64, 118, 255, 0.78) 52%, rgba(132, 102, 255, 0.82) 100%);
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
@@ -155,9 +156,9 @@
 .bento-amber {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.76) 0%, rgba(244, 228, 255, 0.56) 50%, rgba(214, 238, 255, 0.62) 100%);
-  backdrop-filter: blur(28px) saturate(210%);
-  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.5) 0%, rgba(244, 228, 255, 0.34) 50%, rgba(214, 238, 255, 0.4) 100%);
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
@@ -193,12 +194,14 @@
 .bento-card input:not([type='checkbox']):not([type='radio']):not([type='file']):not(table input),
 .bento-card select:not(table select),
 .bento-card textarea:not(table textarea) {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 255, 0.86) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(248, 250, 255, 0.58) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
     0 8px 18px -10px rgba(30, 48, 95, 0.16),
     0 2px 5px -2px rgba(30, 48, 95, 0.08),
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 1);
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96);
   transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
 
@@ -215,17 +218,19 @@
 
 /* Floating Liquid Glass Inner Sub-Card / List Tile */
 .glass-tile {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 255, 0.72) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(248, 250, 255, 0.42) 100%);
+  backdrop-filter: blur(12px) saturate(175%);
+  -webkit-backdrop-filter: blur(12px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
     0 12px 26px -14px rgba(30, 48, 95, 0.18),
     0 3px 8px -4px rgba(30, 48, 95, 0.08),
-    inset 0 1.5px 2px rgba(255, 255, 255, 1);
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
 }
 
 .glass-tile:hover {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 252, 255, 0.86) 100%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(250, 252, 255, 0.58) 100%);
   transform: translateY(-2px);
   box-shadow:
     0 18px 34px -14px rgba(30, 48, 95, 0.22),
@@ -260,13 +265,13 @@ label.rounded-full:active {
 }
 
 .glass-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.72) 100%);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.44) 100%);
+  backdrop-filter: blur(16px) saturate(185%);
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 24px 64px -16px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 24px 64px -16px rgba(0, 0, 0, 0.42),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
 }
 
 /* Modern Login Screen Motion Effects */
