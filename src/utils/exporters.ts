@@ -550,20 +550,46 @@ export async function exportRaporWord(
 // 3. COVER & DATA SISWA — PDF & WORD
 // ============================================================
 let cachedDefaultSchoolLogo: string | null = null;
+async function downscaleLogoForPdf(dataUrl: string, size = 360): Promise<string> {
+  if (!dataUrl) return '';
+  return new Promise<string>((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return resolve(dataUrl);
+        ctx.clearRect(0, 0, size, size);
+        const scale = Math.min(size / img.width, size / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+        resolve(canvas.toDataURL('image/png'));
+      } catch {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
 async function getDefaultSchoolLogoDataUrl(): Promise<string> {
   if (cachedDefaultSchoolLogo) return cachedDefaultSchoolLogo;
   try {
     const res = await fetch('/logo-sdn-cimuning-iii.png');
     if (!res.ok) return '';
     const blob = await res.blob();
-    const dataUrl = await new Promise<string>((resolve) => {
+    const rawDataUrl = await new Promise<string>((resolve) => {
       const reader = new FileReader();
       reader.onload = () => resolve(String(reader.result || ''));
       reader.onerror = () => resolve('');
       reader.readAsDataURL(blob);
     });
-    cachedDefaultSchoolLogo = dataUrl;
-    return dataUrl;
+    cachedDefaultSchoolLogo = await downscaleLogoForPdf(rawDataUrl, 360);
+    return cachedDefaultSchoolLogo;
   } catch {
     return '';
   }
@@ -572,7 +598,9 @@ async function getDefaultSchoolLogoDataUrl(): Promise<string> {
 export async function exportDataSiswaPdf(data: EraporData, siswaList: Siswa[]) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const s = data.sekolah;
-  const coverLogo = s.logoBase64 || (await getDefaultSchoolLogoDataUrl());
+  const coverLogo = s.logoBase64
+    ? await downscaleLogoForPdf(s.logoBase64, 360)
+    : await getDefaultSchoolLogoDataUrl();
 
   siswaList.forEach((siswa, idx) => {
     if (idx > 0) doc.addPage();
@@ -586,7 +614,7 @@ export async function exportDataSiswaPdf(data: EraporData, siswaList: Siswa[]) {
 
     if (coverLogo) {
       try {
-        doc.addImage(coverLogo, 'PNG', 82, 62, 46, 46);
+        doc.addImage(coverLogo, 'PNG', 82, 62, 46, 46, 'school-logo', 'FAST');
       } catch {
         // ignore invalid image
       }
