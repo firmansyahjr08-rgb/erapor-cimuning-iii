@@ -145,23 +145,21 @@ export const LoginPage: React.FC = () => {
       />
 
       {/* TOP BAR (Sky/Tree Zone — zero overlap on people) */}
-      <header className="relative z-10 w-full max-w-6xl mx-auto flex flex-wrap sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 lg:gap-3 animate-header-in">
-        <div className="justify-self-start inline-flex items-center gap-1.5 lg:gap-2.5 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-3 py-1.5 lg:px-4 lg:py-2 text-[10px] lg:text-xs font-semibold text-white shadow-lg whitespace-nowrap">
+      <header className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-2 lg:gap-3 animate-header-in">
+        <div className="justify-self-start inline-flex items-center gap-1.5 lg:gap-2.5 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-3 py-1.5 lg:px-4 lg:py-2 text-[10px] lg:text-xs font-semibold text-white shadow-lg whitespace-nowrap min-w-0 max-w-full">
           <span className="h-2 w-2 lg:h-2.5 lg:w-2.5 rounded-full bg-[#4CC3FF] shadow-[0_0_10px_#4CC3FF] animate-pulse shrink-0" />
-          <span>{data.sekolah.namaSekolah}</span>
+          <span className="truncate">{data.sekolah.namaSekolah}</span>
           <span className="hidden lg:inline text-white/45">•</span>
           <span className="hidden lg:inline text-sky-200">NPSN {data.sekolah.npsn}</span>
         </div>
 
-        <div className="order-last basis-full flex justify-center sm:order-none sm:basis-auto sm:justify-self-center">
-          <div className="inline-flex items-center rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-4 py-1.5 lg:px-6 lg:py-2 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45),inset_0_1px_1.5px_rgba(255,255,255,0.28)] whitespace-nowrap">
-            <h1 className="text-sm lg:text-lg font-extrabold tracking-tight text-white">
-              E-Rapor{' '}
-              <span className="bg-gradient-to-r from-[#7DD3FC] via-[#A5B4FC] to-[#E9D5FF] bg-clip-text text-transparent">
-                Digital
-              </span>
-            </h1>
-          </div>
+        <div className="justify-self-center inline-flex items-center rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-3.5 py-1.5 lg:px-6 lg:py-2 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.45),inset_0_1px_1.5px_rgba(255,255,255,0.28)] whitespace-nowrap">
+          <h1 className="text-xs sm:text-sm lg:text-lg font-extrabold tracking-tight text-white">
+            E-Rapor{' '}
+            <span className="bg-gradient-to-r from-[#7DD3FC] via-[#A5B4FC] to-[#E9D5FF] bg-clip-text text-transparent">
+              Digital
+            </span>
+          </h1>
         </div>
 
         <div className="justify-self-end inline-flex items-center gap-1.5 lg:gap-2 rounded-full bg-[#141418]/45 backdrop-blur-xl border border-white/25 px-3 py-1.5 lg:px-4 lg:py-2 text-[10px] lg:text-xs font-semibold text-white shadow-lg whitespace-nowrap">
