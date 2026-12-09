@@ -84,7 +84,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
         <div className="pt-1">
           <button
             onClick={() => setOpenNilaiGroup((v) => !v)}
-            className="w-full flex items-center justify-between rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-zinc-700 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-500/80 hover:text-zinc-800 transition-colors cursor-pointer"
           >
             <span>Input Nilai</span>
             <ChevronDown
@@ -112,7 +112,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
         <div className="pt-1">
           <button
             onClick={() => setOpenHasilGroup((v) => !v)}
-            className="w-full flex items-center justify-between rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-zinc-700 transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-zinc-500/80 hover:text-zinc-800 transition-colors cursor-pointer"
           >
             <span>Hasil Akhir</span>
             <ChevronDown
@@ -140,7 +140,7 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
 
       {/* Footer user & lock */}
       <div className="p-3 border-t border-black/[0.05] space-y-2">
-        <div className="rounded-2xl bg-white/60 border border-white/80 p-2.5 flex items-center justify-between gap-2">
+        <div className="rounded-2xl bg-white/35 backdrop-blur-md border border-white/75 p-2.5 flex items-center justify-between gap-2 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.85)]">
           <div className="min-w-0">
             <div className="text-xs font-bold text-zinc-900 truncate">{account?.username || 'Guru'}</div>
             <div className="text-[11px] text-zinc-500">Akun Lokal Offline</div>
@@ -213,10 +213,10 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
               <select
                 value={data.kelasAktif}
                 onChange={(e) => setKelasAktif(e.target.value as KelasKey)}
-                className="rounded-full bg-white/90 border border-white shadow-[0_4px_14px_-4px_rgba(20,20,30,0.1)] px-3.5 py-1.5 text-xs font-semibold text-[#141418] outline-none focus:ring-2 focus:ring-[#447BFF]/25 transition cursor-pointer"
+                className="rounded-full bg-white/85 backdrop-blur-md border border-white/95 shadow-[0_4px_14px_-4px_rgba(20,20,30,0.1)] pl-4 pr-7 py-1.5 text-xs font-semibold text-[#141418] outline-none focus:ring-2 focus:ring-[#447BFF]/25 transition cursor-pointer"
               >
                 {KELAS_LIST.map((k) => (
-                  <option key={k.key} value={k.key}>
+                  <option key={k.key} value={k.key} className="text-zinc-900">
                     {k.label} ({data.sekolah.namaRombel[k.key] || k.romawi})
                   </option>
                 ))}
@@ -225,10 +225,10 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
               <select
                 value={data.sekolah.semester}
                 onChange={(e) => setSemesterAktif(e.target.value as SemesterKey)}
-                className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white shadow-[0_8px_20px_-6px_rgba(68,123,255,0.45)] px-3.5 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
+                className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white shadow-[0_8px_20px_-6px_rgba(68,123,255,0.45)] pl-4 pr-7 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
               >
-                <option value="1">Semester 1 (Ganjil)</option>
-                <option value="2">Semester 2 (Genap)</option>
+                <option value="1" className="text-zinc-900">Semester 1 (Ganjil)</option>
+                <option value="2" className="text-zinc-900">Semester 2 (Genap)</option>
               </select>
             </div>
           </div>

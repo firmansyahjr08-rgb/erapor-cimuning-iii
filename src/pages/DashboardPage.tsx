@@ -82,15 +82,21 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
               {data.sekolah.alamat}, {data.sekolah.kelurahan}, {data.sekolah.kecamatan},{' '}
               {data.sekolah.kabupatenKota}, {data.sekolah.provinsi}
             </p>
-            <div className="mt-4 pt-4 border-t border-zinc-100 text-xs text-zinc-600 space-y-1">
-              <div>
-                <span className="text-zinc-400">Kepala Sekolah:</span>{' '}
-                <strong className="text-zinc-800">{data.sekolah.kepalaSekolah}</strong>
+            <div className="mt-5 glass-tile rounded-2xl p-4 text-xs text-zinc-700 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-zinc-500">Kepala Sekolah</span>
+                <strong className="text-zinc-900 text-right">{data.sekolah.kepalaSekolah}</strong>
               </div>
-              <div>
-                <span className="text-zinc-400">Wali {kelasInfo.label}:</span>{' '}
-                <strong className="text-zinc-800">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/70">
+                <span className="text-zinc-500">Wali {kelasInfo.label}</span>
+                <strong className="text-zinc-900 text-right">
                   {data.sekolah.namaWaliKelas[data.kelasAktif] || 'Belum diisi (atur di Data Sekolah)'}
+                </strong>
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/70">
+                <span className="text-zinc-500">Tanggal Rapor</span>
+                <strong className="text-zinc-900 text-right">
+                  {data.sekolah.tempatRapor}, {data.sekolah.tanggalRapor}
                 </strong>
               </div>
             </div>
@@ -173,7 +179,7 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
             <div>
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-white/80">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-white/90">
                     Semester {semester} • {data.sekolah.tahunAjaran}
                   </div>
                   <div className="text-xl font-bold mt-1">Export PDF &amp; Word Siap</div>
@@ -182,7 +188,7 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
                   <Printer className="h-5 w-5 text-white" />
                 </div>
               </div>
-              <p className="text-xs text-white/85 mt-2 leading-relaxed">
+              <p className="text-xs text-white/95 mt-2 leading-relaxed">
                 Rapor Nilai, Cover &amp; Data Siswa, Mutasi, Legger Landscape, dan Laporan Kokurikuler
                 tersedia dalam format PDF &amp; Word (.docx).
               </p>

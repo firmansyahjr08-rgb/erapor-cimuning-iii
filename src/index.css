@@ -122,7 +122,7 @@
 .bento-emerald {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(64, 192, 255, 0.78) 0%, rgba(64, 118, 255, 0.78) 52%, rgba(132, 102, 255, 0.82) 100%);
+  background: linear-gradient(135deg, rgba(44, 134, 255, 0.86) 0%, rgba(62, 108, 255, 0.86) 52%, rgba(124, 92, 255, 0.88) 100%);
   backdrop-filter: blur(16px) saturate(190%);
   -webkit-backdrop-filter: blur(16px) saturate(190%);
   border-radius: 1.75rem;
