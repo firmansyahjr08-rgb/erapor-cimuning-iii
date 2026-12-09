@@ -154,8 +154,11 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
             <LogOut className="h-3.5 w-3.5" /> Keluar
           </button>
         </div>
-        <div className="text-center text-[10px] font-semibold tracking-wider text-zinc-400/90 select-none">
-          V.1 • FirmansyahF
+        <div className="flex justify-center pt-0.5 select-none">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 backdrop-blur-xl border border-white/95 px-3 py-1 text-[10px] font-bold tracking-wider text-zinc-600 shadow-[0_6px_14px_-6px_rgba(30,48,95,0.2),inset_0_1px_1.5px_rgba(255,255,255,1)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#4CC3FF] to-[#8A6BFF]" />
+            V.1 • FirmansyahF
+          </span>
         </div>
       </div>
     </div>
