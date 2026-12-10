@@ -92,6 +92,8 @@
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.24) 100%);
   backdrop-filter: blur(16px) saturate(190%);
   -webkit-backdrop-filter: blur(16px) saturate(190%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
@@ -119,6 +121,8 @@
   background: linear-gradient(135deg, rgba(44, 134, 255, 0.86) 0%, rgba(62, 108, 255, 0.86) 52%, rgba(124, 92, 255, 0.88) 100%);
   backdrop-filter: blur(16px) saturate(190%);
   -webkit-backdrop-filter: blur(16px) saturate(190%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
@@ -153,6 +157,8 @@
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.5) 0%, rgba(244, 228, 255, 0.34) 50%, rgba(214, 238, 255, 0.4) 100%);
   backdrop-filter: blur(16px) saturate(190%);
   -webkit-backdrop-filter: blur(16px) saturate(190%);
+  transform: translateZ(0);
+  backface-visibility: hidden;
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
@@ -188,9 +194,7 @@
 .bento-card input:not([type='checkbox']):not([type='radio']):not([type='file']):not(table input),
 .bento-card select:not(table select),
 .bento-card textarea:not(table textarea) {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(248, 250, 255, 0.58) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 250, 255, 0.68) 100%);
   border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
     0 8px 18px -10px rgba(30, 48, 95, 0.16),
@@ -249,12 +253,12 @@ table select:not(.select-custom-arrow) {
   background-size: 0.8rem 0.8rem;
 }
 
-/* Floating Liquid Glass Inner Sub-Card / List Tile */
+/* Floating Liquid Glass Inner Sub-Card / List Tile (parent .bento-card already blurs backdrop) */
 .glass-tile {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(248, 250, 255, 0.42) 100%);
-  backdrop-filter: blur(12px) saturate(175%);
-  -webkit-backdrop-filter: blur(12px) saturate(175%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 250, 255, 0.54) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  transform: translateZ(0);
+  backface-visibility: hidden;
   box-shadow:
     0 12px 26px -14px rgba(30, 48, 95, 0.18),
     0 3px 8px -4px rgba(30, 48, 95, 0.08),

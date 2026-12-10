@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   ClipboardCheck,
   Download,
   FileSpreadsheet,
@@ -32,6 +33,70 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
     (acc, arr) => acc + arr.length,
     0
   );
+
+  // Hitung progres kesiapan rapor kelas & semester aktif (5 tahap)
+  const waliTerisi = Boolean(data.sekolah.namaWaliKelas[data.kelasAktif]?.trim());
+  const nilaiBuckets = Object.values(data.nilaiMapel?.[data.kelasAktif]?.[semester] || {});
+  const mapelTernilaiCount = nilaiBuckets.filter((bucket) =>
+    Object.values(bucket.scores || {}).some(
+      (sc) =>
+        sc.pas !== null && sc.pas !== undefined
+          ? true
+          : Object.values(sc.tp || {}).some((v) => v !== null && v !== undefined)
+    )
+  ).length;
+  const pelBucket = data.pelengkap?.[data.kelasAktif]?.[semester];
+  const pelengkapTerisiCount =
+    Object.values(pelBucket?.catatan || {}).filter((c) => Boolean(c?.trim())).length +
+    Object.values(pelBucket?.absensi || {}).filter((a) => a.sakit > 0 || a.izin > 0 || a.alpha > 0).length +
+    (pelBucket?.prestasi?.length || 0);
+
+  const readinessSteps: Array<{
+    id: string;
+    label: string;
+    detail: string;
+    done: boolean;
+    menu: MenuId;
+  }> = [
+    {
+      id: 'wali',
+      label: 'Wali Kelas',
+      detail: waliTerisi ? data.sekolah.namaWaliKelas[data.kelasAktif] : 'Belum diisi',
+      done: waliTerisi,
+      menu: 'data-sekolah',
+    },
+    {
+      id: 'siswa',
+      label: 'Data Siswa',
+      detail: siswaKelas.length > 0 ? `${siswaKelas.length} siswa` : 'Belum ada siswa',
+      done: siswaKelas.length > 0,
+      menu: 'data-siswa',
+    },
+    {
+      id: 'tp',
+      label: `TP Sem. ${semester}`,
+      detail: tpCount > 0 ? `${tpCount} TP aktif` : 'Belum diisi',
+      done: tpCount > 0,
+      menu: 'tujuan-pembelajaran',
+    },
+    {
+      id: 'nilai',
+      label: 'Input Nilai',
+      detail: mapelTernilaiCount > 0 ? `${mapelTernilaiCount} mapel terisi` : 'Belum ada nilai',
+      done: mapelTernilaiCount > 0,
+      menu: 'nilai-pelajaran',
+    },
+    {
+      id: 'pelengkap',
+      label: 'Data Pelengkap',
+      detail: pelengkapTerisiCount > 0 ? 'Sudah terisi' : 'Catatan/absensi',
+      done: pelengkapTerisiCount > 0,
+      menu: 'data-pelengkap',
+    },
+  ];
+
+  const completedSteps = readinessSteps.filter((s) => s.done).length;
+  const readinessPercent = Math.round((completedSteps / readinessSteps.length) * 100);
 
   const handleBackup = () => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -282,6 +347,80 @@ export const DashboardPage: React.FC<DashboardProps> = ({ onNavigate }) => {
               </button>
             );
           })}
+        </div>
+      </div>
+
+      {/* Progress Bar Horizontal Progres Kesiapan Rapor Kelas Aktif */}
+      <div className="bento-card p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+          <div>
+            <h2 className="text-base font-bold text-zinc-900">
+              Progres Kesiapan Rapor — {kelasInfo.label} ({data.sekolah.namaRombel[data.kelasAktif] || kelasInfo.romawi})
+            </h2>
+            <p className="text-xs text-zinc-500">
+              Klik tahap di bawah untuk langsung melengkapi data Semester {semester} sebelum cetak rapor.
+            </p>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="text-lg font-extrabold tracking-tight text-zinc-900">
+              {readinessPercent}%
+            </span>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${
+                readinessPercent === 100
+                  ? 'bg-emerald-50/90 text-emerald-700 border border-emerald-200/80'
+                  : 'bg-indigo-50/90 text-indigo-700 border border-indigo-200/70'
+              }`}
+            >
+              {readinessPercent === 100 ? 'Siap Cetak Rapor' : `${completedSteps}/5 Tahap Selesai`}
+            </span>
+          </div>
+        </div>
+
+        {/* Liquid Glass Horizontal Progress Bar */}
+        <div className="h-3 w-full rounded-full bg-slate-200/65 border border-white/80 overflow-hidden shadow-[inset_0_1px_2px_rgba(15,23,42,0.08)] mb-4">
+          <div
+            className={`h-full rounded-full transition-all duration-700 ease-out ${
+              readinessPercent === 100
+                ? 'bg-gradient-to-r from-[#10B981] via-[#06B6D4] to-[#3B82F6] shadow-[0_0_14px_rgba(16,185,129,0.45)]'
+                : 'bg-gradient-to-r from-[#38BDF8] via-[#3B82F6] to-[#8B5CF6] shadow-[0_0_14px_rgba(59,130,246,0.45)]'
+            }`}
+            style={{ width: `${Math.max(readinessPercent, 0)}%` }}
+          />
+        </div>
+
+        {/* 5 Full-Width Interactive Readiness Step Tiles */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {readinessSteps.map((step, idx) => (
+            <button
+              key={step.id}
+              onClick={() => onNavigate(step.menu)}
+              className={`group rounded-2xl p-3.5 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2 ${
+                step.done
+                  ? 'bg-emerald-50/65 hover:bg-emerald-50/90 border border-emerald-200/75 shadow-[0_8px_20px_-12px_rgba(16,185,129,0.28)]'
+                  : 'glass-tile'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                {step.done ? (
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-xs">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  </span>
+                ) : (
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/85 border border-zinc-200/80 text-[11px] font-extrabold text-zinc-600">
+                    {idx + 1}
+                  </span>
+                )}
+                <ArrowRight className="h-3.5 w-3.5 text-zinc-400 group-hover:text-[#3B82F6] group-hover:translate-x-0.5 transition" />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-zinc-900">{step.label}</div>
+                <div className={`text-[11px] truncate mt-0.5 ${step.done ? 'text-emerald-700 font-semibold' : 'text-zinc-500'}`}>
+                  {step.detail}
+                </div>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
     </div>
