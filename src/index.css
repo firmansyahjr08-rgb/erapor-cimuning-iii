@@ -227,7 +227,7 @@ select:not(.select-custom-arrow) {
 
 select.rounded-full:not(.select-custom-arrow) {
   padding-right: 2.5rem !important;
-  background-position: right 0.95rem center !important;
+  background-position: right 0.95rem center;
 }
 
 .bento-card select:not(table select):not(.select-custom-arrow) {
@@ -237,6 +237,10 @@ select.rounded-full:not(.select-custom-arrow) {
   background-repeat: no-repeat, no-repeat;
   background-position: right 0.75rem center, 0 0;
   background-size: 0.9rem 0.9rem, 100% 100%;
+}
+
+.bento-card select.rounded-full:not(table select):not(.select-custom-arrow) {
+  background-position: right 0.95rem center, 0 0;
 }
 
 .bento-card select:not(table select):not(.select-custom-arrow):focus {
