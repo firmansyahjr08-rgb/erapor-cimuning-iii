@@ -92,8 +92,6 @@
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.24) 100%);
   backdrop-filter: blur(16px) saturate(190%);
   -webkit-backdrop-filter: blur(16px) saturate(190%);
-  transform: translateZ(0);
-  backface-visibility: hidden;
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
@@ -121,8 +119,6 @@
   background: linear-gradient(135deg, rgba(44, 134, 255, 0.86) 0%, rgba(62, 108, 255, 0.86) 52%, rgba(124, 92, 255, 0.88) 100%);
   backdrop-filter: blur(16px) saturate(190%);
   -webkit-backdrop-filter: blur(16px) saturate(190%);
-  transform: translateZ(0);
-  backface-visibility: hidden;
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
@@ -157,8 +153,6 @@
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.5) 0%, rgba(244, 228, 255, 0.34) 50%, rgba(214, 238, 255, 0.4) 100%);
   backdrop-filter: blur(16px) saturate(190%);
   -webkit-backdrop-filter: blur(16px) saturate(190%);
-  transform: translateZ(0);
-  backface-visibility: hidden;
   border-radius: 1.75rem;
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
@@ -261,8 +255,6 @@ table select:not(.select-custom-arrow) {
 .glass-tile {
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 250, 255, 0.54) 100%);
   border: 1px solid rgba(255, 255, 255, 0.88);
-  transform: translateZ(0);
-  backface-visibility: hidden;
   box-shadow:
     0 12px 26px -14px rgba(30, 48, 95, 0.18),
     0 3px 8px -4px rgba(30, 48, 95, 0.08),

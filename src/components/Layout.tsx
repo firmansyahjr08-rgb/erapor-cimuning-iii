@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Award,
   BookOpen,
@@ -29,6 +29,10 @@ interface LayoutProps {
 export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, children }) => {
   const { data, setKelasAktif, setSemesterAktif, account, logout, toasts } = useErapor();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeMenu]);
   const [openNilaiGroup, setOpenNilaiGroup] = useState(true);
   const [openHasilGroup, setOpenHasilGroup] = useState(true);
 
@@ -167,23 +171,23 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
 
   return (
     <div className="min-h-screen flex bg-transparent relative">
-      {/* Smooth ambient aurora light layer behind Liquid Glass */}
+      {/* Smooth ambient aurora light layer behind Liquid Glass (pure radial gradients — zero heavy blur-3xl GPU stutter) */}
       <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none print:hidden" aria-hidden="true">
         <div
-          className="aurora-orb-a absolute -top-[16%] -left-[8%] h-[64vh] w-[58vw] rounded-full blur-3xl opacity-85"
-          style={{ background: 'radial-gradient(circle, rgba(72, 188, 255, 0.72) 0%, transparent 65%)' }}
+          className="aurora-orb-a absolute -top-[20%] -left-[12%] h-[72vh] w-[66vw] rounded-full opacity-80"
+          style={{ background: 'radial-gradient(circle, rgba(72, 188, 255, 0.52) 0%, rgba(72, 188, 255, 0.16) 42%, transparent 72%)' }}
         />
         <div
-          className="aurora-orb-b absolute -top-[10%] -right-[10%] h-[66vh] w-[56vw] rounded-full blur-3xl opacity-80"
-          style={{ background: 'radial-gradient(circle, rgba(162, 134, 255, 0.72) 0%, transparent 65%)' }}
+          className="aurora-orb-b absolute -top-[14%] -right-[14%] h-[74vh] w-[64vw] rounded-full opacity-75"
+          style={{ background: 'radial-gradient(circle, rgba(162, 134, 255, 0.52) 0%, rgba(162, 134, 255, 0.16) 42%, transparent 72%)' }}
         />
         <div
-          className="aurora-orb-c absolute -bottom-[16%] left-[18%] h-[62vh] w-[58vw] rounded-full blur-3xl opacity-75"
-          style={{ background: 'radial-gradient(circle, rgba(246, 168, 222, 0.68) 0%, transparent 65%)' }}
+          className="aurora-orb-c absolute -bottom-[20%] left-[14%] h-[70vh] w-[66vw] rounded-full opacity-72"
+          style={{ background: 'radial-gradient(circle, rgba(246, 168, 222, 0.48) 0%, rgba(246, 168, 222, 0.15) 42%, transparent 72%)' }}
         />
         <div
-          className="aurora-orb-d absolute bottom-[4%] -left-[8%] h-[58vh] w-[54vw] rounded-full blur-3xl opacity-80"
-          style={{ background: 'radial-gradient(circle, rgba(94, 234, 212, 0.62) 0%, transparent 65%)' }}
+          className="aurora-orb-d absolute bottom-[0%] -left-[12%] h-[66vh] w-[62vw] rounded-full opacity-75"
+          style={{ background: 'radial-gradient(circle, rgba(94, 234, 212, 0.44) 0%, rgba(94, 234, 212, 0.14) 42%, transparent 72%)' }}
         />
       </div>
 
