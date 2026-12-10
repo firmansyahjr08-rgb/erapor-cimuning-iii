@@ -232,26 +232,32 @@ export const Layout: React.FC<LayoutProps> = ({ activeMenu, onSelectMenu, childr
 
             {/* Active Class & Semester Switcher */}
             <div className="flex items-center gap-2">
-              <select
-                value={data.kelasAktif}
-                onChange={(e) => setKelasAktif(e.target.value as KelasKey)}
-                className="rounded-full bg-white/85 backdrop-blur-md border border-white/95 shadow-[0_4px_14px_-4px_rgba(20,20,30,0.1)] pl-4 pr-7 py-1.5 text-xs font-semibold text-[#141418] outline-none focus:ring-2 focus:ring-[#447BFF]/25 transition cursor-pointer"
-              >
-                {KELAS_LIST.map((k) => (
-                  <option key={k.key} value={k.key} className="text-zinc-900">
-                    {k.label} ({data.sekolah.namaRombel[k.key] || k.romawi})
-                  </option>
-                ))}
-              </select>
+              <div className="relative inline-flex items-center">
+                <select
+                  value={data.kelasAktif}
+                  onChange={(e) => setKelasAktif(e.target.value as KelasKey)}
+                  className="select-custom-arrow appearance-none rounded-full bg-white/85 backdrop-blur-md border border-white/95 shadow-[0_4px_14px_-4px_rgba(20,20,30,0.1)] pl-4 pr-9 py-1.5 text-xs font-semibold text-[#141418] outline-none focus:ring-2 focus:ring-[#447BFF]/25 transition cursor-pointer"
+                >
+                  {KELAS_LIST.map((k) => (
+                    <option key={k.key} value={k.key} className="text-zinc-900">
+                      {k.label} ({data.sekolah.namaRombel[k.key] || k.romawi})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3.5 h-3.5 w-3.5 text-[#141418]/75" />
+              </div>
 
-              <select
-                value={data.sekolah.semester}
-                onChange={(e) => setSemesterAktif(e.target.value as SemesterKey)}
-                className="rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white shadow-[0_8px_20px_-6px_rgba(68,123,255,0.45)] pl-4 pr-7 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
-              >
-                <option value="1" className="text-zinc-900">Semester 1 (Ganjil)</option>
-                <option value="2" className="text-zinc-900">Semester 2 (Genap)</option>
-              </select>
+              <div className="relative inline-flex items-center">
+                <select
+                  value={data.sekolah.semester}
+                  onChange={(e) => setSemesterAktif(e.target.value as SemesterKey)}
+                  className="select-custom-arrow appearance-none rounded-full bg-gradient-to-r from-[#3B82F6] to-[#5B6CFF] text-white shadow-[0_8px_20px_-6px_rgba(68,123,255,0.45)] pl-4 pr-9 py-1.5 text-xs font-semibold outline-none transition cursor-pointer"
+                >
+                  <option value="1" className="text-zinc-900">Semester 1 (Ganjil)</option>
+                  <option value="2" className="text-zinc-900">Semester 2 (Genap)</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3.5 h-3.5 w-3.5 text-white/90" />
+              </div>
             </div>
           </div>
         </header>
